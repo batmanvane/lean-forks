@@ -13,8 +13,7 @@ ROOT = Path("/Volumes/Data/lean-forks")
 
 
 def pending(run_dir: Path) -> list[Path]:
-    return sorted(d for d in run_dir.glob("*/[0-9][0-9][0-9]") if (d / "meta.json").exists()
-                  and not (d / "check.json").exists())
+    return sorted(f.parent for f in run_dir.rglob("meta.json") if not (f.parent / "check.json").exists())
 
 
 def check_dirs(dirs: list[Path], workers: int) -> None:
