@@ -4,7 +4,16 @@ version = "0.1.0"
 description = "Does next-token entropy mark decisions when the Lean kernel checks the result? Fork experiments with local prover models."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["entropytrail", "mlx-lm==0.32.2", "numpy", "pyarrow", "pandas", "pyyaml", "pexpect"]
+dependencies = [
+    "entropytrail",
+    "mlx-lm==0.32.2",
+    "numpy",
+    "pyarrow",
+    "pandas",
+    "pyyaml",
+    "pexpect",
+    "psutil>=7.2.2",
+]
 
 [tool.uv.sources]
 entropytrail = { path = "../entropytrail", editable = true }
