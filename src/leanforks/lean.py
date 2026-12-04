@@ -10,12 +10,15 @@ Memory: a REPL process tree is killed as soon as its resident memory exceeds ``M
 2026-12-04 one such proof took > 120 GB and crashed the machine). A killed batch is split like a timed-out one; a
 single proof over the limit counts as "memout".
 
-A proof passes if the REPL reports no message of severity "error" and no "sorry".
+A proof passes if the REPL reports no message of severity "error", no "sorry", and its theorem depends on no axiom
+beyond propext, Classical.choice and Quot.sound (checked with ``#print axioms``; guards against e.g. native_decide's
+Lean.ofReduceBool and other kernel bypasses).
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -53,11 +56,35 @@ def _parse(stdout: str) -> list[dict]:
     return out
 
 
-def _verdict(r: dict) -> dict:
+STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def _theorem_name(body: str) -> str | None:
+    m = re.search(r"(?:^|\n)\s*(?:theorem|lemma)\s+([^\s(:{\[]+)", body)
+    return m.group(1) if m else None
+
+
+def _with_axiom_check(body: str) -> str:
+    name = _theorem_name(body)
+    return body if name is None else body + f"\n\n#print axioms {name}"
+
+
+def _verdict(r: dict, checked_axioms: bool) -> dict:
     msgs = r.get("messages", [])
     errors = [m.get("data", "") for m in msgs if m.get("severity") == "error"]
     sorry = bool(r.get("sorries")) or any("declaration uses 'sorry'" in m.get("data", "") for m in msgs)
-    return {"ok": not errors and not sorry, "errors": errors[:5], "sorry": sorry, "timeout": False}
+    axioms, found = [], not checked_axioms
+    for m in msgs:
+        d = m.get("data", "")
+        if "depends on axioms" in d or "does not depend on any axioms" in d:
+            found = True
+            axioms = re.findall(r"[\w.]+", d.split("axioms", 1)[1]) if "depends on axioms" in d else []
+    bad = sorted(set(axioms) - STD_AXIOMS - {"sorryAx"})
+    if not found:
+        errors = errors + ["axiom check missing"]
+    ok = not errors and not sorry and not bad
+    return {"ok": ok, "errors": errors[:5], "sorry": sorry, "timeout": False, "axioms": sorted(set(axioms)),
+            "bad_axioms": bad}
 
 
 def _tree_rss(proc) -> int:
@@ -91,7 +118,8 @@ def _kill_tree(proc) -> None:
 
 def _run_batch(bodies: list[str], timeout: float) -> tuple[str, list[dict] | None]:
     """("ok", verdicts) or ("timeout" | "memout" | "crash", None)."""
-    cmds = [json.dumps({"cmd": HEADER})] + [json.dumps({"cmd": b, "env": 0}, ensure_ascii=False) for b in bodies]
+    cmds = [json.dumps({"cmd": HEADER})] + [json.dumps({"cmd": _with_axiom_check(b), "env": 0}, ensure_ascii=False)
+                                         for b in bodies]
     import tempfile
     with tempfile.TemporaryFile("w+") as fin, tempfile.TemporaryFile("w+") as fout:
         fin.write("\n\n".join(cmds) + "\n\n")
@@ -117,7 +145,7 @@ def _run_batch(bodies: list[str], timeout: float) -> tuple[str, list[dict] | Non
         return "crash", None
     if len(res) != len(bodies) + 1 or "env" not in res[0]:
         return "crash", None
-    return "ok", [_verdict(r) for r in res[1:]]
+    return "ok", [_verdict(r, _theorem_name(b) is not None) for r, b in zip(res[1:], bodies)]
 
 
 def check_batch(codes: list[str], timeout_per_proof: float = 120.0) -> list[dict]:
