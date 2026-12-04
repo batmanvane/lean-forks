@@ -121,6 +121,14 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
 4. **Core A main run (8B).** 5. **Core B main run (8B).** 6. **32B replication, side checks.**
 7. **Analysis and report**, incl. the comparison with Entropy Trail H3 and the taste-in-bits picture for both.
 
+## Decisions during phase 0
+
+- **P-001 (2026-12-05) batched generation.** All samples of a prompt (screening) and all continuations of a prefix
+  (core A/B) are generated as one batch (`generate_batch`), 6–9× faster. Batched kernels are not bitwise equal to
+  single-sequence ones: recorded H/S differ from single-sequence teacher forcing by max 0.036 / 0.18 bit (p99 0.024 /
+  0.055, `_validation/batch-8b.json`), the bf16 noise level of Entropy Trail D-021. Tolerance for batched recordings:
+  max |ΔH| ≤ 0.05 bit. The first ~60 samples of the T = 1 screening were generated singly (meta `generator`).
+
 ## Fixed choices
 
 - Two model runs never at once on the Studio; runs yield to the Studio's other model services.

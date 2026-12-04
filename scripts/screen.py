@@ -18,7 +18,7 @@ from entropytrail.model import tokenizer_io
 from entropytrail.storage import is_done, write_run
 
 from leanforks import datasets, prover
-from leanforks.generate import generate
+from leanforks.generate import generate, generate_batch
 from leanforks.model import load
 
 ROOT = Path("/Volumes/Data/lean-forks")
@@ -37,6 +37,7 @@ def main() -> None:
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--dataset", default="minif2f")
     ap.add_argument("--max-tokens", type=int)
+    ap.add_argument("--batch", action="store_true", help="all missing samples of a problem in one batch")
     a = ap.parse_args()
 
     run = f"{a.model.split('/')[-1]}-{a.mode}-t{str(a.temperature).replace('.', 'p')}"
@@ -54,24 +55,34 @@ def main() -> None:
     done = 0
     for p in probs:
         ids = prover.prompt_ids(tok, p["formal_statement"], a.mode)
-        for s in range(a.k):
+        missing = [s for s in range(a.k) if not is_done(out / p["name"] / f"{s:03d}")]
+        if not missing:
+            continue
+        if a.batch:
+            bseed = seed_of(run, p["name"], "batch", *missing)
+            recs = generate_batch(model, tok, ids, len(missing), seed=bseed, temperature=a.temperature,
+                                  max_tokens=max_tokens, eos_ids=eos, token_texts=tt, stop=stop)
+            jobs = [(s, r, {"generator": "batch", "batch_seed": bseed, "row": i, "seed": None})
+                    for i, (s, r) in enumerate(zip(missing, recs))]
+        else:
+            jobs = []
+            for s in missing:
+                seed = seed_of(run, p["name"], s)
+                rec = generate(model, tok, ids, seed=seed, temperature=a.temperature, max_tokens=max_tokens,
+                               eos_ids=eos, token_texts=tt, stop=stop)
+                jobs.append((s, rec, {"generator": "single", "seed": seed}))
+        for s, rec, gen in jobs:
             d = out / p["name"] / f"{s:03d}"
-            if is_done(d):
-                continue
-            seed = seed_of(run, p["name"], s)
-            rec = generate(model, tok, ids, seed=seed, temperature=a.temperature, max_tokens=max_tokens,
-                           eos_ids=eos, token_texts=tt, stop=stop)
             code, why = prover.assemble(p["formal_statement"], rec.text, a.mode)
             meta = {"run": run, "model": a.model, "mode": a.mode, "temperature": a.temperature,
-                    "dataset": a.dataset, "problem": p["name"], "sample": s, "seed": seed,
+                    "dataset": a.dataset, "problem": p["name"], "split": p.get("split"), "sample": s, **gen,
                     "max_tokens": max_tokens, "git_commit": commit, "assembled": why,
                     "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
             write_run(d, rec, meta)
             if code is not None:
                 (d / "proof.lean").write_text(code, encoding="utf-8")
             done += 1
-            print(f"{p['name']}/{s:03d} n={len(rec.tokens)} {rec.finish_reason} "
-                  f"{len(rec.tokens) / max(rec.seconds, 1e-9):.1f} tok/s {why}", flush=True)
+            print(f"{p['name']}/{s:03d} n={len(rec.tokens)} {rec.finish_reason} {why}", flush=True)
     print(f"screening complete: {done} new samples in {run}", flush=True)
 
 
