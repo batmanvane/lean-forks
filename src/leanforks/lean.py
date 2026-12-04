@@ -116,9 +116,18 @@ def _kill_tree(proc) -> None:
         pass
 
 
-def _run_batch(bodies: list[str], timeout: float) -> tuple[str, list[dict] | None]:
+def file_header(code: str) -> str:
+    """The import/option/open header of a Lean file (default HEADER if it has none), with maxHeartbeats pinned to
+    400000 so a dataset header cannot switch the limit off."""
+    head = split_header(code)[0].strip()
+    if not head:
+        return HEADER
+    return re.sub(r"set_option maxHeartbeats \d+", "set_option maxHeartbeats 400000", head)
+
+
+def _run_batch(bodies: list[str], timeout: float, header: str = HEADER) -> tuple[str, list[dict] | None]:
     """("ok", verdicts) or ("timeout" | "memout" | "crash", None)."""
-    cmds = [json.dumps({"cmd": HEADER})] + [json.dumps({"cmd": _with_axiom_check(b), "env": 0}, ensure_ascii=False)
+    cmds = [json.dumps({"cmd": header})] + [json.dumps({"cmd": _with_axiom_check(b), "env": 0}, ensure_ascii=False)
                                          for b in bodies]
     import tempfile
     with tempfile.TemporaryFile("w+") as fin, tempfile.TemporaryFile("w+") as fout:
@@ -149,11 +158,20 @@ def _run_batch(bodies: list[str], timeout: float) -> tuple[str, list[dict] | Non
 
 
 def check_batch(codes: list[str], timeout_per_proof: float = 120.0) -> list[dict]:
-    """Verdict per Lean file, in order."""
-    bodies = [split_header(c)[1] for c in codes]
+    """Verdict per Lean file, in order. Files are grouped by their header (each group gets its own REPL env)."""
+    groups: dict[str, list[int]] = {}
+    for i, c in enumerate(codes):
+        groups.setdefault(file_header(c), []).append(i)
+    out: list[dict | None] = [None] * len(codes)
+    for header, idx in groups.items():
+        for i, v in zip(idx, _check_group([split_header(codes[i])[1] for i in idx], header, timeout_per_proof)):
+            out[i] = v
+    return out  # type: ignore[return-value]
 
+
+def _check_group(bodies: list[str], header: str, timeout_per_proof: float) -> list[dict]:
     def run(chunk: list[str]) -> list[dict]:
-        status, r = _run_batch(chunk, 30.0 + timeout_per_proof * len(chunk))
+        status, r = _run_batch(chunk, 30.0 + timeout_per_proof * len(chunk), header)
         if status == "ok":
             return r
         if len(chunk) == 1:

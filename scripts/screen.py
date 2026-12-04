@@ -17,13 +17,11 @@ from pathlib import Path
 from entropytrail.model import tokenizer_io
 from entropytrail.storage import is_done, write_run
 
-from leanforks import prover
+from leanforks import datasets, prover
 from leanforks.generate import generate
 from leanforks.model import load
 
 ROOT = Path("/Volumes/Data/lean-forks")
-DATASETS = {"minif2f": ROOT / "vendor/Goedel-Prover-V2/dataset/minif2f.jsonl",
-            "mobench": ROOT / "vendor/Goedel-Prover-V2/dataset/MOBench.jsonl"}
 MAX_TOKENS = {"noncot": 1536, "cot": 16384}
 
 
@@ -42,8 +40,10 @@ def main() -> None:
     a = ap.parse_args()
 
     run = f"{a.model.split('/')[-1]}-{a.mode}-t{str(a.temperature).replace('.', 'p')}"
+    if a.dataset != "minif2f":
+        run += f"-{a.dataset}"
     out = ROOT / run
-    probs = [json.loads(l) for l in DATASETS[a.dataset].read_text().splitlines()]
+    probs = datasets.load(a.dataset)
     random.Random(f"order:{a.dataset}").shuffle(probs)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                             cwd=Path(__file__).parent).stdout.strip()

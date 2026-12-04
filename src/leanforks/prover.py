@@ -67,6 +67,6 @@ def assemble(formal_statement: str, output: str, mode: str) -> tuple[str | None,
     body = proof_body(output, mode)
     if body is None:
         return None, "no proof found"
-    if re.search(r"\b(sorry|admit|native_decide)\b|apply\?|exact\?", _strip_comments(body)):
+    if re.search(r"\b(sorry|admit|native_decide|axiom|notation|infix|infixl|infixr|prefix|postfix|macro|macro_rules|syntax|elab|elab_rules|implemented_by|extern|unsafe|opaque)\b|apply\?|exact\?|set_option\s+maxHeartbeats", _strip_comments(body)):
         return None, "forbidden tactic"
     return formal_statement.split(":= by")[0] + ":= by" + body, "ok"
