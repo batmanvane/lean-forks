@@ -1,0 +1,132 @@
+{
+ "rollouts": 1680,
+ "sites": 70,
+ "problems": [
+  "amc12a_2013_p4",
+  "amc12b_2020_p13",
+  "mathd_algebra_756",
+  "mathd_algebra_80",
+  "mathd_numbertheory_233"
+ ],
+ "rollout_outcomes": {
+  "ok": 724,
+  "memout": 0,
+  "timeout": 0,
+  "forbidden": 476
+ },
+ "sample_same_sd_of_p_same_per_site": 0.060798920791248774,
+ "floor": {
+  "high": {
+   "n": 50,
+   "mean": 0.07677375,
+   "median": 0.0
+  },
+  "random": {
+   "n": 20,
+   "mean": 0.048953125,
+   "median": 0.0
+  }
+ },
+ "imp": {
+  "high": {
+   "n": 50,
+   "mean": 0.2508333333333333,
+   "median": 0.22916666666666669
+  },
+  "random": {
+   "n": 20,
+   "mean": 0.19166666666666665,
+   "median": 0.1875
+  }
+ },
+ "delta": {
+  "high": {
+   "n": 50,
+   "mean": 0.17405958333333335,
+   "median": 0.08371875000000001
+  },
+  "random": {
+   "n": 20,
+   "mean": 0.14271354166666667,
+   "median": 0.045083333333333336
+  }
+ },
+ "delta_no_sorry": {
+  "high": {
+   "n": 50,
+   "mean": 0.15572625,
+   "median": 0.0831875
+  },
+  "random": {
+   "n": 20,
+   "mean": 0.14271354166666667,
+   "median": 0.045083333333333336
+  }
+ },
+ "greedy_flip": {
+  "high": {
+   "n": 50,
+   "mean": 0.3266666666666667,
+   "median": 0.3333333333333333
+  },
+  "random": {
+   "n": 20,
+   "mean": 0.19999999999999998,
+   "median": 0.0
+  }
+ },
+ "greedy_flip_no_sorry": {
+  "high": {
+   "n": 50,
+   "mean": 0.31,
+   "median": 0.0
+  },
+  "random": {
+   "n": 20,
+   "mean": 0.19999999999999998,
+   "median": 0.0
+  }
+ },
+ "share_sites_with_sorry_alt": {
+  "high": {
+   "n": 50,
+   "mean": 0.16,
+   "median": 0.0
+  },
+  "random": {
+   "n": 20,
+   "mean": 0.1,
+   "median": 0.0
+  }
+ },
+ "mw_delta_high_vs_random_p": 0.26083224967745383,
+ "mw_delta_no_sorry_high_vs_random_p": 0.3588321293842481,
+ "spearman_H_delta": [
+  -0.011570354813275287,
+  0.9242634725480742
+ ],
+ "spearman_H_delta_no_sorry": [
+  -0.03711906354510671,
+  0.7603100475645724
+ ],
+ "spearman_delta_sample_vs_greedy_flip": [
+  0.7371200718173407,
+  3.447045016065283e-13
+ ],
+ "by_parent_ok": {
+  "False": {
+   "delta": 0.13202678571428572,
+   "p_same": 0.175
+  },
+  "True": {
+   "delta": 0.19818035714285714,
+   "p_same": 0.7357142857142858
+  }
+ },
+ "H_high_sites": {
+  "min": 0.12272188067436218,
+  "median": 1.392231523990631,
+  "max": 2.554964065551758
+ },
+ "H_random_sites_median": 0.00025405822816537693
+}
