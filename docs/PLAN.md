@@ -20,8 +20,8 @@ accepts (no `sorry`, standard axioms only). Then
 - **success probability** P(G | k) = Σ_{x∈G} p(x | k) (what screening estimates);
 - **value of a prefix** v(x<t) = P(G | k, x<t), with v(x<t) = Σₐ p(a | x<t) v(x<t, a) (a martingale along a sample);
 - **forking value** νₜ = Var_{a∼p}[v(x<t, a)] = Cₜ · κₜ, with fork probability Cₜ = 1 − Σₐ p(a)² (mechanically
-  tied to entropy, Cₜ ≤ Hₜ) and **fork consequence κₜ** (expected squared value difference given that two draws
-  differ); Σₜ E[νₜ] = P(G | k)(1 − P(G | k)) — the outcome uncertainty is spent exactly at the positions;
+  tied to entropy, Cₜ ≤ Hₜ) and **fork consequence κₜ** = νₜ / Cₜ (half the expected squared value difference
+  given that two draws differ); Σₜ E[νₜ] = P(G | k)(1 − P(G | k)) — the outcome uncertainty is spent exactly at the positions;
 - **taste in bits**: selecting successes turns p(· | k) into p(· | k, G); the information needed is
   KL(p(· | k, G) ‖ p(· | k)) = −log₂ P(G | k). Along a valid proof x* it splits exactly into per-token
   contributions: −log₂ P(G | k) = Σₜ log₂[v(x*≤t) / v(x*<t)] — the **causes** of the success. For a failed proof the
@@ -94,7 +94,8 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   index, proof state length.
 - **Outcome:** kernel acceptance via the REPL batch checker: no errors, no `sorry`, only propext /
   Classical.choice / Quot.sound (`#print axioms`), `native_decide` forbidden, 12 GB memory guard, timeout *pilot*;
-  local `notation`/`macro`/`set_option` in the proof body forbidden (to add); statement always from the dataset.
+  `axiom`, `notation`, `macro`, `syntax`, `elab`, `unsafe`, `opaque`, `extern`, `set_option maxHeartbeats` forbidden in
+  the proof body; statement always from the dataset.
 - **Unit of inference:** the problem (mixed models with problem random effect; cluster bootstrap).
 
 ## Power and cost (estimates; recomputed after phase 2)
