@@ -1,15 +1,19 @@
-"""Check Lean 4 proofs with the Lean REPL of the Goedel-Prover-V2 Mathlib workspace.
+"""Check Lean 4 proofs with the Lean REPL of the Goedel-Prover-V2 Mathlib workspace (batch mode).
 
-One REPL process loads Mathlib once (the header command); every proof is then checked in that environment.
-A proof passes if the REPL reports no message of severity "error", no "sorry", and finishes within the timeout.
+The REPL is run non-interactively: one process gets the shared header (Mathlib, Aesop, options) and a batch of
+proofs on stdin, each checked in the header's environment, and its JSON answers are read when it exits (Lean
+buffers its output on a pipe, so interactive use would block). A batch that exceeds its time limit is split and
+re-run, down to single proofs; a single proof that still exceeds the limit counts as a timeout.
+
+A proof passes if the REPL reports no message of severity "error" and no "sorry".
 """
 from __future__ import annotations
 
 import json
 import os
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-
-import pexpect
 
 WORKSPACE = Path(os.environ.get("LEANFORKS_LEAN_WORKSPACE",
                                 "/Volumes/Data/lean-forks/vendor/Goedel-Prover-V2/mathlib4"))
@@ -29,52 +33,58 @@ def split_header(code: str) -> tuple[str, str]:
     return "\n".join(lines[:body_start]), "\n".join(lines[body_start:])
 
 
-class LeanChecker:
-    def __init__(self, timeout: float = 300.0, startup_timeout: float = 900.0):
-        self.timeout = timeout
-        self.child = pexpect.spawn(LAKE, ["exe", "repl"], cwd=str(WORKSPACE), encoding="utf-8",
-                                   echo=False, timeout=startup_timeout, maxread=1_000_000)
-        r = self._send({"cmd": HEADER}, startup_timeout)
-        if "env" not in r:
-            raise RuntimeError(f"Lean REPL did not load the header: {r}")
-        self.env = r["env"]
+def _parse(stdout: str) -> list[dict]:
+    out, buf = [], []
+    for line in stdout.splitlines():
+        if line.strip():
+            buf.append(line)
+        elif buf:
+            out.append(json.loads("\n".join(buf)))
+            buf = []
+    if buf:
+        out.append(json.loads("\n".join(buf)))
+    return out
 
-    def _send(self, obj: dict, timeout: float) -> dict:
-        self.child.sendline(json.dumps(obj, ensure_ascii=False))
-        self.child.sendline("")  # the REPL reads one command per blank-line-terminated block
-        buf = ""
-        while True:
-            line = self.child.readline() if timeout is None else self._readline(timeout)
-            buf += line
-            try:
-                return json.loads(buf)
-            except json.JSONDecodeError:
-                continue
 
-    def _readline(self, timeout: float) -> str:
-        self.child.expect("\n", timeout=timeout)
-        return (self.child.before or "") + "\n"
+def _verdict(r: dict) -> dict:
+    msgs = r.get("messages", [])
+    errors = [m.get("data", "") for m in msgs if m.get("severity") == "error"]
+    sorry = bool(r.get("sorries")) or any("declaration uses 'sorry'" in m.get("data", "") for m in msgs)
+    return {"ok": not errors and not sorry, "errors": errors[:5], "sorry": sorry, "timeout": False}
 
-    def check(self, code: str) -> dict:
-        """{'ok': bool, 'errors': [...], 'sorry': bool, 'timeout': bool}. Uses the shared Mathlib environment;
-        the file's own header lines are dropped (all problems use the same imports)."""
-        _, body = split_header(code)
-        try:
-            r = self._send({"cmd": body, "env": self.env}, self.timeout)
-        except pexpect.TIMEOUT:
-            self.restart()
-            return {"ok": False, "errors": ["timeout"], "sorry": False, "timeout": True}
-        msgs = r.get("messages", [])
-        errors = [m.get("data", "") for m in msgs if m.get("severity") == "error"]
-        sorry = bool(r.get("sorries")) or any("declaration uses 'sorry'" in m.get("data", "") for m in msgs)
-        return {"ok": not errors and not sorry, "errors": errors, "sorry": sorry, "timeout": False}
 
-    def restart(self) -> None:
-        self.close()
-        self.__init__(self.timeout)
+def _run_batch(bodies: list[str], timeout: float) -> list[dict] | None:
+    cmds = [json.dumps({"cmd": HEADER})] + [json.dumps({"cmd": b, "env": 0}, ensure_ascii=False) for b in bodies]
+    try:
+        p = subprocess.run([LAKE, "exe", "repl"], cwd=str(WORKSPACE), input="\n\n".join(cmds) + "\n\n",
+                           capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None
+    res = _parse(p.stdout)
+    if len(res) != len(bodies) + 1 or "env" not in res[0]:
+        raise RuntimeError(f"unexpected REPL output ({len(res)} answers for {len(bodies)} proofs): {p.stdout[-500:]}")
+    return [_verdict(r) for r in res[1:]]
 
-    def close(self) -> None:
-        try:
-            self.child.terminate(force=True)
-        except Exception:  # noqa: BLE001
-            pass
+
+def check_batch(codes: list[str], timeout_per_proof: float = 120.0) -> list[dict]:
+    """Verdict per Lean file, in order."""
+    bodies = [split_header(c)[1] for c in codes]
+
+    def run(chunk: list[str]) -> list[dict]:
+        r = _run_batch(chunk, 30.0 + timeout_per_proof * len(chunk))
+        if r is not None:
+            return r
+        if len(chunk) == 1:
+            return [{"ok": False, "errors": ["timeout"], "sorry": False, "timeout": True}]
+        mid = len(chunk) // 2
+        return run(chunk[:mid]) + run(chunk[mid:])
+
+    return run(bodies) if bodies else []
+
+
+def check_many(codes: list[str], workers: int = 8, batch: int = 16, timeout_per_proof: float = 120.0) -> list[dict]:
+    """Check many Lean files with ``workers`` REPL processes in parallel."""
+    chunks = [codes[i:i + batch] for i in range(0, len(codes), batch)]
+    with ThreadPoolExecutor(workers) as ex:
+        parts = list(ex.map(lambda c: check_batch(c, timeout_per_proof), chunks))
+    return [v for part in parts for v in part]

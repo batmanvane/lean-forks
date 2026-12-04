@@ -18,3 +18,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/leanforks"]
+[tool.pytest.ini_options]
+markers = ["slow: needs model weights"]
+addopts = "-m \"not slow\""
