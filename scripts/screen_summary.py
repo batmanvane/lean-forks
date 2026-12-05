@@ -1,4 +1,5 @@
-"""Pass rates per problem of a screening run and the phase-2 gate (>= 25 problems with 10-90 % pass rate).
+"""Pass rates per problem of a screening run and the gates: v1 (>= 25 problems at 10-90 %) and plan v2 phase 1
+(Core A: >= 60 problems at 15-85 %; Core B: >= 40 problems at 2-30 % with a valid proof; disjoint assignment possible).
 
     uv run python scripts/screen_summary.py <run>     # writes results/<run>/rates.json and summary.json
 """
@@ -27,6 +28,12 @@ def main() -> None:
                "solved_k_of_n": dict(sorted(collections.Counter(sum(v) for v in by.values()).items())),
                "outcomes": dict(why.most_common()), "gate_problems_10_90": len(mid), "gate_passed": len(mid) >= 25,
                "gate_list": mid}
+    a = {p for p, r in rates.items() if 0.15 <= r <= 0.85}
+    b = {p for p, r in rates.items() if 0 < r <= 0.30}
+    both = a & b
+    feasible = len(a - b) + len(both) >= 60 and len(b - a) + len(both) >= 40 and len(a | b) >= 100
+    summary["gate_v2"] = {"core_a_15_85": len(a), "core_b_2_30_valid": len(b), "overlap": len(both),
+                          "a_only": len(a - b), "b_only": len(b - a), "disjoint_feasible": feasible}
     out = Path(__file__).parent.parent / "results" / run
     out.mkdir(parents=True, exist_ok=True)
     (out / "rates.json").write_text(json.dumps(rates, indent=1))
