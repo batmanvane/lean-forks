@@ -1,0 +1,185 @@
+"""Core B (plan v2): can taste be handed over? Hint arms on low-success problems.
+
+    uv run python scripts/core_b.py --tag pilot --problems 5 [--samples 32] [--hint-tokens 12] [--n 8]
+
+Problems: seeded draw from the T = 1 screening's problems at 2-30 % with a valid proof (``--pool b_only`` excludes the
+15-30 % band shared with core A until the freeze assigns it). Per problem one valid proof (seeded) is the source.
+
+Hint = a Lean comment line ``-- Hint: <text>`` placed directly before ``theorem`` inside the code block of the non-CoT
+prompt (the model's output format is unchanged; the statement still comes from the dataset). Hint texts of the proof
+arms are windows of exactly ``hint_tokens`` proof tokens starting at the beginning of a tactic line (line breaks
+become " ; "), so all proof arms leak the same amount of proof text:
+
+    cause    line containing the largest taste contribution log2[v(i+1)/v(i)] (Jeffreys) on the source proof,
+             located with ValueTracer.trace (n continuations per point, bisection)
+    entropy  line containing the highest-entropy proof token
+    random   line containing a seeded random proof token
+    opening  the first line
+    generic  a strategy skeleton from GENERIC (seeded), cut/padded to the same token count
+    placebo  an irrelevant comment from PLACEBO, same token count
+    none     no hint
+
+Writes /Volumes/Data/lean-forks/core-b-<tag>/<problem>/ with source.json (trace, hint positions and texts) and
+<arm>.jsonl (one row per sample: ids, valid_file, ok); a finished arm file is not redone.
+"""
+import argparse
+import json
+import math
+import random
+import subprocess
+from pathlib import Path
+
+import pandas as pd
+
+from entropytrail.model import tokenizer_io
+
+from leanforks import datasets, prover
+from leanforks.model import load
+from leanforks.rollout import lean_assemble, lean_check, mlx_sampler
+from leanforks.tokens import tactic_boundaries
+from leanforks.value import ValueTracer, seed_of
+
+ROOT = Path("/Volumes/Data/lean-forks")
+RUN = "Goedel-Prover-V2-8B-noncot-t1p0-minif2f-v2c"
+MODEL = "Goedel-LM/Goedel-Prover-V2-8B"
+REPO = Path(__file__).parent.parent
+ARMS = ["none", "placebo", "generic", "opening", "random", "entropy", "cause"]
+GENERIC = [
+    "reduce to a polynomial inequality, then nlinarith with squares of differences",
+    "case split on the parity, then omega in each case",
+    "substitute the hypotheses, simplify with norm_num, then close with linarith",
+    "induction on n; the step follows from ring_nf and the hypothesis",
+    "rewrite with the given equations, then field_simp and ring",
+    "bound each term with positivity, then combine with nlinarith",
+    "use modular arithmetic: reduce mod a small number and decide",
+    "prove an auxiliary claim with have, then finish with simp",
+]
+PLACEBO = [
+    "this file was formatted with the default settings of the editor and checked on a laptop",
+    "the weather in the north will be cloudy with a chance of light rain later in the week",
+    "remember to keep the line length below one hundred characters in the source files",
+]
+
+
+def fence_pos(texts: list[str]) -> int:
+    text = ""
+    for i, t in enumerate(texts):
+        text += t
+        if "```" in text:
+            return i
+    return len(texts)
+
+
+def hinted_prompt(stmt: str, hint: str | None) -> str:
+    code = stmt.split(":= by")[0] + ":= by"
+    if hint is not None:
+        i = code.find("theorem")
+        code = code[:i] + f"-- Hint: {hint}\n" + code[i:]
+    return "Complete the following Lean 4 code:\n\n```lean4\n" + code
+
+
+def window(tok, ids: list[int], start: int, L: int) -> str:
+    return " ; ".join(s.strip() for s in tok.decode(ids[start:start + L]).split("\n") if s.strip())
+
+
+def fit(tok, text: str, L: int) -> str:
+    """Exactly L tokens of ``text`` (repeated if too short)."""
+    ids = tok.encode(" " + text, add_special_tokens=False)
+    while len(ids) < L:
+        ids = ids + ids
+    return tok.decode(ids[:L]).strip()
+
+
+def line_start(bounds: list[int], pos: int) -> int:
+    return max(b for b in bounds if b <= pos)
+
+
+def problem_pool(kind: str) -> list[str]:
+    rates = json.loads((REPO / "results" / RUN / "rates.json").read_text())
+    a = {p for p, r in rates.items() if 0.15 <= r <= 0.85}
+    b = {p for p, r in rates.items() if 0 < r <= 0.30}
+    pool = sorted(b - a if kind == "b_only" else b)
+    random.Random("core-b-problems").shuffle(pool)
+    return pool
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--problems", type=int, default=5)
+    ap.add_argument("--pool", choices=["b_only", "b"], default="b_only")
+    ap.add_argument("--samples", type=int, default=32)
+    ap.add_argument("--hint-tokens", type=int, default=12)
+    ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--jump", type=float, default=0.25)
+    a = ap.parse_args()
+
+    stmts = {p["name"]: p["formal_statement"] for p in datasets.load("minif2f-v2c")}
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=REPO).stdout.strip()
+    probs = problem_pool(a.pool)[:a.problems]
+    base = ROOT / f"core-b-{a.tag}"
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "plan.json").write_text(json.dumps(probs, indent=1))
+    model, tok = load(MODEL)
+    eos, tt = tokenizer_io(tok)
+    check, L = lean_check(), a.hint_tokens
+    for p in probs:
+        out = base / p
+        out.mkdir(exist_ok=True)
+        stmt = stmts[p]
+        src_file = out / "source.json"
+        if src_file.exists():
+            src = json.loads(src_file.read_text())
+        else:
+            valid = sorted(d.name for d in (ROOT / RUN / p).glob("[0-9][0-9][0-9]")
+                           if json.loads((d / "check.json").read_text())["ok"])
+            parent = random.Random(f"core-b-source:{p}").choice(valid)
+            ptok = pd.read_parquet(ROOT / RUN / p / parent / "tokens.parquet")
+            texts = list(ptok["text"])
+            fence = fence_pos(texts)
+            ids = [int(t) for t in ptok["token_id"].iloc[:fence + 1]]
+            bounds = tactic_boundaries(texts[:fence])
+            vt = ValueTracer(sample=mlx_sampler(model, tok, prover.prompt_ids(tok, stmt, "noncot"), eos_ids=eos,
+                                                token_texts=tt),
+                             check=check, assemble=lean_assemble(tok, stmt), parent_ids=ids,
+                             key=f"core-b-{a.tag}|{p}|{parent}", n=a.n, jump=a.jump)
+            est = vt.trace(bounds, True)
+            steps = [(math.log2(e2.v_jeffreys / e1.v_jeffreys), e1.pos) for e1, e2 in zip(est, est[1:])
+                     if e2.pos - e1.pos == 1]
+            cause = max(steps)[1] if steps else bounds[0]
+            H = [float(h) for h in ptok["H"].iloc[:fence]]
+            ent = max(range(fence), key=lambda i: H[i])
+            rnd = random.Random(seed_of(a.tag, p, "random")).randrange(fence)
+            pos = {"cause": cause, "entropy": ent, "random": rnd, "opening": 0}
+            hints: dict[str, str | None] = {arm: window(tok, ids, line_start(bounds, q), L) for arm, q in pos.items()}
+            hints["generic"] = fit(tok, random.Random(seed_of(a.tag, p, "generic")).choice(GENERIC), L)
+            hints["placebo"] = fit(tok, random.Random(seed_of(a.tag, p, "placebo")).choice(PLACEBO), L)
+            hints["none"] = None
+            src = {"problem": p, "parent": parent, "fence": fence, "boundaries": bounds, "positions": pos,
+                   "H_at": {k: H[v] for k, v in pos.items()}, "cause_found": bool(steps), "hints": hints,
+                   "estimates": [{"pos": e.pos, "n": e.n, "k": e.k} for e in est],
+                   "trace_rollouts": len(vt.rollouts), "samples": a.samples, "hint_tokens": L,
+                   "git_commit": commit}
+            src_file.write_text(json.dumps(src, indent=1))
+        assemble = lean_assemble(tok, stmt)
+        for arm in ARMS:
+            f = out / f"{arm}.jsonl"
+            if f.exists():
+                continue
+            prompt = list(tok.encode(hinted_prompt(stmt, src["hints"][arm])))
+            sample = mlx_sampler(model, tok, prompt, eos_ids=eos, token_texts=tt)
+            rows = sample([], [None] * a.samples, seed_of("core-b", a.tag, p, arm))
+            files = [assemble(r) for r in rows]
+            idx = [i for i, c in enumerate(files) if c is not None]
+            verdicts = check([files[i] for i in idx]) if idx else []
+            ok = [False] * len(rows)
+            for i, v in zip(idx, verdicts):
+                ok[i] = v
+            f.write_text("".join(json.dumps({"row": i, "ids": r, "valid_file": c is not None, "ok": o}) + "\n"
+                                 for i, (r, c, o) in enumerate(zip(rows, files, ok))))
+            print(f"{p} {arm:8s} {sum(ok)}/{len(ok)}  hint={src['hints'][arm]!r}", flush=True)
+    print("core B complete", flush=True)
+
+
+if __name__ == "__main__":
+    main()
