@@ -10,7 +10,8 @@ n continuations sampled from the model (T = 1) and checked by the Lean kernel. A
   recorded top-k) plus ``tail`` draws from the rest of the top-k; ``j`` continuations each, the alternative forced as
   first token. Gives per-alternative success rates for ν = Var_a[v(i, a)] = C · κ.
 
-The model side is a ``Sampler`` (prefix ids, forced token, seed -> full output ids); the kernel side is ``check``
+The model side is a batched ``Sampler`` (prefix ids, one forced first token or None per row, seed -> full output ids
+per row; P-001: all continuations of a prefix in one batch); the kernel side is ``check``
 (list of Lean files -> verdicts). Both are injected so the logic is testable without a model or Lean.
 """
 from __future__ import annotations
@@ -23,8 +24,9 @@ from typing import Callable, Protocol
 
 
 class Sampler(Protocol):
-    def __call__(self, prefix_ids: list[int], forced: int | None, seed: int) -> list[int]:
-        """Full output token ids: the prefix, the forced token (if any), then the sampled continuation."""
+    def __call__(self, prefix_ids: list[int], forced: list[int | None], seed: int) -> list[list[int]]:
+        """One row per entry of ``forced``: the prefix, the forced token (if not None), then the sampled
+        continuation (full output token ids)."""
         ...
 
 
@@ -59,30 +61,26 @@ class ValueTracer:
     cache: dict[int, Estimate] = field(default_factory=dict)
     rollouts: list[dict] = field(default_factory=list)   # every continuation, for storage
 
-    def _run(self, prefix_len: int, forced: int | None, reps: int, tag: str) -> int:
+    def _run(self, prefix_len: int, forced: list[int | None], tag: str) -> list[bool]:
+        """One batch of continuations of the parent's first ``prefix_len`` tokens; per row ok."""
         prefix = self.parent_ids[:prefix_len]
-        files, recs = [], []
-        for r in range(reps):
-            seed = seed_of(self.key, tag, prefix_len, forced, r)
-            text_ids = self.sample(prefix, forced, seed)
-            code = self.assemble(text_ids)
-            recs.append({"tag": tag, "pos": prefix_len, "forced": forced, "rep": r, "seed": seed, "ids": text_ids,
-                         "code": code})
-            files.append(code)
+        seed = seed_of(self.key, tag, prefix_len, *forced)
+        rows = self.sample(prefix, forced, seed)
+        files = [self.assemble(ids) for ids in rows]
         idx = [i for i, c in enumerate(files) if c is not None]
         verdicts = self.check([files[i] for i in idx]) if idx else []
-        ok = [False] * reps
+        ok = [False] * len(rows)
         for i, v in zip(idx, verdicts):
             ok[i] = bool(v)
-        for rec, o in zip(recs, ok):
-            rec["ok"] = o
-        self.rollouts.extend(recs)
-        return sum(ok)
+        for r, (ids, code, o, f) in enumerate(zip(rows, files, ok, forced)):
+            self.rollouts.append({"tag": tag, "pos": prefix_len, "forced": f, "row": r, "seed": seed,
+                                  "ids": ids[prefix_len:], "valid_file": code is not None, "ok": o})
+        return ok
 
     def value(self, pos: int) -> Estimate:
         """v at prefix length ``pos`` (0 <= pos <= len(parent_ids))."""
         if pos not in self.cache:
-            self.cache[pos] = Estimate(pos, self.n, self._run(pos, None, self.n, "v"))
+            self.cache[pos] = Estimate(pos, self.n, sum(self._run(pos, [None] * self.n, "v")))
         return self.cache[pos]
 
     def trace(self, boundaries: list[int], outcome_ok: bool) -> list[Estimate]:
@@ -122,12 +120,11 @@ class ValueTracer:
                 pick = rng.choices(range(len(rest)), weights=w)[0]
                 tails.append(rest.pop(pick))
                 w.pop(pick)
-        alts = []
-        for kind, idxs in (("head", head), ("tail", tails)):
-            for i in idxs:
-                t = int(topk_ids[i])
-                k = self._run(pos, t, j, "branch")
-                alts.append({"token": t, "p": float(topk_p[i]), "kind": kind, "n": j, "k": k})
+        chosen = [("head", i) for i in head] + [("tail", i) for i in tails]
+        forced = [int(topk_ids[i]) for _, i in chosen for _ in range(j)]
+        ok = self._run(pos, forced, "branch") if forced else []
+        alts = [{"token": int(topk_ids[i]), "p": float(topk_p[i]), "kind": kind, "n": j,
+                 "k": sum(ok[a * j:(a + 1) * j])} for a, (kind, i) in enumerate(chosen)]
         return {"pos": pos, "covered_mass": cum, "alts": alts}
 
 

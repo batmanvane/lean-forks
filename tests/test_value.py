@@ -8,15 +8,18 @@ PARENT = [1, 2, 3, 4, 5, 7, 9, 9, 9, 9, 9, 9]     # valid: token 7 at index 5 de
 def make(parent=PARENT, p7=0.3):
     def sample(prefix, forced, seed):
         rng = random.Random(seed)
-        out = list(prefix)
-        if forced is not None:
-            out.append(forced)
-        while len(out) < len(parent):
-            if len(out) == 5:
-                out.append(7 if rng.random() < p7 else 8)
-            else:
-                out.append(9)
-        return out
+        rows = []
+        for f in forced:
+            out = list(prefix)
+            if f is not None:
+                out.append(f)
+            while len(out) < len(parent):
+                if len(out) == 5:
+                    out.append(7 if rng.random() < p7 else 8)
+                else:
+                    out.append(9)
+            rows.append(out)
+        return rows
 
     def assemble(ids):
         return "ok" if ids[5] == 7 else "bad"
