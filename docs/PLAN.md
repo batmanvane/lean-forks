@@ -46,8 +46,11 @@ Literature (CreditFilter 2611.27227 on math: κ flat in entropy rank except the 
 
 **Core B — can taste be handed over?** (inverse, intervention)
 
-On problems with low success probability, a short hint h is added to the prompt (a Lean comment of fixed token
-length, *pilot*: 12 tokens) and P(G | k, h) is measured. Hint arms, all of equal length:
+On problems with low success probability, a short hint h is added to the prompt (a Lean comment before the
+theorem) and P(G | k, h) is measured. Hint length per problem: L = token length of the whole cause line, capped at
+24 tokens (tactic lines in valid T = 1 proofs: median 8, p75 18, p90 27 tokens), so the cause is never cut; all other
+arms get exactly L tokens; L is a covariate. Pilot length controls: cause and random as fixed 12- and 24-token
+windows. Hint arms, all of equal length:
 
 - **cause**: the tactic line at the largest taste contribution of a valid proof of that problem (from Core A's method);
 - **entropy**: the tactic line at the highest-entropy position of the same proof;

@@ -1,14 +1,18 @@
 """Core B (plan v2): can taste be handed over? Hint arms on low-success problems.
 
-    uv run python scripts/core_b.py --tag pilot --problems 5 [--samples 32] [--hint-tokens 12] [--n 8]
+    uv run python scripts/core_b.py --tag pilot --problems 5 [--samples 32] [--cap 24] [--controls 12,24] [--n 8]
 
 Problems: seeded draw from the T = 1 screening's problems at 2-30 % with a valid proof (``--pool b_only`` excludes the
 15-30 % band shared with core A until the freeze assigns it). Per problem one valid proof (seeded) is the source.
 
 Hint = a Lean comment line ``-- Hint: <text>`` placed directly before ``theorem`` inside the code block of the non-CoT
-prompt (the model's output format is unchanged; the statement still comes from the dataset). Hint texts of the proof
-arms are windows of exactly ``hint_tokens`` proof tokens starting at the beginning of a tactic line (line breaks
-become " ; "), so all proof arms leak the same amount of proof text:
+prompt (the model's output format is unchanged; the statement still comes from the dataset).
+
+Hint length per problem: L = the token length of the whole cause line, capped at ``cap`` (so the cause is never cut).
+The other proof arms are windows of exactly L proof tokens starting at the beginning of their tactic line (line
+breaks become " ; "); generic and placebo are cut/repeated to L tokens. All arms thus leak the same amount of text;
+L is a covariate in the analysis. Length controls (pilot): cause and random as fixed windows of each length in
+``controls`` (arms ``cause@12`` etc.), to see how much length alone moves success.
 
     cause    line containing the largest taste contribution log2[v(i+1)/v(i)] (Jeffreys) on the source proof,
              located with ValueTracer.trace (n continuations per point, bisection)
@@ -109,7 +113,8 @@ def main() -> None:
     ap.add_argument("--problems", type=int, default=5)
     ap.add_argument("--pool", choices=["b_only", "b"], default="b_only")
     ap.add_argument("--samples", type=int, default=32)
-    ap.add_argument("--hint-tokens", type=int, default=12)
+    ap.add_argument("--cap", type=int, default=24)
+    ap.add_argument("--controls", default="12,24", help="fixed window lengths for cause/random ('' = none)")
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--jump", type=float, default=0.25)
     a = ap.parse_args()
@@ -122,7 +127,8 @@ def main() -> None:
     (base / "plan.json").write_text(json.dumps(probs, indent=1))
     model, tok = load(MODEL)
     eos, tt = tokenizer_io(tok)
-    check, L = lean_check(), a.hint_tokens
+    check = lean_check()
+    controls = [int(x) for x in a.controls.split(",") if x]
     for p in probs:
         out = base / p
         out.mkdir(exist_ok=True)
@@ -151,7 +157,12 @@ def main() -> None:
             ent = max(range(fence), key=lambda i: H[i])
             rnd = random.Random(seed_of(a.tag, p, "random")).randrange(fence)
             pos = {"cause": cause, "entropy": ent, "random": rnd, "opening": 0}
+            c0 = line_start(bounds, cause)
+            L = min(min([b for b in bounds if b > c0] + [fence]) - c0, a.cap)
             hints: dict[str, str | None] = {arm: window(tok, ids, line_start(bounds, q), L) for arm, q in pos.items()}
+            for n_tok in controls:
+                for arm in ("cause", "random"):
+                    hints[f"{arm}@{n_tok}"] = window(tok, ids, line_start(bounds, pos[arm]), n_tok)
             hints["generic"] = fit(tok, random.Random(seed_of(a.tag, p, "generic")).choice(GENERIC), L)
             hints["placebo"] = fit(tok, random.Random(seed_of(a.tag, p, "placebo")).choice(PLACEBO), L)
             hints["none"] = None
@@ -159,10 +170,11 @@ def main() -> None:
                    "H_at": {k: H[v] for k, v in pos.items()}, "cause_found": bool(steps), "hints": hints,
                    "estimates": [{"pos": e.pos, "n": e.n, "k": e.k} for e in est],
                    "trace_rollouts": len(vt.rollouts), "samples": a.samples, "hint_tokens": L,
+                   "cause_line_tokens": min([b for b in bounds if b > c0] + [fence]) - c0, "cap": a.cap,
                    "git_commit": commit}
             src_file.write_text(json.dumps(src, indent=1))
         assemble = lean_assemble(tok, stmt)
-        for arm in ARMS:
+        for arm in ARMS + [k for k in src["hints"] if "@" in k]:
             f = out / f"{arm}.jsonl"
             if f.exists():
                 continue
