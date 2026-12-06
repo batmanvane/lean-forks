@@ -46,3 +46,12 @@ def test_branch_measures_the_fork():
     f = forking_value(b["alts"])
     assert abs(f["C"] - (1 - 0.7**2 - 0.3**2)) < 1e-9
     assert abs(f["nu"] - 0.21) < 1e-9 and abs(f["kappa"] - 0.5) < 1e-9   # var of Bernoulli(0.3); kappa = (1-0)^2/2
+
+
+def test_confirm_tops_up_and_keeps_real_steps():
+    vt = make()
+    vt.n = 8
+    vt.trace(boundaries=[0, 4, 8], outcome_ok=True)
+    steps = vt.confirm(32)
+    assert steps == [5]
+    assert vt.cache[5].n == 32 and vt.cache[6].n == 32

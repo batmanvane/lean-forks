@@ -1,21 +1,25 @@
 """Core B (plan v2): can taste be handed over? Hint arms on low-success problems.
 
-    uv run python scripts/core_b.py --tag pilot --problems 5 [--samples 32] [--cap 24] [--controls 12,24] [--n 8]
+    uv run python scripts/core_b.py --tag pilot2 --problems 5 [--samples 32] [--min-len 12] [--cap 24] [--controls ""]
+        [--placement before_theorem,in_proof] [--arms none,placebo,cause,entropy,random] [--n 16] [--n-confirm 32]
 
 Problems: seeded draw from the T = 1 screening's problems at 2-30 % with a valid proof (``--pool b_only`` excludes the
 15-30 % band shared with core A until the freeze assigns it). Per problem one valid proof (seeded) is the source.
 
-Hint = a Lean comment line ``-- Hint: <text>`` placed directly before ``theorem`` inside the code block of the non-CoT
-prompt (the model's output format is unchanged; the statement still comes from the dataset).
+Hint = a Lean comment line ``-- Hint: <text>``, placed either directly before ``theorem`` (``before_theorem``, pilot 1)
+or as the first line of the proof after ``:= by`` (``in_proof``; the model writes such comments itself), in the non-CoT
+prompt. The statement always comes from the dataset; for ``in_proof`` the hint line is part of the checked file
+(a comment).
 
-Hint length per problem: L = the token length of the whole cause line, capped at ``cap`` (so the cause is never cut).
+Hint length per problem: L = the token length of the whole cause line, clamped to [min_len, cap] (pilot 1 had no
+minimum and produced 4-token hints).
 The other proof arms are windows of exactly L proof tokens starting at the beginning of their tactic line (line
 breaks become " ; "); generic and placebo are cut/repeated to L tokens. All arms thus leak the same amount of text;
 L is a covariate in the analysis. Length controls (pilot): cause and random as fixed windows of each length in
 ``controls`` (arms ``cause@12`` etc.), to see how much length alone moves success.
 
     cause    line containing the largest taste contribution log2[v(i+1)/v(i)] (Jeffreys) on the source proof,
-             located with ValueTracer.trace (n continuations per point, bisection)
+             located with ValueTracer.trace (n continuations per point, bisection) and confirmed steps (n_confirm)
     entropy  line containing the highest-entropy proof token
     random   line containing a seeded random proof token
     opening  the first line
@@ -24,7 +28,7 @@ L is a covariate in the analysis. Length controls (pilot): cause and random as f
     none     no hint
 
 Writes /Volumes/Data/lean-forks/core-b-<tag>/<problem>/ with source.json (trace, hint positions and texts) and
-<arm>.jsonl (one row per sample: ids, valid_file, ok); a finished arm file is not redone.
+<placement>/<arm>.jsonl ("none" once, at top level as none.jsonl) (one row per sample: ids, valid_file, ok); a finished arm file is not redone.
 """
 import argparse
 import json
@@ -74,12 +78,17 @@ def fence_pos(texts: list[str]) -> int:
     return len(texts)
 
 
-def hinted_prompt(stmt: str, hint: str | None) -> str:
+def hint_line(hint: str | None, placement: str) -> str:
+    """Text appended after ``:= by`` in the prompt (and prepended to the output when assembling)."""
+    return f"\n  -- Hint: {hint}\n" if hint is not None and placement == "in_proof" else ""
+
+
+def hinted_prompt(stmt: str, hint: str | None, placement: str = "before_theorem") -> str:
     code = stmt.split(":= by")[0] + ":= by"
-    if hint is not None:
+    if hint is not None and placement == "before_theorem":
         i = code.find("theorem")
         code = code[:i] + f"-- Hint: {hint}\n" + code[i:]
-    return "Complete the following Lean 4 code:\n\n```lean4\n" + code
+    return "Complete the following Lean 4 code:\n\n```lean4\n" + code + hint_line(hint, placement)
 
 
 def window(tok, ids: list[int], start: int, L: int) -> str:
@@ -113,9 +122,13 @@ def main() -> None:
     ap.add_argument("--problems", type=int, default=5)
     ap.add_argument("--pool", choices=["b_only", "b"], default="b_only")
     ap.add_argument("--samples", type=int, default=32)
+    ap.add_argument("--min-len", type=int, default=12)
     ap.add_argument("--cap", type=int, default=24)
-    ap.add_argument("--controls", default="12,24", help="fixed window lengths for cause/random ('' = none)")
-    ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--controls", default="", help="fixed window lengths for cause/random, e.g. 12,24")
+    ap.add_argument("--placement", default="before_theorem,in_proof")
+    ap.add_argument("--arms", default="none,placebo,cause,entropy,random")
+    ap.add_argument("--n-confirm", type=int, default=32)
+    ap.add_argument("--n", type=int, default=16)
     ap.add_argument("--jump", type=float, default=0.25)
     a = ap.parse_args()
 
@@ -149,16 +162,18 @@ def main() -> None:
                                                 token_texts=tt),
                              check=check, assemble=lean_assemble(tok, stmt), parent_ids=ids,
                              key=f"core-b-{a.tag}|{p}|{parent}", n=a.n, jump=a.jump)
-            est = vt.trace(bounds, True)
-            steps = [(math.log2(e2.v_jeffreys / e1.v_jeffreys), e1.pos) for e1, e2 in zip(est, est[1:])
-                     if e2.pos - e1.pos == 1]
-            cause = max(steps)[1] if steps else bounds[0]
+            vt.trace(bounds, True)
+            confirmed = set(vt.confirm(a.n_confirm))
+            est = [vt.cache[q] for q in sorted(vt.cache)]
+            steps = [(e1.pos in confirmed, math.log2(e2.v_jeffreys / e1.v_jeffreys), e1.pos)
+                     for e1, e2 in zip(est, est[1:]) if e2.pos - e1.pos == 1]
+            cause = max(steps)[2] if steps else bounds[0]
             H = [float(h) for h in ptok["H"].iloc[:fence]]
             ent = max(range(fence), key=lambda i: H[i])
             rnd = random.Random(seed_of(a.tag, p, "random")).randrange(fence)
             pos = {"cause": cause, "entropy": ent, "random": rnd, "opening": 0}
             c0 = line_start(bounds, cause)
-            L = min(min([b for b in bounds if b > c0] + [fence]) - c0, a.cap)
+            L = max(a.min_len, min(min([b for b in bounds if b > c0] + [fence]) - c0, a.cap))
             hints: dict[str, str | None] = {arm: window(tok, ids, line_start(bounds, q), L) for arm, q in pos.items()}
             for n_tok in controls:
                 for arm in ("cause", "random"):
@@ -167,21 +182,26 @@ def main() -> None:
             hints["placebo"] = fit(tok, random.Random(seed_of(a.tag, p, "placebo")).choice(PLACEBO), L)
             hints["none"] = None
             src = {"problem": p, "parent": parent, "fence": fence, "boundaries": bounds, "positions": pos,
-                   "H_at": {k: H[v] for k, v in pos.items()}, "cause_found": bool(steps), "hints": hints,
+                   "H_at": {k: H[v] for k, v in pos.items()}, "cause_found": bool(steps), "cause_confirmed": cause in confirmed, "hints": hints,
                    "estimates": [{"pos": e.pos, "n": e.n, "k": e.k} for e in est],
                    "trace_rollouts": len(vt.rollouts), "samples": a.samples, "hint_tokens": L,
-                   "cause_line_tokens": min([b for b in bounds if b > c0] + [fence]) - c0, "cap": a.cap,
+                   "cause_line_tokens": min([b for b in bounds if b > c0] + [fence]) - c0, "cap": a.cap, "min_len": a.min_len,
                    "git_commit": commit}
             src_file.write_text(json.dumps(src, indent=1))
-        assemble = lean_assemble(tok, stmt)
-        for arm in ARMS + [k for k in src["hints"] if "@" in k]:
-            f = out / f"{arm}.jsonl"
+        arms = [x for x in a.arms.split(",") if x] + [k for k in src["hints"] if "@" in k]
+        jobs = [("", "none")] if "none" in arms else []
+        jobs += [(pl, arm) for pl in a.placement.split(",") for arm in arms if arm != "none"]
+        for pl, arm in jobs:
+            f = out / pl / f"{arm}.jsonl" if pl else out / "none.jsonl"
             if f.exists():
                 continue
-            prompt = list(tok.encode(hinted_prompt(stmt, src["hints"][arm])))
+            f.parent.mkdir(exist_ok=True)
+            hint = src["hints"][arm]
+            head = hint_line(hint, pl)
+            prompt = list(tok.encode(hinted_prompt(stmt, hint, pl or "before_theorem")))
             sample = mlx_sampler(model, tok, prompt, eos_ids=eos, token_texts=tt)
-            rows = sample([], [None] * a.samples, seed_of("core-b", a.tag, p, arm))
-            files = [assemble(r) for r in rows]
+            rows = sample([], [None] * a.samples, seed_of("core-b", a.tag, p, pl, arm))
+            files = [prover.assemble(stmt, head + tok.decode(r), "noncot")[0] for r in rows]
             idx = [i for i, c in enumerate(files) if c is not None]
             verdicts = check([files[i] for i in idx]) if idx else []
             ok = [False] * len(rows)
@@ -189,7 +209,7 @@ def main() -> None:
                 ok[i] = v
             f.write_text("".join(json.dumps({"row": i, "ids": r, "valid_file": c is not None, "ok": o}) + "\n"
                                  for i, (r, c, o) in enumerate(zip(rows, files, ok))))
-            print(f"{p} {arm:8s} {sum(ok)}/{len(ok)}  hint={src['hints'][arm]!r}", flush=True)
+            print(f"{p} {pl or '-':14s} {arm:9s} {sum(ok)}/{len(ok)}  hint={hint!r}", flush=True)
     print("core B complete", flush=True)
 
 

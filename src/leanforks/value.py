@@ -83,6 +83,27 @@ class ValueTracer:
             self.cache[pos] = Estimate(pos, self.n, sum(self._run(pos, [None] * self.n, "v")))
         return self.cache[pos]
 
+    def top_up(self, pos: int, n_total: int) -> Estimate:
+        """Add continuations at ``pos`` until it has ``n_total`` (exact points, n = 1 at the end, are left alone)."""
+        e = self.value(pos)
+        if e.n < n_total and pos != len(self.parent_ids):
+            extra = n_total - e.n
+            k = sum(self._run(pos, [None] * extra, f"v+{e.n}"))
+            self.cache[pos] = Estimate(pos, e.n + extra, e.k + k)
+        return self.cache[pos]
+
+    def confirm(self, n_confirm: int) -> list[int]:
+        """Top up both ends of every single-token step with |Δv| > jump to ``n_confirm`` continuations; returns the
+        token indices whose step still exceeds ``jump`` afterwards (confirmed deciding tokens)."""
+        out = []
+        pts = sorted(self.cache)
+        for lo, hi in zip(pts, pts[1:]):
+            if hi - lo == 1 and abs(self.cache[hi].v - self.cache[lo].v) > self.jump:
+                a, b = self.top_up(lo, n_confirm), self.top_up(hi, n_confirm)
+                if abs(b.v - a.v) > self.jump:
+                    out.append(lo)
+        return out
+
     def trace(self, boundaries: list[int], outcome_ok: bool) -> list[Estimate]:
         """v at the boundaries, refined by bisection where it jumps; returns all estimates sorted by position.
         The end of the parent (its own outcome) counts as an exact point with v = 1 or 0."""

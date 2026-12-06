@@ -1,15 +1,18 @@
 """Core A (plan v2): prefix values along parent proofs, bisection to the deciding tokens, branching at causes/cliffs
 and at H-stratified positions.
 
-    uv run python scripts/core_a.py --tag pilot --problems 5 [--n 8] [--jump 0.25] [--j 8]
+    uv run python scripts/core_a.py --tag pilot2 --problems 5 [--n 16] [--n-confirm 32] [--jump 0.25] [--j 8]
 
 Problems: seeded draw from the T = 1 screening's problems at 15-85 % (``--pool a_only`` excludes the 15-30 % band
 shared with core B until the freeze assigns it). Parents per problem: one valid and one failed proof (failed = Lean
 error or a `sorry` inside an attempt; bare-`sorry` give-ups, memouts and timeouts excluded), >= 20 tokens.
 
-Per parent: v at every tactic-line boundary (n continuations), bisection where v jumps by more than ``jump``;
-branching (mass 0.9 + 2 tail draws, j continuations each) at the ``n_cause`` largest single-token v-steps and at
-``per_bin`` seeded random positions per H bin (< 0.1, 0.1-0.5, 0.5-1, 1-2, >= 2 bit). Writes
+Per parent: v at every tactic-line boundary (n continuations), bisection where v jumps by more than ``jump``; every
+single-token step above ``jump`` is confirmed by topping both ends up to ``n_confirm`` continuations (pilot 1: n = 8
+without confirmation chased noise). Branching (mass 0.9 + 2 tail draws, j continuations each) at the ``n_cause``
+largest confirmed steps and at ``per_bin`` seeded random positions per H bin (< 0.1, 0.1-0.5, 0.5-1, 1-2, >= 2 bit)
+among the *open* positions: the latest estimate before the position has 0.1 <= v <= 0.9 (pilot 1: where v is already
+0 or 1, ν = 0 trivially). Writes
 /Volumes/Data/lean-forks/core-a-<tag>/<problem>/<parent>/ with trace.json, branches.json, rollouts.jsonl and done;
 a parent is the unit of resumption.
 """
@@ -69,11 +72,22 @@ def problem_pool(kind: str) -> list[str]:
     return pool
 
 
-def causes(est: list[dict], k: int) -> list[int]:
-    """Token indices of the ``k`` largest single-token v-steps (|v(i+1) - v(i)|, ties by position)."""
-    steps = [(abs(b["v"] - a["v"]), a["pos"]) for a, b in zip(est, est[1:])
-             if b["pos"] - a["pos"] == 1 and b["v"] != a["v"]]
-    return [p for _, p in sorted(steps, key=lambda s: (-s[0], s[1]))[:k]]
+def causes(est: list[dict], confirmed: list[int], k: int) -> list[int]:
+    """The ``k`` confirmed single-token steps with the largest |v(i+1) - v(i)| (ties by position)."""
+    v = {e["pos"]: e["v"] for e in est}
+    return sorted(confirmed, key=lambda p: (-abs(v[p + 1] - v[p]), p))[:k]
+
+
+def open_positions(est: list[dict], end: int, lo: float = 0.1, hi: float = 0.9) -> set[int]:
+    """Token indices i whose latest estimated prefix value v(j), j <= i, lies in [lo, hi]."""
+    pts = sorted((e["pos"], e["v"]) for e in est)
+    out, j = set(), 0
+    for i in range(end):
+        while j + 1 < len(pts) and pts[j + 1][0] <= i:
+            j += 1
+        if lo <= pts[j][1] <= hi:
+            out.add(i)
+    return out
 
 
 def run_parent(model, tok, eos, tt, stmt, problem, parent, outcome_ok, out: Path, a, commit) -> None:
@@ -88,13 +102,16 @@ def run_parent(model, tok, eos, tt, stmt, problem, parent, outcome_ok, out: Path
                      jump=a.jump)
     t0 = time.monotonic()
     bounds = tactic_boundaries(texts[:fence])
-    est = [{"pos": e.pos, "n": e.n, "k": e.k, "v": e.v} for e in vt.trace(bounds, outcome_ok)]
+    vt.trace(bounds, outcome_ok)
+    confirmed = vt.confirm(a.n_confirm)
+    est = [{"pos": e.pos, "n": e.n, "k": e.k, "v": e.v} for e in (vt.cache[p] for p in sorted(vt.cache))]
+    opened = open_positions(est, fence)
     cls = token_classes(texts)
     H = [float(h) for h in ptok["H"]]
-    sites = [(p, "cause" if outcome_ok else "cliff") for p in causes(est, a.n_cause)]
+    sites = [(p, "cause" if outcome_ok else "cliff") for p in causes(est, confirmed, a.n_cause)]
     rng = random.Random(seed_of(key, "bins"))
     for lo, hi in BINS:
-        cand = [i for i in range(fence) if lo <= H[i] < hi and i not in {s for s, _ in sites}]
+        cand = [i for i in sorted(opened) if lo <= H[i] < hi and i not in {s for s, _ in sites}]
         sites += [(i, f"H{lo:g}-{hi:g}") for i in rng.sample(cand, min(a.per_bin, len(cand)))]
     branches = []
     for pos, kind in sites:
@@ -108,7 +125,7 @@ def run_parent(model, tok, eos, tt, stmt, problem, parent, outcome_ok, out: Path
         branches.append(b)
     out.mkdir(parents=True, exist_ok=True)
     meta = {"problem": problem, "parent": parent, "parent_ok": outcome_ok, "fence": fence, "boundaries": bounds,
-            "n": a.n, "jump": a.jump, "j": a.j, "temperature": 1.0, "model": MODEL, "screening_run": RUN,
+            "confirmed": confirmed, "open_positions": len(opened), "n_confirm": a.n_confirm, "n": a.n, "jump": a.jump, "j": a.j, "temperature": 1.0, "model": MODEL, "screening_run": RUN,
             "git_commit": commit, "seconds": time.monotonic() - t0, "rollouts": len(vt.rollouts),
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (out / "trace.json").write_text(json.dumps({"meta": meta, "estimates": est}, indent=1))
@@ -126,7 +143,8 @@ def main() -> None:
     ap.add_argument("--tag", required=True)
     ap.add_argument("--problems", type=int, default=5)
     ap.add_argument("--pool", choices=["a_only", "a"], default="a_only")
-    ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--n", type=int, default=16)
+    ap.add_argument("--n-confirm", type=int, default=32)
     ap.add_argument("--jump", type=float, default=0.25)
     ap.add_argument("--j", type=int, default=8)
     ap.add_argument("--n-cause", type=int, default=3)
