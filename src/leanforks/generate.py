@@ -124,4 +124,7 @@ def generate_batch(model, tokenizer, prompt_ids: list[int], n: int, *, seed: int
             off += len(txt)
         out.append(Recording(prompt_ids=list(prompt_ids), tokens=records, text="".join(texts),
                              finish_reason=finish[i], seconds=seconds))
+    # free the batch's KV cache: MLX keeps freed buffers in its cache, which grew to 106 GB in pilot 2
+    del cache, logits
+    mx.clear_cache()
     return out

@@ -21,6 +21,9 @@ def use_float32_head(model) -> None:
 def load(repo: str, *, float32_head: bool = True):
     from mlx_lm import load as mlx_load
 
+    import mlx.core as mx
+
+    mx.set_cache_limit(8 * 1024 ** 3)   # cap MLX's buffer cache (pilot 2: footprint grew to 106 GB without a cap)
     model, tokenizer = mlx_load(repo)
     if float32_head:
         use_float32_head(model)
