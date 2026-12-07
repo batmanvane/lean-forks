@@ -1,8 +1,9 @@
-# Plan v2 (draft, 2026-12-04; frozen before the main runs)
+# Plan v2 (submitted for freezing 2026-12-07; frozen before the main runs)
 
 v1 (8B pilot, then 32B fork runs at top-3 forced alternatives) is in the git history. v2 follows the 8B screening,
 the fork pilot (`results/pilot-8b/NOTES.md`) and the literature review (Robert's notes, "Entropie und Weichen in
-Beweisen", 2026-12-04). Status: **draft for Robert's approval**. Numbers marked *pilot* are fixed after phase 2.
+Beweisen", 2026-12-04). Status: **submitted for freezing** after the phase-2 pilots (decisions P-002 below); the
+former *pilot* placeholders are filled in.
 
 ## The picture
 
@@ -38,7 +39,7 @@ Literature (CreditFilter 2611.27227 on math: κ flat in entropy rank except the 
 
 | | Hypothesis | Measure | Test |
 |---|---|---|---|
-| A1 | κ does not increase with entropy (outside the extreme top). | κₜ at branch positions vs Hₜ | mixed model κ ~ H + position + (1\|problem); slope CI inside ±SESOI (*pilot*) → supported |
+| A1 | κ does not increase with entropy (outside the extreme top). | κₜ at branch positions vs Hₜ | mixed model κ ~ H + position + (1\|problem); 90 % CI of the slope inside ±0.05 κ per bit (SESOI) → supported |
 | A2 | Forking value concentrates at high H through C, not κ. | share of Σν in the top 20 % of H; split into C and κ | descriptive, problem-cluster bootstrap CI |
 | A3 | At equal H, κ is larger for decision tokens (tactic name, lemma/constant, term) than for naming/format tokens. | κ by token class | mixed model κ ~ class + H + (1\|problem) |
 | A4 | A substantial part of taste sits at near-zero-entropy positions (H < 0.1 bit). | share of Σ log₂ v-ratios on valid proofs (and cliff mass on failed ones) at H < 0.1 | descriptive, CI; > 20 % counts as substantial |
@@ -46,17 +47,18 @@ Literature (CreditFilter 2611.27227 on math: κ flat in entropy rank except the 
 
 **Core B — can taste be handed over?** (inverse, intervention)
 
-On problems with low success probability, a short hint h is added to the prompt (a Lean comment before the
-theorem) and P(G | k, h) is measured. Hint length per problem: L = token length of the whole cause line, capped at
-24 tokens (tactic lines in valid T = 1 proofs: median 8, p75 18, p90 27 tokens), so the cause is never cut; all other
-arms get exactly L tokens; L is a covariate. Pilot length controls: cause and random as fixed 12- and 24-token
-windows. Hint arms, all of equal length:
+On problems with low success probability, a short hint h is added as a Lean comment `-- Hint: …` on the first line
+of the proof (directly after `:= by`; the model writes such comments itself) and P(G | k, h) is measured. (Pilot 2:
+a hint before `theorem` lowered success in every arm alike, while inside the proof the arms separated.) Hint length per
+problem: L = token length of the whole cause line, clamped to [12, 24] tokens (tactic lines in valid T = 1 proofs:
+median 8, p75 18, p90 27 tokens; below 12 tokens pilot 1 hints carried almost nothing); all other arms get exactly
+L tokens (windows from the start of their tactic line, line breaks as " ; "); L is a covariate. Hint arms, all of
+equal length:
 
 - **cause**: the tactic line at the largest taste contribution of a valid proof of that problem (from Core A's method);
 - **entropy**: the tactic line at the highest-entropy position of the same proof;
 - **random**: the tactic line at a seeded random position of the same proof;
 - **opening**: the first tactic line of the same proof;
-- **generic**: a strategy skeleton from a fixed list (Burton 2601.16172 style), seeded draw;
 - **placebo**: an irrelevant comment; **none**: no hint (baseline).
 
 cause/entropy/random/opening come from the same valid proof and have the same length, so leaked proof text is
@@ -86,36 +88,47 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   such). CoT is out of scope for v2.
 - **Distribution:** entropy and all continuations from the same distribution: **T = 1.0, top-p 1** (Goedel's own
   pipeline samples at T = 1.0). The T = 0.7 screening and pilot are pilot data only.
-- **Problems:** miniF2F test with corrected statements (miniF2F-v2c, arXiv 2511.03108) plus a set formalised after
-  Goedel-V2's release (Aug 2025), *pilot* decides which (e.g. USAMO 2026 if public). Re-screening at T = 1, 16
-  samples per problem. Core A: problems with 15–85 % success, 60 drawn (seeded). Core B: problems with 2–30 %
-  success that have a valid proof among ≤ 64 samples, 40 drawn; disjoint from Core A.
-- **Value estimation (Core A):** per problem 1 valid + 1 failed parent. v at every tactic-line boundary
-  (n = 8 continuations, *pilot*); where v changes by more than a threshold between boundaries, bisection down to the
-  token (n = 8 per step). Taste contributions and cliffs from these estimates (Jeffreys-smoothed for logs).
-- **Branching (Core A):** at the located cause/cliff positions plus positions stratified by H (bins < 0.1, 0.1–0.5,
-  0.5–1, 1–2, ≥ 2 bit), alternatives covering 90 % of the probability mass plus 2 tail draws (CreditFilter design),
-  8 continuations each; ν, C, κ per position; covered mass reported; alternatives that normalise to the same tactic
-  merged; `sorry`/`admit` alternatives excluded from κ.
+- **Problems:** miniF2F test with corrected statements (miniF2F-v2c, arXiv 2511.03108), re-screened at T = 1 with
+  16 samples (pass@1 0.258). A post-Aug-2025 set was not found in time; contamination is handled by the side check
+  (renamed hypotheses) and stated as a limitation. Pools from the screening: Core A = 15–85 % success without the
+  15–30 % band (164 problems), 60 drawn (seeded); Core B = 1/16–30 % success without the 15–85 % band (48 problems),
+  40 drawn (seeded); disjoint by construction. The overlap band (45 problems) is not used.
+- **Value estimation (Core A):** per problem 1 valid + 1 failed parent (seeded; failed = Lean error or `sorry`
+  inside an attempt; bare-`sorry` give-ups, memouts, timeouts and parents < 20 tokens excluded). v at every
+  tactic-line boundary (n = 16 continuations); where |Δv| > 0.25 between estimates, bisection down to the token
+  (n = 16 per point). **Confirmation:** both ends of every single-token step with |Δv| > 0.25 are topped up to
+  n = 32; only steps still above 0.25 count as causes/cliffs (pilot 1 at n = 8: most located causes were noise;
+  pilot 2: 5 of 10 parents have a confirmed step). Taste contributions and cliffs from these estimates
+  (Jeffreys-smoothed for logs).
+- **Branching (Core A):** at the up to 3 largest confirmed cause/cliff positions plus 1 seeded position per H bin
+  (< 0.1, 0.1–0.5, 0.5–1, 1–2, ≥ 2 bit) drawn among **open positions** (latest estimate before the position with
+  0.1 ≤ v ≤ 0.9; at saturated v, ν is 0 by construction — pilot 1: ~80 % of sites), alternatives covering 90 % of
+  the probability mass plus 2 tail draws (CreditFilter design), **j = 16** continuations each (pilot 2 at j = 8:
+  binomial SE ≈ 0.18 per alternative, noise-corrected κ differences below ≈ 0.3 vanish); ν, C, κ per position
+  (binomial-noise corrected); covered mass reported; alternatives that normalise to the same tactic merged;
+  `sorry`/`admit` alternatives excluded from κ.
 - **Token classes:** rule-based tagger on the Lean text (tactic name, lemma/constant, term/arithmetic, hypothesis
-  naming, structural keyword, whitespace/format), checked by hand on 200 positions (*pilot*).
+  naming, structural keyword, whitespace/format), checked by hand on 200 main-run positions before the analysis
+  (agreement reported; the tagger is fixed now and not changed after seeing outcomes).
 - **Also logged per position:** surprisal of the sampled token, top-1 − top-2 margin, position (relative), tactic
   index, proof state length.
 - **Outcome:** kernel acceptance via the REPL batch checker: no errors, no `sorry`, only propext /
-  Classical.choice / Quot.sound (`#print axioms`), `native_decide` forbidden, 12 GB memory guard, timeout *pilot*;
+  Classical.choice / Quot.sound (`#print axioms`), `native_decide` forbidden, 12 GB memory guard, 120 s per proof;
   `axiom`, `notation`, `macro`, `syntax`, `elab`, `unsafe`, `opaque`, `extern`, `set_option maxHeartbeats` forbidden in
   the proof body; statement always from the dataset.
 - **Unit of inference:** the problem (mixed models with problem random effect; cluster bootstrap).
 
-## Power and cost (estimates; recomputed after phase 2)
+## Power and cost (after the phase-2 pilots)
 
 - Core B: with 32 samples per arm and problem, a 10-point difference between two arms has ≈ 80 % power at 18
   problems (per-problem SD of the paired difference ≈ 0.15); 40 problems give ≈ 80 % power for 7 points.
-- Core A: 60 problems × 2 parents × ≈ 10 branch positions ≈ 1,200 positions (precision of the κ slope computed in
-  phase 2 from the pilot's variance; CreditFilter used ≈ 23k positions at J = 8 on one model).
-- Compute at ≈ 30 tok/s and ≈ 5 s per continuation (8B): re-screening ≈ 11 h; Core A ≈ 95 h; Core B ≈ 33 h;
-  32B replication (15 problems) ≈ 80 h. Total ≈ 9–10 days of Studio time, yielding to Ollama. Batched rollouts with a
-  shared prefix cache could cut this 3–5× (phase 0 option).
+- Core A: 60 problems × 2 parents × ≈ 5 branch positions ≈ 600 positions, of them ≈ 60 confirmed causes/cliffs
+  (pilot 2: 5 per 10 parents). SESOI 0.05 κ per bit over the H range 0–3 bit = 0.15 κ, about the effect size of a
+  cause site vs a random site in pilot 2.
+- Compute (8B, batched, pilot 2 measured): Core A ≈ 400 rollouts / 22 min per parent at j = 8, ≈ 28 min at j = 16 →
+  ≈ 56 h for 120 parents. Core B: locating the cause on the source proof ≈ 1,070 rollouts / ≈ 2 h per problem (long
+  proofs, 190–760 tokens), arms ≈ 2.5 min each → ≈ 90 h for 40 problems (see P-002 for the cheaper option).
+  32B replication (15 problems) ≈ 80 h. Total ≈ 9–10 days of Studio time, yielding to Ollama.
 
 ## Phases and gates
 
@@ -137,6 +150,17 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   single-sequence ones: recorded H/S differ from single-sequence teacher forcing by max 0.036 / 0.18 bit (p99 0.024 /
   0.055, `_validation/batch-8b.json`), the bf16 noise level of Entropy Trail D-021. Tolerance for batched recordings:
   max |ΔH| ≤ 0.05 bit. The first ~60 samples of the T = 1 screening were generated singly (meta `generator`).
+
+- **P-002 (2026-12-07) phase-2 pilots.** Pilot 1 (n = 8, 2026-12-06) and pilot 2 (n = 16, confirmation, open
+  positions, hint placement; 5 problems each core, `/Volumes/Data/lean-forks/core-{a,b}-pilot2`) fixed: n = 16,
+  n_confirm = 32, jump 0.25, j = 16, open positions 0.1–0.9, up to 3 causes + 1 site per H bin; hints inside the proof,
+  L clamped to [12, 24], arms none/placebo/cause/entropy/random/opening (generic dropped: it measures prompt
+  engineering, not taste; length controls were pilot-only); answer-leak covariate; timeout 120 s; SESOI 0.05 κ/bit.
+  Pilot observations (not results): Core B inside the proof, 5 problems × 32 samples: none 0.24, placebo 0.11,
+  random 0.18, entropy 0.19, cause 0.29 — without the one leaking cause hint (mathd_algebra_107) cause 0.22 vs none
+  0.27. Core A: ν clearly > 0 at 4 of 5 confirmed cause/cliff sites (0.05–0.25), ≈ 0 at 41 of 43 random open sites,
+  including H 1–2.6 bit. The main runs take the next 60 (A) and 40 (B) problems of the same seeded orders after the
+  5 pilot problems of each core, so pilot problems are not reused.
 
 ## Fixed choices
 
