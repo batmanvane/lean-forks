@@ -127,7 +127,7 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   cause site vs a random site in pilot 2.
 - Compute (8B, batched, pilot 2 measured): Core A ≈ 400 rollouts / 22 min per parent at j = 8, ≈ 28 min at j = 16 →
   ≈ 56 h for 120 parents. Core B: locating the cause on the source proof ≈ 1,070 rollouts / ≈ 2 h per problem (long
-  proofs, 190–760 tokens), arms ≈ 2.5 min each → ≈ 90 h for 40 problems (see P-002 for the cheaper option).
+  proofs, 190–760 tokens), arms ≈ 2.5 min each → ≈ 90 h for 40 problems (open before freezing: locate at n = 8 with the same n = 32 confirmation, ≈ 50 h).
   32B replication (15 problems) ≈ 80 h. Total ≈ 9–10 days of Studio time, yielding to Ollama.
 
 ## Phases and gates
