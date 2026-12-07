@@ -163,6 +163,18 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   including H 1–2.6 bit. The main runs take the next 60 (A) and 40 (B) problems of the same seeded orders after the
   5 pilot problems of each core, so pilot problems are not reused.
 
+## Deviations after freezing
+
+- **D-001 (2026-12-07, Robert) long failed parents.** Core A main run after 10 of 120 parents: ≈ 57 min per parent
+  instead of 28 (main-run parents average 267 tokens, pilot 135; one 456-token parent took 3.4 h), extrapolated
+  120–180 h. Failed parents longer than 768 tokens (before the closing fence) or cut off at the generation limit
+  (`finish_reason == "length"`: no cliff, the proof just stops) are no longer eligible; the seeded draw then picks
+  among the remaining failed samples. Valid parents are unaffected (none is longer than 768 tokens). Effect: 13 failed
+  parents replaced, one problem (algebra_amgm_sumasqdivbsqgeqsumbdiva) without an eligible failed parent replaced by
+  the next in the seeded order (mathd_algebra_329). One finished parent (amc12a_2008_p8/004) drops out; its data stay
+  on disk but are not analysed (the analysis reads `plan.json`; the old plan is `plan-before-D001.json`). Reported as
+  a selection restriction: cliffs in long failed proofs are not covered.
+
 ## Fixed choices
 
 - Two model runs never at once on the Studio; runs yield to the Studio's other model services.

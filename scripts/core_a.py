@@ -51,6 +51,9 @@ def fence_pos(texts: list[str]) -> int:
     return len(texts)
 
 
+MAX_FAILED_LEN = 768  # D-001 (2026-12-07)
+
+
 def pick_parents(problem: str) -> list[tuple[str, bool]]:
     ok, bad = [], []
     for d in sorted((ROOT / RUN / problem).glob("[0-9][0-9][0-9]")):
@@ -59,6 +62,9 @@ def pick_parents(problem: str) -> list[tuple[str, bool]]:
         n = fence_pos(list(pd.read_parquet(d / "tokens.parquet", columns=["text"])["text"]))
         if n < 20 or out.strip().startswith("sorry") or c.get("memout") or c.get("timeout"):
             continue
+        if not c["ok"] and (n > MAX_FAILED_LEN
+                             or json.loads((d / "meta.json").read_text()).get("finish_reason") == "length"):
+            continue  # D-001: long or cut-off failed parents (cost; a cut-off proof has no cliff, it just stops)
         (ok if c["ok"] else bad).append(d.name)
     rng = random.Random(f"core-a-parents:{problem}")
     return [(rng.choice(ok), True), (rng.choice(bad), False)] if ok and bad else []
