@@ -62,6 +62,12 @@ windows. Hint arms, all of equal length:
 cause/entropy/random/opening come from the same valid proof and have the same length, so leaked proof text is
 equal across them; what differs is *which* decision is handed over.
 
+Answer-leak covariate: the decisive line often contains the answer itself (pilot 2: `refine' ⟨4, -3, 5, …⟩` in
+mathd_algebra_107, 18/32 vs 4/32 without hint). Each hint gets `leak` = it contains numbers (other than 0/1) absent from
+the statement, or a witness tactic (`use`, `exists`, `refine/exact ⟨…⟩`) (`leanforks.leak`, deterministic from text).
+B1/B2 are additionally reported with `leak` as a fixed effect and restricted to non-leaking hints (sensitivity
+analysis); a cause effect that only survives through leaking hints counts as answer transfer, not decision transfer.
+
 | | Hypothesis | Measure | Test |
 |---|---|---|---|
 | B1 (primary) | Cause hints raise success more than entropy hints. | P(G \| k, h) | mixed logistic success ~ arm + (1\|problem), cause vs entropy, one-sided |

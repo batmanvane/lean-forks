@@ -29,6 +29,8 @@ L is a covariate in the analysis. Length controls (pilot): cause and random as f
 
 Writes /Volumes/Data/lean-forks/core-b-<tag>/<problem>/ with source.json (trace, hint positions and texts) and
 <placement>/<arm>.jsonl ("none" once, at top level as none.jsonl) (one row per sample: ids, valid_file, ok); a finished arm file is not redone.
+source.json also holds ``leak`` per arm (leanforks.leak: numbers new relative to the statement, witness tactics),
+the answer-leak covariate: a decisive line often contains the answer itself.
 """
 import argparse
 import json
@@ -42,6 +44,7 @@ import pandas as pd
 from entropytrail.model import tokenizer_io
 
 from leanforks import datasets, prover
+from leanforks.leak import leak_features
 from leanforks.model import load
 from leanforks.rollout import lean_assemble, lean_check, mlx_sampler
 from leanforks.tokens import tactic_boundaries
@@ -187,6 +190,9 @@ def main() -> None:
                    "trace_rollouts": len(vt.rollouts), "samples": a.samples, "hint_tokens": L,
                    "cause_line_tokens": min([b for b in bounds if b > c0] + [fence]) - c0, "cap": a.cap, "min_len": a.min_len,
                    "git_commit": commit}
+            src_file.write_text(json.dumps(src, indent=1))
+        if "leak" not in src:  # answer-leak covariate per arm (also backfills sources written before it existed)
+            src["leak"] = {arm: leak_features(h, stmt) for arm, h in src["hints"].items()}
             src_file.write_text(json.dumps(src, indent=1))
         arms = [x for x in a.arms.split(",") if x] + [k for k in src["hints"] if "@" in k]
         jobs = [("", "none")] if "none" in arms else []
