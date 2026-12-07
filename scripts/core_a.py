@@ -1,7 +1,8 @@
 """Core A (plan v2): prefix values along parent proofs, bisection to the deciding tokens, branching at causes/cliffs
 and at H-stratified positions.
 
-    uv run python scripts/core_a.py --tag pilot2 --problems 5 [--n 16] [--n-confirm 32] [--jump 0.25] [--j 8]
+    uv run python scripts/core_a.py --tag pilot2 --problems 5 [--n 16] [--n-confirm 32] [--jump 0.25] [--j 16] [--skip 0]
+    uv run python scripts/core_a.py --tag main --problems 60 --skip 5     (frozen plan v2, main run)
 
 Problems: seeded draw from the T = 1 screening's problems at 15-85 % (``--pool a_only`` excludes the 15-30 % band
 shared with core B until the freeze assigns it). Parents per problem: one valid and one failed proof (failed = Lean
@@ -146,10 +147,11 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=16)
     ap.add_argument("--n-confirm", type=int, default=32)
     ap.add_argument("--jump", type=float, default=0.25)
-    ap.add_argument("--j", type=int, default=8)
+    ap.add_argument("--j", type=int, default=16)
     ap.add_argument("--n-cause", type=int, default=3)
     ap.add_argument("--per-bin", type=int, default=1)
     ap.add_argument("--max-batch", type=int, default=40)
+    ap.add_argument("--skip", type=int, default=0, help="skip the first eligible problems (main run: 5 = the pilots)")
     a = ap.parse_args()
 
     stmts = {p["name"]: p["formal_statement"] for p in datasets.load("minif2f-v2c")}
@@ -159,8 +161,9 @@ def main() -> None:
         parents = pick_parents(p)
         if parents:
             chosen.append((p, parents))
-        if len(chosen) == a.problems:
+        if len(chosen) == a.skip + a.problems:
             break
+    chosen = chosen[a.skip:]
     base = ROOT / f"core-a-{a.tag}"
     base.mkdir(parents=True, exist_ok=True)
     (base / "plan.json").write_text(json.dumps(chosen, indent=1))

@@ -1,7 +1,9 @@
 """Core B (plan v2): can taste be handed over? Hint arms on low-success problems.
 
     uv run python scripts/core_b.py --tag pilot2 --problems 5 [--samples 32] [--min-len 12] [--cap 24] [--controls ""]
-        [--placement before_theorem,in_proof] [--arms none,placebo,cause,entropy,random] [--n 16] [--n-confirm 32]
+        [--placement in_proof] [--arms none,placebo,cause,entropy,random,opening] [--n 8] [--n-confirm 32] [--skip 0]
+    uv run python scripts/core_b.py --tag main --problems 40 --skip 5     (frozen plan v2, main run; pilot 2 used
+        --placement before_theorem,in_proof --arms none,placebo,cause,entropy,random --n 16)
 
 Problems: seeded draw from the T = 1 screening's problems at 2-30 % with a valid proof (``--pool b_only`` excludes the
 15-30 % band shared with core A until the freeze assigns it). Per problem one valid proof (seeded) is the source.
@@ -128,16 +130,17 @@ def main() -> None:
     ap.add_argument("--min-len", type=int, default=12)
     ap.add_argument("--cap", type=int, default=24)
     ap.add_argument("--controls", default="", help="fixed window lengths for cause/random, e.g. 12,24")
-    ap.add_argument("--placement", default="before_theorem,in_proof")
-    ap.add_argument("--arms", default="none,placebo,cause,entropy,random")
+    ap.add_argument("--placement", default="in_proof")
+    ap.add_argument("--arms", default="none,placebo,cause,entropy,random,opening")
     ap.add_argument("--n-confirm", type=int, default=32)
-    ap.add_argument("--n", type=int, default=16)
+    ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--skip", type=int, default=0, help="skip the first problems of the seeded order (main run: 5 = the pilots)")
     ap.add_argument("--jump", type=float, default=0.25)
     a = ap.parse_args()
 
     stmts = {p["name"]: p["formal_statement"] for p in datasets.load("minif2f-v2c")}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=REPO).stdout.strip()
-    probs = problem_pool(a.pool)[:a.problems]
+    probs = problem_pool(a.pool)[a.skip:a.skip + a.problems]
     base = ROOT / f"core-b-{a.tag}"
     base.mkdir(parents=True, exist_ok=True)
     (base / "plan.json").write_text(json.dumps(probs, indent=1))

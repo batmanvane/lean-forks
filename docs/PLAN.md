@@ -1,9 +1,9 @@
-# Plan v2 (submitted for freezing 2026-12-07; frozen before the main runs)
+# Plan v2 (frozen 2026-12-07, tag `plan-v2-frozen`)
 
 v1 (8B pilot, then 32B fork runs at top-3 forced alternatives) is in the git history. v2 follows the 8B screening,
 the fork pilot (`results/pilot-8b/NOTES.md`) and the literature review (Robert's notes, "Entropie und Weichen in
-Beweisen", 2026-12-04). Status: **submitted for freezing** after the phase-2 pilots (decisions P-002 below); the
-former *pilot* placeholders are filled in.
+Beweisen", 2026-12-04). Status: **frozen by Robert on 2026-12-07** after the phase-2 pilots
+(decisions P-002 below). Deviations from here on are numbered decisions (D-001 …) with reason.
 
 ## The picture
 
@@ -91,7 +91,7 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
 - **Problems:** miniF2F test with corrected statements (miniF2F-v2c, arXiv 2511.03108), re-screened at T = 1 with
   16 samples (pass@1 0.258). A post-Aug-2025 set was not found in time; contamination is handled by the side check
   (renamed hypotheses) and stated as a limitation. Pools from the screening: Core A = 15–85 % success without the
-  15–30 % band (164 problems), 60 drawn (seeded); Core B = 1/16–30 % success without the 15–85 % band (48 problems),
+  15–30 % band (164 problems, 150 with both a valid and a failed parent), 60 drawn (seeded); Core B = 1/16–30 % success without the 15–85 % band (48 problems),
   40 drawn (seeded); disjoint by construction. The overlap band (45 problems) is not used.
 - **Value estimation (Core A):** per problem 1 valid + 1 failed parent (seeded; failed = Lean error or `sorry`
   inside an attempt; bare-`sorry` give-ups, memouts, timeouts and parents < 20 tokens excluded). v at every
@@ -127,8 +127,9 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   cause site vs a random site in pilot 2.
 - Compute (8B, batched, pilot 2 measured): Core A ≈ 400 rollouts / 22 min per parent at j = 8, ≈ 28 min at j = 16 →
   ≈ 56 h for 120 parents. Core B: locating the cause on the source proof ≈ 1,070 rollouts / ≈ 2 h per problem (long
-  proofs, 190–760 tokens), arms ≈ 2.5 min each → ≈ 90 h for 40 problems (open before freezing: locate at n = 8 with the same n = 32 confirmation, ≈ 50 h).
-  32B replication (15 problems) ≈ 80 h. Total ≈ 9–10 days of Studio time, yielding to Ollama.
+  proofs, 190–760 tokens), arms ≈ 2.5 min each → ≈ 90 h at n = 16; Core B therefore locates the cause at n = 8 (same n = 32 confirmation, so located causes
+  stay confirmed; a real cause is missed more often) → ≈ 50 h for 40 problems.
+  32B replication (15 problems) ≈ 80 h. Total ≈ 8 days of Studio time, yielding to Ollama.
 
 ## Phases and gates
 
@@ -153,7 +154,7 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
 
 - **P-002 (2026-12-07) phase-2 pilots.** Pilot 1 (n = 8, 2026-12-06) and pilot 2 (n = 16, confirmation, open
   positions, hint placement; 5 problems each core, `/Volumes/Data/lean-forks/core-{a,b}-pilot2`) fixed: n = 16,
-  n_confirm = 32, jump 0.25, j = 16, open positions 0.1–0.9, up to 3 causes + 1 site per H bin; hints inside the proof,
+  n_confirm = 32, jump 0.25, j = 16 (Core B: cause located at n = 8, confirmed at 32), open positions 0.1–0.9, up to 3 causes + 1 site per H bin; hints inside the proof,
   L clamped to [12, 24], arms none/placebo/cause/entropy/random/opening (generic dropped: it measures prompt
   engineering, not taste; length controls were pilot-only); answer-leak covariate; timeout 120 s; SESOI 0.05 κ/bit.
   Pilot observations (not results): Core B inside the proof, 5 problems × 32 samples: none 0.24, placebo 0.11,
