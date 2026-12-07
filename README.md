@@ -11,7 +11,7 @@ re-sampling did (H3). Apps are judged by a soft distance between screenshots; a 
 not. If entropy marks decisions here but not there, uncertainty marks where it matters only when a sharp
 checker exists.
 
-**Status:** setup (phase 1 of the plan in [docs/PLAN.md](docs/PLAN.md)).
+**Status:** plan v2 frozen on 2026-12-07 before any main-run data (tag `plan-v2-frozen`, [docs/PLAN.md](docs/PLAN.md)); Core A main run in progress. Deviations after freezing are listed in the plan (D-001 …).
 
 ## The question in terms of probabilities
 
