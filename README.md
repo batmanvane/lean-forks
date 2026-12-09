@@ -108,29 +108,29 @@ it.
 
 The model defines a distribution over whole token sequences given a problem $k$ (the theorem statement):
 
-$$
-p_{\theta,T}(x \mid k) = \prod_t p_{\theta,T}(x_t \mid k, x_{<t}).
-$$
+```math
+p_{\theta,T}(x \mid k) = \prod_t p_{\theta,T}(x_t \mid k, x_{\lt t}).
+```
 
 Every sequence $x$ is one random walk through the tree of prefixes. Most of what varies between walks is
 noise: wording of the proof plan, names, the order of equivalent steps. What we care about is a coarse
 property of the walk, here whether the Lean kernel accepts the proof. With $G$ the set of sequences that
 contain a valid proof,
 
-$$
-p_G(k) = P(X \in G \mid k) = \sum_x p_{\theta,T}(x \mid k)\,\mathbf{1}[x \in G],
-$$
+```math
+p_G(k) = P(X \in G \mid k) = \sum_x p_{\theta,T}(x \mid k)\;\mathbf{1}[x \in G],
+```
 
 and the fraction of sampled proofs that check is an unbiased estimate of $p_G(k)$. In Entropy Trail the
 corresponding set was "an app that works and is new"; its mass was about 1 % and could only be judged by a
 rater. Lean replaces the rater by an exact checker, so $G$ is sharp and every walk can be labelled.
 
 The fork question becomes a question about the **value of a prefix**: the probability that a walk continued
-from prefix $x_{<t}$ ends in a valid proof,
+from prefix $`x_{\lt t}`$ ends in a valid proof,
 
-$$
-v(x_{<t}) = P(X \in G \mid k, x_{<t}).
-$$
+```math
+v(x_{\lt t}) = P(X \in G \mid k, x_{\lt t}).
+```
 
 Along one walk, $v$ starts at $p_G(k)$ and ends at 0 or 1. A position *decides* the proof if $v$ jumps there:
 if putting a different token at $t$ changes $v$ more than re-sampling with the same token does. Same-token
