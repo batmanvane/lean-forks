@@ -165,9 +165,9 @@ def callout(t, v, tx, ty, lines, side=False):
         a(f'<text class="{"ink b" if k == 0 else "ink2"}" x="{tx:.1f}" y="{ty + 16 * k:.1f}">{line}</text>')
 
 
-callout(10, p0 - 0.04, X(2), Y(0.19), ["① no decision", "high entropy,", "but another token", "keeps the chance"])
-callout(30, p0 + o + 0.04, X(2), Y(0.95), ["② decided at low entropy", "the model was sure, and it mattered"])
-callout(50, p0 + 0.04, X(56), Y(0.62), ["③ decided at high entropy", "what entropy would have to find"])
+callout(10, p0 - 0.04, X(2), Y(0.19), ["① no decision", "many options,", "all equally good"])
+callout(30, p0 + o + 0.04, X(2), Y(0.95), ["② decided at low entropy", "one token almost certain, yet it mattered"])
+callout(50, p0 + 0.04, X(56), Y(0.62), ["③ decided at high entropy", "here entropy points", "to the decision"])
 callout(88, 0.85 - o, X1 + 22, Y(0.66), ["④ not certain", "85 % can", "still fail,", "12 % can", "still succeed"], side=True)
 
 # ---- entropy strips

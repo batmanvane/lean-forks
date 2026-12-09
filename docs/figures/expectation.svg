@@ -50,15 +50,15 @@
 <circle class="fork" cx="487.0" cy="115.0" r="12.7"/>
 <path class="lead" d="M175.0,289.0 L163.0,299.0"/>
 <text class="ink b" x="123.0" y="313.0">① no decision</text>
-<text class="ink2" x="123.0" y="329.0">high entropy,</text>
-<text class="ink2" x="123.0" y="345.0">but another token</text>
-<text class="ink2" x="123.0" y="361.0">keeps the chance</text>
+<text class="ink2" x="123.0" y="329.0">many options,</text>
+<text class="ink2" x="123.0" y="345.0">all equally good</text>
 <path class="lead" d="M305.0,258.4 L163.0,107.0"/>
 <text class="ink b" x="123.0" y="85.0">② decided at low entropy</text>
-<text class="ink2" x="123.0" y="101.0">the model was sure, and it mattered</text>
-<path class="lead" d="M435.0,265.0 L514.0,206.0"/>
+<text class="ink2" x="123.0" y="101.0">one token almost certain, yet it mattered</text>
+<path class="lead" d="M435.0,265.0 L514.0,222.0"/>
 <text class="ink b" x="474.0" y="184.0">③ decided at high entropy</text>
-<text class="ink2" x="474.0" y="200.0">what entropy would have to find</text>
+<text class="ink2" x="474.0" y="200.0">here entropy points</text>
+<text class="ink2" x="474.0" y="216.0">to the decision</text>
 <path class="lead" d="M682.0,121.6 L776.0,168.0"/>
 <text class="ink b" x="782.0" y="172.0">④ not certain</text>
 <text class="ink2" x="782.0" y="188.0">85 % can</text>
