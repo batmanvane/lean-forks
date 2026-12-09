@@ -139,6 +139,10 @@ did not take. Fork importance is the gap between the two, beyond sampling noise.
 
 ## What we expect
 
+![What we expect: many forks, few decisions. Sampled proof walks keep their chance of success at most high-entropy forks; at a few tokens the chance jumps to a valid proof or drops to a dead end.](docs/figures/expectation.svg)
+
+*Illustration, not data (drawn by [docs/figures/make_expectation.py](docs/figures/make_expectation.py)).* Every line is a proof the model could write; the height is the chance v that it can still be completed. At most forks (①) the model could write another token, but the chance stays the same. At a few tokens it jumps (②, ③): from there the proof is as good as done, or dead. Core A measures where these jumps are in real proofs and whether entropy (the circle size) is high there.
+
 - **Most of the walk is noise.** For most positions $v$ barely moves; a different token leads to a different
   but equally (un)successful proof. This was the picture for apps.
 - **A few positions should carry the decision,** and here, unlike for apps, they may be sharp: the choice of a

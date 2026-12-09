@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">What we expect: most forks do not decide, a few tokens do</title>
+<desc id="d">Illustration, not data. Seven sampled proof walks start at a 31 percent chance of success. At high-entropy forks the walks split but keep the same chance. At a few tokens the chance jumps up to a valid proof or drops to a dead end; one such jump sits at a low-entropy position, one at a high-entropy position. Core A measures where the jumps are and whether entropy marks them.</desc>
+<style>
+  .bg{fill:#ffffff} .ink{fill:#1f2328} .ink2{fill:#59636e} .grid{stroke:#d1d9e0;stroke-width:1}
+  .axis{stroke:#59636e;stroke-width:1.2} .walk{fill:none;stroke:#8c959f;stroke-width:2;stroke-linecap:round}
+  .ok{fill:#1a7f37} .dead{fill:#cf222e} .okst{stroke:#1a7f37} .deadst{stroke:#cf222e}
+  .fork{fill:#ffffff;stroke:#0969da;stroke-width:2} .decide{fill:#fff8c5;stroke:#9a6700;stroke-width:2.5}
+  .dot{fill:#0969da} .lead{stroke:#59636e;stroke-width:1;fill:none;stroke-dasharray:3 3}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#0d1117} .ink{fill:#e6edf3} .ink2{fill:#9198a1} .grid{stroke:#30363d} .axis{stroke:#9198a1}
+    .walk{stroke:#6e7681} .ok{fill:#3fb950} .dead{fill:#f85149} .okst{stroke:#3fb950} .deadst{stroke:#f85149}
+    .fork{fill:#0d1117;stroke:#4493f8} .decide{fill:#3b2e00;stroke:#d29922} .dot{fill:#4493f8} .lead{stroke:#9198a1}
+  }
+  text{font-size:13px}
+</style>
+<rect class="bg" width="920" height="520" rx="8"/>
+<text class="ink" x="110" y="30" style="font-size:17px;font-weight:600">What we expect: many forks, few decisions</text>
+<text class="ink2" x="110" y="50">Illustration, not data. Each line is one proof the model could write; dots are samples running along them.</text>
+<line class="grid" x1="110" x2="760" y1="370.0" y2="370.0"/>
+<text class="ink2" x="100" y="374.0" text-anchor="end">0 %</text>
+<line class="grid" x1="110" x2="760" y1="295.0" y2="295.0"/>
+<text class="ink2" x="100" y="299.0" text-anchor="end">25 %</text>
+<line class="grid" x1="110" x2="760" y1="220.0" y2="220.0"/>
+<text class="ink2" x="100" y="224.0" text-anchor="end">50 %</text>
+<line class="grid" x1="110" x2="760" y1="145.0" y2="145.0"/>
+<text class="ink2" x="100" y="149.0" text-anchor="end">75 %</text>
+<line class="grid" x1="110" x2="760" y1="70.0" y2="70.0"/>
+<text class="ink2" x="100" y="74.0" text-anchor="end">100 %</text>
+<line class="axis" x1="110" x2="110" y1="70" y2="370"/>
+<line class="axis" x1="110" x2="760" y1="370" y2="370"/>
+<text class="ink2" transform="translate(28,220.0) rotate(-90)" text-anchor="middle">chance the proof can still succeed (v)</text>
+<text class="ink2" x="760" y="392" text-anchor="end">position in the proof (tokens) →</text>
+<text class="ink2" x="110" y="392">start: 31 %</text>
+<path class="walk" d="M110.0,277.0 C123.0,277.0 123.0,270.4 136.0,270.4 L175.0,270.4 L305.0,270.4 C318.0,270.4 318.0,115.0 331.0,115.0 L487.0,115.0 L708.0,115.0 C721.0,115.0 721.0,70.0 734.0,70.0 L760.0,70.0"/>
+<path class="walk" d="M110.0,277.0 C123.0,277.0 123.0,270.4 136.0,270.4 L175.0,270.4 L305.0,270.4 C318.0,270.4 318.0,121.6 331.0,121.6 L487.0,121.6 L656.0,121.6 C669.0,121.6 669.0,70.0 682.0,70.0 L760.0,70.0"/>
+<path class="walk" d="M110.0,277.0 C123.0,277.0 123.0,270.4 136.0,270.4 L175.0,270.4 L305.0,270.4 C318.0,270.4 318.0,352.0 331.0,352.0 L565.0,352.0 C578.0,352.0 578.0,370.0 591.0,370.0 L760.0,370.0"/>
+<path class="walk" d="M110.0,277.0 L175.0,277.0 L435.0,277.0 C448.0,277.0 448.0,154.0 461.0,154.0 L669.0,154.0 C682.0,154.0 682.0,70.0 695.0,70.0 L760.0,70.0"/>
+<path class="walk" d="M110.0,277.0 L175.0,277.0 L435.0,277.0 C448.0,277.0 448.0,334.0 461.0,334.0 L695.0,334.0 C708.0,334.0 708.0,370.0 721.0,370.0 L760.0,370.0"/>
+<path class="walk" d="M110.0,277.0 C123.0,277.0 123.0,283.6 136.0,283.6 L175.0,283.6 L370.0,283.6 L539.0,283.6 C552.0,283.6 552.0,370.0 565.0,370.0 L760.0,370.0"/>
+<path class="walk" d="M110.0,277.0 C123.0,277.0 123.0,283.6 136.0,283.6 L175.0,283.6 C188.0,283.6 188.0,290.2 201.0,290.2 L370.0,290.2 L617.0,290.2 C630.0,290.2 630.0,370.0 643.0,370.0 L760.0,370.0"/>
+<text class="ok" x="774" y="75.0" style="font-weight:600">✓ Lean accepts</text>
+<text class="dead" x="774" y="375.0" style="font-weight:600">✗ dead end</text>
+<circle class="ok" cx="760.0" cy="70.0" r="5"/>
+<circle class="ok" cx="760.0" cy="70.0" r="5"/>
+<circle class="dead" cx="760.0" cy="370.0" r="5"/>
+<circle class="ok" cx="760.0" cy="70.0" r="5"/>
+<circle class="dead" cx="760.0" cy="370.0" r="5"/>
+<circle class="dead" cx="760.0" cy="370.0" r="5"/>
+<circle class="dead" cx="760.0" cy="370.0" r="5"/>
+<circle class="fork" cx="175.0" cy="277.0" r="15.1"/>
+<circle class="decide" cx="305.0" cy="270.4" r="6.7"/>
+<circle class="fork" cx="370.0" cy="283.6" r="14.0"/>
+<circle class="decide" cx="435.0" cy="277.0" r="14.4"/>
+<circle class="fork" cx="487.0" cy="115.0" r="12.7"/>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="0.0s" repeatCount="indefinite" path="M110.0,277.0 C123.0,277.0 123.0,270.4 136.0,270.4 L175.0,270.4 L305.0,270.4 C318.0,270.4 318.0,115.0 331.0,115.0 L487.0,115.0 L708.0,115.0 C721.0,115.0 721.0,70.0 734.0,70.0 L760.0,70.0"/><animate attributeName="opacity" dur="7.0s" begin="0.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="1.0s" repeatCount="indefinite" path="M110.0,277.0 C123.0,277.0 123.0,270.4 136.0,270.4 L175.0,270.4 L305.0,270.4 C318.0,270.4 318.0,121.6 331.0,121.6 L487.0,121.6 L656.0,121.6 C669.0,121.6 669.0,70.0 682.0,70.0 L760.0,70.0"/><animate attributeName="opacity" dur="7.0s" begin="1.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="2.0s" repeatCount="indefinite" path="M110.0,277.0 C123.0,277.0 123.0,270.4 136.0,270.4 L175.0,270.4 L305.0,270.4 C318.0,270.4 318.0,352.0 331.0,352.0 L565.0,352.0 C578.0,352.0 578.0,370.0 591.0,370.0 L760.0,370.0"/><animate attributeName="opacity" dur="7.0s" begin="2.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="3.0s" repeatCount="indefinite" path="M110.0,277.0 L175.0,277.0 L435.0,277.0 C448.0,277.0 448.0,154.0 461.0,154.0 L669.0,154.0 C682.0,154.0 682.0,70.0 695.0,70.0 L760.0,70.0"/><animate attributeName="opacity" dur="7.0s" begin="3.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="4.0s" repeatCount="indefinite" path="M110.0,277.0 L175.0,277.0 L435.0,277.0 C448.0,277.0 448.0,334.0 461.0,334.0 L695.0,334.0 C708.0,334.0 708.0,370.0 721.0,370.0 L760.0,370.0"/><animate attributeName="opacity" dur="7.0s" begin="4.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="5.0s" repeatCount="indefinite" path="M110.0,277.0 C123.0,277.0 123.0,283.6 136.0,283.6 L175.0,283.6 L370.0,283.6 L539.0,283.6 C552.0,283.6 552.0,370.0 565.0,370.0 L760.0,370.0"/><animate attributeName="opacity" dur="7.0s" begin="5.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="6.0s" repeatCount="indefinite" path="M110.0,277.0 C123.0,277.0 123.0,283.6 136.0,283.6 L175.0,283.6 C188.0,283.6 188.0,290.2 201.0,290.2 L370.0,290.2 L617.0,290.2 C630.0,290.2 630.0,370.0 643.0,370.0 L760.0,370.0"/><animate attributeName="opacity" dur="7.0s" begin="6.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
+<path class="lead" d="M175.0,289.0 L163.0,308.0"/>
+<text class="ink" x="123.0" y="322.0" text-anchor="start" style="font-weight:600">① high entropy, no decision</text>
+<text class="ink2" x="123.0" y="338.0" text-anchor="start" style="">other token, same chance</text>
+<text class="ink2" x="123.0" y="354.0" text-anchor="start" style="">(wording, names; most forks)</text>
+<path class="lead" d="M305.0,258.4 L163.0,107.0"/>
+<text class="ink" x="123.0" y="85.0" text-anchor="start" style="font-weight:600">② decided at low entropy</text>
+<text class="ink2" x="123.0" y="101.0" text-anchor="start" style="">the model was sure, and it mattered</text>
+<path class="lead" d="M435.0,265.0 L494.5,206.0"/>
+<text class="ink" x="454.5" y="184.0" text-anchor="start" style="font-weight:600">③ decided at high entropy</text>
+<text class="ink2" x="454.5" y="200.0" text-anchor="start" style="">what entropy would have to find</text>
+<circle class="fork" cx="118" cy="428" r="7.1"/>
+<circle class="fork" cx="144" cy="428" r="14.9"/>
+<text class="ink2" x="168" y="432">fork; circle size = entropy (0.2 vs 2.5 bits)</text>
+<circle class="decide" cx="490" cy="428" r="10.9"/>
+<text class="ink2" x="508" y="432">a token where the chance jumps (cause or cliff)</text>
+<text class="ink" x="110" y="472" style="font-weight:600">The question of Core A: are the big circles where the lines split vertically (③),</text>
+<text class="ink" x="110" y="490" style="font-weight:600">or mostly where they run on side by side (①)?</text>
+</svg>
