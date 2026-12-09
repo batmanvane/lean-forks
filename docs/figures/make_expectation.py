@@ -72,7 +72,7 @@ def r_of(h):
 svg = []
 a = svg.append
 a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-  'font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
+  'font-family="IBM Plex Mono, Menlo, monospace" '
   'role="img" aria-labelledby="t d">')
 a('<title id="t">What we expect: most forks do not decide, a few tokens do</title>')
 a('<desc id="d">Illustration, not data. Seven sampled proof walks start at a 31 percent chance of success. '
@@ -80,20 +80,15 @@ a('<desc id="d">Illustration, not data. Seven sampled proof walks start at a 31 
   'proof or drops to a dead end; one such jump sits at a low-entropy position, one at a high-entropy position. '
   'Core A measures where the jumps are and whether entropy marks them.</desc>')
 a('''<style>
-  .bg{fill:#ffffff} .ink{fill:#1f2328} .ink2{fill:#59636e} .grid{stroke:#d1d9e0;stroke-width:1}
-  .axis{stroke:#59636e;stroke-width:1.2} .walk{fill:none;stroke:#8c959f;stroke-width:2;stroke-linecap:round}
-  .ok{fill:#1a7f37} .dead{fill:#cf222e} .okst{stroke:#1a7f37} .deadst{stroke:#cf222e}
-  .fork{fill:#ffffff;stroke:#0969da;stroke-width:2} .decide{fill:#fff8c5;stroke:#9a6700;stroke-width:2.5}
-  .dot{fill:#0969da} .lead{stroke:#59636e;stroke-width:1;fill:none;stroke-dasharray:3 3}
-  @media (prefers-color-scheme: dark){
-    .bg{fill:#0d1117} .ink{fill:#e6edf3} .ink2{fill:#9198a1} .grid{stroke:#30363d} .axis{stroke:#9198a1}
-    .walk{stroke:#6e7681} .ok{fill:#3fb950} .dead{fill:#f85149} .okst{stroke:#3fb950} .deadst{stroke:#f85149}
-    .fork{fill:#0d1117;stroke:#4493f8} .decide{fill:#3b2e00;stroke:#d29922} .dot{fill:#4493f8} .lead{stroke:#9198a1}
-  }
-  text{font-size:13px}
+  .bg{fill:#f2f1ec} .ink{fill:#1a1a1a} .ink2{fill:#6b6b6b} .grid{stroke:#dcdad3;stroke-width:0.8}
+  .axis{stroke:#6b6b6b;stroke-width:0.8} .walk{fill:none;stroke:#8a8780;stroke-width:1.6;stroke-linecap:round}
+  .ok{fill:#1f4d3a} .dead{fill:#1a1a1a}
+  .fork{fill:#ffffff;stroke:#1a1a1a;stroke-width:1.2} .decide{fill:#d4a574;stroke:#1a1a1a;stroke-width:1.2}
+  .dot{fill:#1f4d3a} .lead{stroke:#6b6b6b;stroke-width:0.8;fill:none;stroke-dasharray:3 3}
+  text{font-size:12px}
 </style>''')
-a(f'<rect class="bg" width="{W}" height="{H}" rx="8"/>')
-a(f'<text class="ink" x="{X0}" y="30" style="font-size:17px;font-weight:600">What we expect: many forks, few decisions</text>')
+a(f'<rect class="bg" width="{W}" height="{H}" />')
+a(f'<text class="ink" x="{X0}" y="30" style="font-size:16px;font-weight:600">What we expect: many forks, few decisions</text>')
 a(f'<text class="ink2" x="{X0}" y="50">Illustration, not data. Each line is one proof the model could write; dots are samples running along them.</text>')
 
 # grid and axes
@@ -142,12 +137,13 @@ def callout(t, v, tx, ty, lines, anchor="start"):
         a(f'<text class="{cls}" x="{tx:.1f}" y="{ty + 16 * k:.1f}" text-anchor="{anchor}" style="{w}">{line}</text>')
 
 
-callout(10, p0 - 0.04, X(2), Y(0.16), ["① high entropy, no decision",
-                                       "other token, same chance",
-                                       "(wording, names; most forks)"])
+callout(10, p0 - 0.04, X(2), Y(0.19), ["① no decision",
+                                       "high entropy,",
+                                       "but another token",
+                                       "keeps the chance"])
 callout(30, p0 + o + 0.04, X(2), Y(0.95), ["② decided at low entropy",
                                            "the model was sure, and it mattered"])
-callout(50, p0 + 0.04, X(53), Y(0.62), ["③ decided at high entropy",
+callout(50, p0 + 0.04, X(56), Y(0.62), ["③ decided at high entropy",
                                         "what entropy would have to find"])
 
 # legend + question
@@ -155,8 +151,8 @@ ly = Y1 + 58
 a(f'<circle class="fork" cx="{X0 + 8}" cy="{ly}" r="{r_of(0.2):.1f}"/>')
 a(f'<circle class="fork" cx="{X0 + 34}" cy="{ly}" r="{r_of(2.5):.1f}"/>')
 a(f'<text class="ink2" x="{X0 + 58}" y="{ly + 4}">fork; circle size = entropy (0.2 vs 2.5 bits)</text>')
-a(f'<circle class="decide" cx="{X0 + 380}" cy="{ly}" r="{r_of(1.0):.1f}"/>')
-a(f'<text class="ink2" x="{X0 + 398}" y="{ly + 4}">a token where the chance jumps (cause or cliff)</text>')
+a(f'<circle class="decide" cx="{X0 + 430}" cy="{ly}" r="{r_of(1.0):.1f}"/>')
+a(f'<text class="ink2" x="{X0 + 448}" y="{ly + 4}">token where the chance jumps</text>')
 a(f'<text class="ink" x="{X0}" y="{ly + 44}" style="font-weight:600">The question of Core A: are the big circles where the lines split vertically (③),</text>')
 a(f'<text class="ink" x="{X0}" y="{ly + 62}" style="font-weight:600">or mostly where they run on side by side (①)?</text>')
 a('</svg>')

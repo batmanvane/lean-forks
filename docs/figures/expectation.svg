@@ -1,21 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="IBM Plex Mono, Menlo, monospace" role="img" aria-labelledby="t d">
 <title id="t">What we expect: most forks do not decide, a few tokens do</title>
 <desc id="d">Illustration, not data. Seven sampled proof walks start at a 31 percent chance of success. At high-entropy forks the walks split but keep the same chance. At a few tokens the chance jumps up to a valid proof or drops to a dead end; one such jump sits at a low-entropy position, one at a high-entropy position. Core A measures where the jumps are and whether entropy marks them.</desc>
 <style>
-  .bg{fill:#ffffff} .ink{fill:#1f2328} .ink2{fill:#59636e} .grid{stroke:#d1d9e0;stroke-width:1}
-  .axis{stroke:#59636e;stroke-width:1.2} .walk{fill:none;stroke:#8c959f;stroke-width:2;stroke-linecap:round}
-  .ok{fill:#1a7f37} .dead{fill:#cf222e} .okst{stroke:#1a7f37} .deadst{stroke:#cf222e}
-  .fork{fill:#ffffff;stroke:#0969da;stroke-width:2} .decide{fill:#fff8c5;stroke:#9a6700;stroke-width:2.5}
-  .dot{fill:#0969da} .lead{stroke:#59636e;stroke-width:1;fill:none;stroke-dasharray:3 3}
-  @media (prefers-color-scheme: dark){
-    .bg{fill:#0d1117} .ink{fill:#e6edf3} .ink2{fill:#9198a1} .grid{stroke:#30363d} .axis{stroke:#9198a1}
-    .walk{stroke:#6e7681} .ok{fill:#3fb950} .dead{fill:#f85149} .okst{stroke:#3fb950} .deadst{stroke:#f85149}
-    .fork{fill:#0d1117;stroke:#4493f8} .decide{fill:#3b2e00;stroke:#d29922} .dot{fill:#4493f8} .lead{stroke:#9198a1}
-  }
-  text{font-size:13px}
+  .bg{fill:#f2f1ec} .ink{fill:#1a1a1a} .ink2{fill:#6b6b6b} .grid{stroke:#dcdad3;stroke-width:0.8}
+  .axis{stroke:#6b6b6b;stroke-width:0.8} .walk{fill:none;stroke:#8a8780;stroke-width:1.6;stroke-linecap:round}
+  .ok{fill:#1f4d3a} .dead{fill:#1a1a1a}
+  .fork{fill:#ffffff;stroke:#1a1a1a;stroke-width:1.2} .decide{fill:#d4a574;stroke:#1a1a1a;stroke-width:1.2}
+  .dot{fill:#1f4d3a} .lead{stroke:#6b6b6b;stroke-width:0.8;fill:none;stroke-dasharray:3 3}
+  text{font-size:12px}
 </style>
-<rect class="bg" width="920" height="520" rx="8"/>
-<text class="ink" x="110" y="30" style="font-size:17px;font-weight:600">What we expect: many forks, few decisions</text>
+<rect class="bg" width="920" height="520" />
+<text class="ink" x="110" y="30" style="font-size:16px;font-weight:600">What we expect: many forks, few decisions</text>
 <text class="ink2" x="110" y="50">Illustration, not data. Each line is one proof the model could write; dots are samples running along them.</text>
 <line class="grid" x1="110" x2="760" y1="370.0" y2="370.0"/>
 <text class="ink2" x="100" y="374.0" text-anchor="end">0 %</text>
@@ -60,21 +55,22 @@
 <circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="4.0s" repeatCount="indefinite" path="M110.0,277.0 L175.0,277.0 L435.0,277.0 C448.0,277.0 448.0,334.0 461.0,334.0 L695.0,334.0 C708.0,334.0 708.0,370.0 721.0,370.0 L760.0,370.0"/><animate attributeName="opacity" dur="7.0s" begin="4.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
 <circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="5.0s" repeatCount="indefinite" path="M110.0,277.0 C123.0,277.0 123.0,283.6 136.0,283.6 L175.0,283.6 L370.0,283.6 L539.0,283.6 C552.0,283.6 552.0,370.0 565.0,370.0 L760.0,370.0"/><animate attributeName="opacity" dur="7.0s" begin="5.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
 <circle class="dot" r="5" opacity="0"><animateMotion dur="7.0s" begin="6.0s" repeatCount="indefinite" path="M110.0,277.0 C123.0,277.0 123.0,283.6 136.0,283.6 L175.0,283.6 C188.0,283.6 188.0,290.2 201.0,290.2 L370.0,290.2 L617.0,290.2 C630.0,290.2 630.0,370.0 643.0,370.0 L760.0,370.0"/><animate attributeName="opacity" dur="7.0s" begin="6.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.03;0.95;1"/></circle>
-<path class="lead" d="M175.0,289.0 L163.0,308.0"/>
-<text class="ink" x="123.0" y="322.0" text-anchor="start" style="font-weight:600">① high entropy, no decision</text>
-<text class="ink2" x="123.0" y="338.0" text-anchor="start" style="">other token, same chance</text>
-<text class="ink2" x="123.0" y="354.0" text-anchor="start" style="">(wording, names; most forks)</text>
+<path class="lead" d="M175.0,289.0 L163.0,299.0"/>
+<text class="ink" x="123.0" y="313.0" text-anchor="start" style="font-weight:600">① no decision</text>
+<text class="ink2" x="123.0" y="329.0" text-anchor="start" style="">high entropy,</text>
+<text class="ink2" x="123.0" y="345.0" text-anchor="start" style="">but another token</text>
+<text class="ink2" x="123.0" y="361.0" text-anchor="start" style="">keeps the chance</text>
 <path class="lead" d="M305.0,258.4 L163.0,107.0"/>
 <text class="ink" x="123.0" y="85.0" text-anchor="start" style="font-weight:600">② decided at low entropy</text>
 <text class="ink2" x="123.0" y="101.0" text-anchor="start" style="">the model was sure, and it mattered</text>
-<path class="lead" d="M435.0,265.0 L494.5,206.0"/>
-<text class="ink" x="454.5" y="184.0" text-anchor="start" style="font-weight:600">③ decided at high entropy</text>
-<text class="ink2" x="454.5" y="200.0" text-anchor="start" style="">what entropy would have to find</text>
+<path class="lead" d="M435.0,265.0 L514.0,206.0"/>
+<text class="ink" x="474.0" y="184.0" text-anchor="start" style="font-weight:600">③ decided at high entropy</text>
+<text class="ink2" x="474.0" y="200.0" text-anchor="start" style="">what entropy would have to find</text>
 <circle class="fork" cx="118" cy="428" r="7.1"/>
 <circle class="fork" cx="144" cy="428" r="14.9"/>
 <text class="ink2" x="168" y="432">fork; circle size = entropy (0.2 vs 2.5 bits)</text>
-<circle class="decide" cx="490" cy="428" r="10.9"/>
-<text class="ink2" x="508" y="432">a token where the chance jumps (cause or cliff)</text>
+<circle class="decide" cx="540" cy="428" r="10.9"/>
+<text class="ink2" x="558" y="432">token where the chance jumps</text>
 <text class="ink" x="110" y="472" style="font-weight:600">The question of Core A: are the big circles where the lines split vertically (③),</text>
 <text class="ink" x="110" y="490" style="font-weight:600">or mostly where they run on side by side (①)?</text>
 </svg>
