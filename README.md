@@ -1,17 +1,108 @@
 # Lean Forks
 
 Does the entropy of a language model mark the positions where a result is decided, when a strict checker
-decides the outcome? A local prover model writes whole Lean 4 proofs; at high-entropy and at random positions
-we force alternative tokens and re-sample with the same token, and the Lean kernel says whether each
-continuation still proves the theorem.
+decides the outcome? A local prover model writes whole Lean 4 proofs. Along each proof we measure how likely it
+still is that the proof can be completed, find the tokens where this probability jumps, and ask whether the
+model's own uncertainty (entropy) points to them. Then we hand the decisive line of a proof to the model as a hint
+and test whether it helps more than other lines of the same proof.
 
-This is the follow-up to [Entropy Trail](https://github.com/batmanvane/entropytrail), where the answer for
-small HTML apps was no: forcing a different token at a high-entropy position changed the app no more than
-re-sampling did (H3). Apps are judged by a soft distance between screenshots; a proof either checks or it does
-not. If entropy marks decisions here but not there, uncertainty marks where it matters only when a sharp
-checker exists.
+This is the follow-up to **[Entropy Trail](https://github.com/batmanvane/entropytrail)**, which asked the same
+question for small HTML apps. There the answer was no: forcing a different token at a high-entropy position changed
+the app no more than re-sampling did (H3). But apps can only be judged softly, by the distance between screenshots
+and by raters. A proof either checks or it does not. If entropy marks decisions here but not there, uncertainty
+marks where it matters only when a sharp checker exists.
 
-**Status:** plan v2 frozen on 2026-12-07 before any main-run data (tag `plan-v2-frozen`, [docs/PLAN.md](docs/PLAN.md)); Core A main run in progress. Deviations after freezing are listed in the plan (D-001 …).
+|  | Entropy Trail | Lean Forks |
+|---|---|---|
+| model | Qwen3.5-9B | Goedel-Prover-V2-8B (32B for a replication) |
+| output | a single-file HTML app | a Lean 4 proof of a miniF2F problem |
+| judge | screenshot distance, rating agents | the Lean kernel: valid or not |
+| question at a fork | does another token lead to a *different* app? | does another token change the *chance of a valid proof*? |
+| result | high-entropy forks did not matter more than noise | main run in progress (see [Status](#status)) |
+
+## Status
+
+*As of 9 December 2026.*
+
+- **Plan v2 frozen** on 7 December 2026 before any main-run data (tag `plan-v2-frozen`,
+  [docs/PLAN.md](docs/PLAN.md)). Deviations after freezing are numbered in the plan (so far D-001: failed parent
+  proofs longer than 768 tokens or cut off at the length limit are excluded, to keep the run time in bounds).
+- **Done:** instruments (recorder at T = 1, tactic-boundary parser, token-class tagger, value estimation with
+  bisection, hint prompts, answer-leak check); screening of miniF2F-v2c at T = 1 with 16 samples per problem
+  (pass@1 0.258); two pilot rounds with 5 + 5 problems.
+- **Running:** Core A main run, 60 problems × 2 parent proofs; 64 of 120 parents done, end expected around
+  11 December. Core B (40 problems, 6 hint arms) starts automatically afterwards, about 2 to 3 days.
+- **Then:** 32B replication on a subset, contamination side check, hand check of the token tagger, analysis and
+  report.
+- **No results yet.** The pilot observations below are exploratory and only show what the instruments see.
+
+## In one example
+
+Problem `mathd_algebra_616` from miniF2F: *f(x) = x³ + 2x + 1 and g(x) = x − 1; show that f(g(1)) = 1.* In Lean the
+model gets the statement and has to write everything after `by`:
+
+```lean
+theorem mathd_algebra_616 (f g : ℝ → ℝ) (h₀ : ∀ x, f x = x ^ 3 + 2 * x + 1)
+  (h₁ : ∀ x, g x = x - 1) : f (g 1) = 1 := by
+```
+
+This is one proof the model wrote (temperature 1), and the Lean kernel accepts it:
+
+```lean
+  have h₂ : f (g 1) = f (1 - 1) := by
+    rw [h₁]
+  have h₃ : f (1 - 1) = f 0 := by norm_num
+  have h₄ : f 0 = 1 := by
+    rw [h₀]
+    <;> norm_num
+  have h₅ : f (g 1) = 1 := by
+    rw [h₂, h₃, h₄]
+  exact h₅
+```
+
+**Step 1: the value of a half-written proof.** We cut the proof after some token, let the model finish it many
+times from there, and count how many of the finished proofs Lean accepts. That fraction is the *value* v of the
+prefix: the chance that the proof can still succeed from here.
+
+| the model has written so far | finished proofs that check | v |
+|---|---|---|
+| nothing | 5 of 16 | 0.31 |
+| `have h₂ : f (g 1) = f (1 - 1) := by` (line break) | 22 of 32 | 0.69 |
+| … and the next token, `rw` | 32 of 32 | 1.00 |
+| everything after that | 15 or 16 of 16 | ≈ 1.00 |
+
+Most of the proof does not move v at all. It jumps at one token: once `rw` is written, the proof practically
+always succeeds. Such a step is a *cause* of the success (in a failed proof the corresponding drop is a *cliff*).
+
+**Step 2: was the model uncertain there?** At this position the model's next-token distribution had an entropy of
+2.64 bits, so in the language of Entropy Trail it is a fork. We force each alternative and let the model finish
+8 times:
+
+| alternative | probability | proofs that check |
+|---|---|---|
+| `rw` (written) | 0.25 | 8 of 8 |
+| `simp` | 0.24 | 8 of 8 |
+| `sorry` (give up) | 0.18 | 0 of 8 |
+| `have` | 0.14 | 7 of 8 |
+| `--` (a comment) | 0.09 | 8 of 8 |
+| `norm`(`_num`) | 0.06 | 7 of 8 |
+| `<` | 0.01 | 0 of 8 |
+
+**Step 3: what it means.** Here entropy and the decision coincide, but for a dull reason. Every real tactic the
+model considered (`rw`, `simp`, `have`, `norm_num`) leads to a valid proof; the value drops only when the model
+gives up with `sorry`. So this fork decides *whether the model tries*, not *which idea it uses*. That is why the plan
+leaves `sorry` alternatives out when it measures how much a choice matters (κ below), and why one example says
+little: the main run measures this at about 600 positions in 120 proofs. In the pilot, at 43 positions drawn at
+random among the open ones (all entropy levels, including high), the alternatives almost never changed the value
+(41 of 43), which looks like Entropy Trail. Whether the few positions that do decide sit at high entropy is what
+the main run tests.
+
+**Step 4: handing the decision over (Core B).** For hard problems (success 1/16 to 30 %) we take a valid proof,
+locate its cause in the same way, and give that line to the model as a comment `-- Hint: …` at the start of the
+proof. As controls, other lines of the same proof of the same length (the highest-entropy line, a random line, the
+first line), a placebo comment and no hint. If the cause line helps most, the decisive step is something that can
+be passed on, a compact piece of *taste*; if the entropy line helps as much, entropy would be a cheap way to find
+it.
 
 ## The question in terms of probabilities
 
@@ -52,8 +143,7 @@ did not take. Fork importance is the gap between the two, beyond sampling noise.
   but equally (un)successful proof. This was the picture for apps.
 - **A few positions should carry the decision,** and here, unlike for apps, they may be sharp: the choice of a
   lemma, a tactic (`nlinarith` or `omega`), a case split or an induction variable can close or open the path to
-  a valid proof in one token. The proof is written in two phases (a natural-language plan, then Lean code); we
-  expect the plan to behave like the apps (diffuse) and the code to contain the sharp forks.
+  a valid proof in one token.
 - **The open question is whether entropy finds them.** H is the model's own uncertainty about the next token.
   It is cheap and available at every step. If high-H positions are where $v$ jumps, entropy separates the
   useful branching points from the noise. If not, the model is uncertain about wording and certain about the
@@ -62,24 +152,32 @@ did not take. Fork importance is the gap between the two, beyond sampling noise.
   and filtering (best-of-n). Without one, which is the usual case for code, writing and ideas, something has to
   play the role of taste: an internal signal that says "this branch is worth exploring". Entropy and surprisal
   are candidates for such an aesthetic. Lean is the place to test this, because the checker gives the ground
-  truth. The practical form of the test: at an equal token budget, does branching at high-entropy positions
-  find more valid proofs than branching at random positions, or than simply starting new samples?
+  truth. The practical form of the test is Core B: does the line at the decisive position, given as a hint,
+  help more than the line at the highest-entropy position or a random line of the same proof?
 
 ## Design in short
 
-- **Models:** Goedel-Prover-V2-8B (pilot and comparison arm) and Goedel-Prover-V2-32B (main run, 8-bit), both
-  Qwen3-based, run locally with MLX on a Mac Studio (M2 Ultra, 128 GB).
-- **Problems:** miniF2F (Lean 4 version of the Goedel-Prover-V2 repository) for the 8B; harder problems
-  (MOBench/PutnamBench) for the 32B. Only problems with an intermediate pass rate (10–90 %) enter the fork runs.
-- **Forks:** per parent proof the 5 highest-entropy positions and 2 random controls; 3 alternative tokens with
-  several sampled continuations each, plus same-token continuations as the noise baseline; a second arm
-  continues greedily after the fork.
-- **Outcome:** the Lean 4 kernel (Lean 4.9 with the Mathlib commit used by Goedel-Prover-V2) accepts the proof
-  or not.
-- **Recorder:** the validated per-token recorder of Entropy Trail (entropy, surprisal, top-20), used as a
-  library.
+Full plan with hypotheses and criteria: [docs/PLAN.md](docs/PLAN.md).
 
-The plan, hypotheses and criteria are frozen in `docs/` before the main-run data exist.
+- **Model:** Goedel-Prover-V2-8B (bf16, MLX, Mac Studio M2 Ultra), non-CoT, temperature 1.0, no truncation of the
+  distribution; Goedel-Prover-V2-32B (bf16) for a replication on a subset.
+- **Problems:** miniF2F-v2c (corrected statements), screened at T = 1 with 16 samples. Core A uses 60 problems
+  with 15–85 % success, Core B 40 harder problems with 1/16–30 % success.
+- **Core A, where does the decision sit?** Per problem one valid and one failed proof. The value v is estimated at
+  every tactic-line boundary (16 continuations) and located to the token by bisection where it jumps by more than
+  0.25; steps are confirmed with 32 continuations. At the confirmed causes and cliffs, and at one random open
+  position per entropy bin, alternatives covering 90 % of the probability mass are forced (16 continuations each).
+  This gives per position the forking value ν = C · κ: C is the chance that two draws differ (tied to entropy), κ
+  how much the value differs when they do. Hypotheses: κ does not grow with entropy (A1); high-entropy positions
+  carry forking value through C, not κ (A2); tactic and lemma tokens matter more than naming at equal entropy (A3);
+  a large part of the decision sits at near-zero entropy (A4); in failed proofs the cliff comes before the first
+  Lean error (A5).
+- **Core B, can the decision be handed over?** Hint arms cause / entropy / random / opening / placebo / none,
+  32 samples each; primary test: cause hints raise success more than entropy hints (B1). Hints that give away the
+  answer (numbers or witnesses not in the statement) are flagged and analysed separately.
+- **Outcome:** the Lean 4 kernel via the REPL (Mathlib at the Goedel-Prover-V2 commit): no errors, no `sorry`,
+  standard axioms only, 120 s per proof.
+- **Recorder:** the validated per-token recorder of Entropy Trail (entropy, surprisal, top-20), used as a library.
 
 ## Setup
 
