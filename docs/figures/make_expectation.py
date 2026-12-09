@@ -245,4 +245,8 @@ for i, (p, ok, _) in enumerate(walks):
 a('</svg>')
 out = Path(__file__).with_name("expectation.svg")
 out.write_text("\n".join(svg) + "\n")
+# compact variant (value panel only) for the project card on batmanvane.github.io
+card = "\n".join(svg).replace(f'viewBox="0 0 {W} {H}" width="{W}" height="{H}"',
+                               f'viewBox="0 0 {W} {Y1 + 34}" width="{W}" height="{Y1 + 34}"', 1)
+out.with_name("expectation-card.svg").write_text(card + "\n")
 print(out, f"H1={H1:.2f} H2={H2:.2f} H3={H3:.2f}")
