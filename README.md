@@ -90,3 +90,7 @@ uv sync          # expects ../entropytrail next to this repository
 Lean toolchain: `brew install elan-init`; the Lean workspace (Mathlib at the Goedel-Prover-V2 commit, with the
 REPL) lives outside the repository, see [docs/SETUP.md](docs/SETUP.md). Raw data:
 `/Volumes/Data/lean-forks/`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
