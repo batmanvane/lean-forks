@@ -16,7 +16,7 @@ marks where it matters only when a sharp checker exists.
 |---|---|---|
 | model | Qwen3.5-9B | Goedel-Prover-V2-8B (32B for a replication) |
 | output | a single-file HTML app | a Lean 4 proof of a miniF2F problem |
-| judge | screenshot distance, rating agents | the Lean kernel: valid or not |
+| judge | screenshot distance, rating agents | the Lean kernel: valid or not ([how Lean works](docs/HOW_LEAN_WORKS.md)) |
 | question at a fork | does another token lead to a *different* app? | does another token change the *chance of a valid proof*? |
 | result | high-entropy forks did not matter more than noise | main run in progress (see [Status](#status)) |
 
