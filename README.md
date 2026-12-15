@@ -22,7 +22,7 @@ marks where it matters only when a sharp checker exists.
 
 ## Status
 
-*As of 11 December 2026.*
+*As of 15 December 2026.*
 
 - **Plan v2 frozen** on 7 December 2026 before any main-run data (tag `plan-v2-frozen`,
   [docs/PLAN.md](docs/PLAN.md)). Deviations after freezing are numbered in the plan (so far D-001: failed parent
@@ -31,7 +31,7 @@ marks where it matters only when a sharp checker exists.
   bisection, hint prompts, answer-leak check); screening of miniF2F-v2c at T = 1 with 16 samples per problem
   (pass@1 0.258); two pilot rounds with 5 + 5 problems.
 - **Core A main run done** on 11 December 2026: 60 problems × 2 parent proofs (one valid, one failed each).
-- **Running:** Core B (40 problems, 6 hint arms), started 11 December, about 2 to 3 days.
+- **Core B main run done** on 15 December 2026: 40 problems × 6 hint arms × 32 samples.
 - **Then:** 32B replication on a subset, contamination side check, hand check of the token tagger, analysis and
   report.
 - **No results yet.** The pilot observations below are exploratory and only show what the instruments see.
