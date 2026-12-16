@@ -22,6 +22,7 @@ entropytrail = { path = "../entropytrail", editable = true }
 
 [dependency-groups]
 dev = ["pytest"]
+analysis = ["statsmodels>=0.15.0"]
 
 [build-system]
 requires = ["hatchling"]
