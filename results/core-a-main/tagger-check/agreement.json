@@ -1,0 +1,42 @@
+{
+ "n": 200,
+ "agreement": 0.96,
+ "kappa": 0.9508478741705578,
+ "per_class": {
+  "tactic": {
+   "n_tagger": 24,
+   "n_hand": 27,
+   "agree": 24
+  },
+  "lemma": {
+   "n_tagger": 24,
+   "n_hand": 18,
+   "agree": 18
+  },
+  "naming": {
+   "n_tagger": 30,
+   "n_hand": 33,
+   "agree": 30
+  },
+  "term": {
+   "n_tagger": 51,
+   "n_hand": 49,
+   "agree": 49
+  },
+  "structure": {
+   "n_tagger": 47,
+   "n_hand": 49,
+   "agree": 47
+  },
+  "format": {
+   "n_tagger": 24,
+   "n_hand": 24,
+   "agree": 24
+  }
+ },
+ "confusions": {
+  "lemma->tactic": 3,
+  "lemma->naming": 3,
+  "term->structure": 2
+ }
+}

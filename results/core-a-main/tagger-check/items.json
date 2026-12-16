@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "000",
+  "token": "_eq",
+  "context": "\n  norm_num [Nat.factorial_succ, Nat.gcd_eq_right, Nat.gcd[[_eq]]_left, Nat.gcd_mul_left,"
+ },
+ {
+  "id": "001",
+  "token": " the",
+  "context": "    -- Solve for n using the fact that 2 * n ≡ 15 mod 47\n    have h₄ : n % 47 = 31 := by\n      -- Use[[ the]] fact that 2 * n ≡ 15 mod 47 to find n mod 47"
+ },
+ {
+  "id": "002",
+  "token": " :=",
+  "context": "\n  have h₁ : 2 ∣ 4 ^ n[[ :=]] by"
+ },
+ {
+  "id": "003",
+  "token": " <",
+  "context": "        <;>\n        (try omega) <;>\n        (try ring_nf at ih ⊢[[ <]];> omega) <;>"
+ },
+ {
+  "id": "004",
+  "token": " :",
+  "context": "    have h₅ : x ^ 3 = 8 ∨ x ^ 3 = 27 ∨ x ^ 3 = 64 ∨ x ^ 3 = 125 ∨ x ^ 3 = 216 := by\n      -- Simplify the equation to find possible values for x^3\n      have h₆[[ :]] x ^ 3 - (x ^ 2 - 1) * x = 5 := by linarith"
+ },
+ {
+  "id": "005",
+  "token": "_num",
+  "context": "  <;> rfl\n  <;> no_goals\n  <;> norm[[_num]]"
+ },
+ {
+  "id": "006",
+  "token": ">",
+  "context": "        -- Inductive step: use the induction hypothesis to simplify the expression\n        simp [pow_succ, mul_add, mul_one, add_mul, add_assoc] at *\n        <;[[>]] ring_nf at *"
+ },
+ {
+  "id": "007",
+  "token": "_right",
+  "context": "\n  norm_num [Nat.factorial_succ, Nat.gcd_eq[[_right]], Nat.gcd_eq_left, Nat.gcd_mul_left,"
+ },
+ {
+  "id": "008",
+  "token": "1",
+  "context": "  <;> decide\n\ntheorem leanp_workbook_45058 : (3 ^ 14 + 3 ^ 15 + 3 ^ 16 + 3 ^ 17 + 3 ^ 18 + 3 ^ 19 + 3 ^ 20 + 3 ^ 2[[1]] + 3 ^ 22 + 3 ^ 23 + 3 ^ 24 + 3 ^ 25 + 3 ^ 26 + 3 ^ 27) % 13 = 9 := by"
+ },
+ {
+  "id": "009",
+  "token": ")]\n",
+  "context": "    have h₃ : c ≥ 1 := by\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a + b + c[[)]\n]]    linarith"
+ },
+ {
+  "id": "010",
+  "token": " S",
+  "context": "      norm_num [Nat.dvd_iff_mod_eq_zero, Nat.factorial_succ, Nat.mul_assoc]\n      <;> decide\n    · -- Prove that 17 is the least element in the set[[ S]]"
+ },
+ {
+  "id": "011",
+  "token": " h",
+  "context": "  have h₃ : 0 < 2 * x + 1 := by positivity\n  -- Use the fact that the function f(x) = 2 - x - 1 / (2 * x) is maximized at x = √2\n  have[[ h]]₄ : 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) := by"
+ },
+ {
+  "id": "012",
+  "token": "pa",
+  "context": "        have h₅ : (p : ℤ) ∣ n ^ 2 := h₃\n        have h₆ : (p : ℕ).Prime := h₀\n        exact (Int.prime_iff_natAbs_prime.mpr (by sim[[pa]] using h₆)).dvd_of_dvd_pow h₅"
+ },
+ {
+  "id": "013",
+  "token": " apply",
+  "context": "          <;> norm_num <;> omega\n      have h₅ : (10 : ℤ) ^ n % 11 = ((-1 : ℤ) ^ n : ℤ) % 11 := by\n       [[ apply]] h₄"
+ },
+ {
+  "id": "014",
+  "token": "_right",
+  "context": "    have h₃ : A ∈ L₂ := by\n      rw [hI] at *\n      exact Set.mem_of_mem_inter[[_right]] hA"
+ },
+ {
+  "id": "015",
+  "token": " ⊢",
+  "context": "        (try\n          {\n            simp [h₆, Nat.dvd_iff_mod_eq_zero, Nat.add_mod, Nat.mul_mod, Nat.mod_mod] at h₃ h₄[[ ⊢]] <;>"
+ },
+ {
+  "id": "016",
+  "token": " m",
+  "context": "    have h₅₂ : m = 5 ∨ m = 401 := by\n      -- The divisors of 2005 are 1, 5, 401, and 2005\n      have h₅₃ :[[ m]] ∣ 2005 := h₅₁"
+ },
+ {
+  "id": "017",
+  "token": " h",
+  "context": "    exact h7\n  have h8 : daily_requirement = 2000 := by\n    norm_cast at[[ h]]3"
+ },
+ {
+  "id": "018",
+  "token": ")",
+  "context": "      have h₆ : n % 9 = 0 ∨ n % 9 = 1 ∨ n % 9 = 2 ∨ n % 9 = 3 ∨ n % 9 = 4 ∨ n % 9 = 5 ∨ n % 9 = 6 ∨ n % 9 = 7 ∨ n % 9 = 8 := by\n        omega\n      rcases h₆ with (h₆ | h₆ | h₆ | h₆ | h₆ | h₆ | h₆ | h₆ | h₆[[)]] <;>"
+ },
+ {
+  "id": "019",
+  "token": "  n",
+  "context": "  linarith\n  <;>\n[[  n]]linarith"
+ },
+ {
+  "id": "020",
+  "token": "]\n",
+  "context": "      | zero => norm_num\n      | succ k ih =>\n        simp [pow_succ, Nat.mul_mod, ih[[]\n]]        <;> norm_num"
+ },
+ {
+  "id": "021",
+  "token": " sorry",
+  "context": "  have h₄ : f (-3) = 2 := h₂\n  have h₅ : a = 1 / 50 := by sorry\n  have h₆ : b = 19 / 5 := by[[ sorry]]"
+ },
+ {
+  "id": "022",
+  "token": " :",
+  "context": "      <;> omega\n    -- Solve for n using the fact that 2 * n ≡ 15 mod 47\n    have h₄[[ :]] n % 47 = 31 := by"
+ },
+ {
+  "id": "023",
+  "token": ">",
+  "context": "  interval_cases n <;> norm_num at h₃ ⊢ <;>\n    (try omega) <;> (try norm_num) <;> (try ring_nf at h₃ ⊢) <;>\n    (try omega) <;[[>]] (try norm_num) <;> (try omega)"
+ },
+ {
+  "id": "024",
+  "token": " %",
+  "context": "  have h : ∀ n : ℕ, 11 ∣ 10 ^ n - (-1 : ℤ) ^ n := by\n    intro n\n    have h₁ : (10 : ℤ) ^ n[[ %]] 11 = (-1 : ℤ) ^ n % 11 := by"
+ },
+ {
+  "id": "025",
+  "token": " have",
+  "context": "      norm_num at h₆₁ ⊢\n      <;> nlinarith\n   [[ have]] h₇ : m + n = 406 := by"
+ },
+ {
+  "id": "026",
+  "token": "2",
+  "context": "But Lean 4 evaluates `20!` to `2432902008176640000` and `gcd (2432902008176640000) 200000` is `40000`.\n\nIn Lean 4, `20!` is `2432902008176640000`, but `40000` is `40000`, and `gcd(2432902008176640000, 40000)` is trivially `40000` because `40000` divides `[[2]]432902008176640000`."
+ },
+ {
+  "id": "027",
+  "token": "  have",
+  "context": "\n[[  have]] h₁ : x ^ 3 - (x + 1) * (x - 1) * x = 5 := h₀"
+ },
+ {
+  "id": "028",
+  "token": " 3",
+  "context": "    linarith\n  \n  have h₃ : f 8 =[[ 3]] * Real.sqrt (2 * (8 : ℝ) - 7) - 8 := by"
+ },
+ {
+  "id": "029",
+  "token": " <",
+  "context": "          | succ n =>\n            simp [pow_succ, Nat.mul_mod, Nat.pow_mod] at hn ⊢\n           [[ <]];> simp_all [Nat.mul_mod, Nat.pow_mod]"
+ },
+ {
+  "id": "030",
+  "token": " 4",
+  "context": "\n  have h₁ : n % 8 = 7 := h₀\n  have h₂ : n %[[ 4]] = 3 := by sorry"
+ },
+ {
+  "id": "031",
+  "token": "n",
+  "context": "  have h₂ : (4 ^ (n + 1) + 20) % 12 = 0 := by\n    omega\n  have h₃ : 12 ∣ 4 ^ ([[n]] + 1) + 20 := by"
+ },
+ {
+  "id": "032",
+  "token": " 4",
+  "context": "\n  have h₀ : Real.logb (5 ^ 2) (5 ^[[ 4]]) = Real.log (5 ^ 4) / Real.log (5 ^ 2) := by"
+ },
+ {
+  "id": "033",
+  "token": "arith",
+  "context": "    field_simp [h₀, h₁]\n    <;> ring\n    <;> nlin[[arith]]"
+ },
+ {
+  "id": "034",
+  "token": " x",
+  "context": "\n  have h₁ : ((11 : ℝ) ^ (1 / 4)) ^ (3 *[[ x]] - 3) = 1 / 5 := h"
+ },
+ {
+  "id": "035",
+  "token": " h",
+  "context": "    ring_nf at h₅₂ ⊢\n    linarith\n  exact[[ h]]₅"
+ },
+ {
+  "id": "036",
+  "token": "arith",
+  "context": "    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n    <;>\n    lin[[arith]]"
+ },
+ {
+  "id": "037",
+  "token": " =",
+  "context": "    have h₅ : x ^ 3 = 8 ∨ x ^ 3 = 27 ∨ x ^ 3 = 64 ∨ x ^ 3 = 125 ∨ x ^ 3 = 216 := by\n      -- Simplify the equation to find possible values for x^3\n      have h₆ : x ^ 3 - (x ^ 2 - 1) * x[[ =]] 5 := by linarith"
+ },
+ {
+  "id": "038",
+  "token": " ⊢",
+  "context": "    (try nlinarith) <;>\n    (try linarith) <;>\n    (try ring_nf at h₁[[ ⊢]]) <;>"
+ },
+ {
+  "id": "039",
+  "token": ";",
+  "context": "        rcases h₆ with (h₆ | h₆ | h₆ | h₆ | h₆ | h₆) <;>\n          simp [h₆, pow_add, pow_mul, Nat.pow_mod, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n        <[[;]]> norm_num <;> omega"
+ },
+ {
+  "id": "040",
+  "token": ".sym",
+  "context": "      have h₅₅ : x > 0 := h₀.1\n      have h₅₆ : x = Real.sqrt 2 := by\n        apply Eq[[.sym]]m"
+ },
+ {
+  "id": "041",
+  "token": " h",
+  "context": "    contradiction\n  -- Eliminate the denominators by multiplying through by `x`\n  field_simp at[[ h]]₁"
+ },
+ {
+  "id": "042",
+  "token": " by",
+  "context": "        simp [Int.ModEq] at h ⊢\n        <;> simpa [Int.emod_emod] using h\n      have h₃ : (p : ℤ) ∣ n ^ 2 :=[[ by]]"
+ },
+ {
+  "id": "043",
+  "token": "₂",
+  "context": "            <;> omega\n      exact h₃\n    exact h[[₂]]"
+ },
+ {
+  "id": "044",
+  "token": "]\n",
+  "context": "  have h₄ : s = 1 / x + 1 / y := by rw [h₃]\n  have h₅ : s = (x + y) / (x * y) := by\n    rw [h₄[[]\n]]    have h₅₁ : 1 / x + 1 / y = (x + y) / (x * y) := by"
+ },
+ {
+  "id": "045",
+  "token": " c",
+  "context": "  · -- Prove 0 ≤ a\n    have h₃ : a ≥ 0 := by\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b -[[ c]]), sq_nonneg (c - a)]"
+ },
+ {
+  "id": "046",
+  "token": ")",
+  "context": "        -- Simplify the terms modulo 7\n        have h₅ : 3 * (7 * j) % 7 = 0 := by\n          -- 3 * (7 * j[[)]] is a multiple of 7, so it is 0 modulo 7"
+ },
+ {
+  "id": "047",
+  "token": " n",
+  "context": "    have h₆ : Real.sqrt (19 + 3 * y) ^ 2 = 19 + 3 * y := by\n      rw [Real.sq_sqrt (by linarith)]\n   [[ n]]linarith"
+ },
+ {
+  "id": "048",
+  "token": " 8",
+  "context": "  have h₄ : c * 8 - 15 = 9 := by\n    linarith\n  have h₅ : c *[[ 8]] = 24 := by"
+ },
+ {
+  "id": "049",
+  "token": ".mul",
+  "context": "            | zero => contradiction\n            | succ k'''' =>\n              simp_all [Nat.factorial_succ, Nat.pow_succ, Nat[[.mul]]_assoc]"
+ },
+ {
+  "id": "050",
+  "token": "  have",
+  "context": "\n[[  have]] h₁ : 2 ∣ 4 ^ n := by"
+ },
+ {
+  "id": "051",
+  "token": " direction",
+  "context": "        exact Int.emod_eq_zero_of_dvd h₃\n      simp [Int.ModEq, h₄]\n    · -- Prove the reverse[[ direction]]: if n² ≡ 0 [ZMOD p], then p ∣ n"
+ },
+ {
+  "id": "052",
+  "token": " 7",
+  "context": "    exact h₄ n\n  -- Use the fact that 2^n mod 7 can only be 1, 2, or 4 to show a contradiction with 7 ∣ 2^n + 1.\n  have h₄ : 2 ^ n %[[ 7]] = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := h₃"
+ },
+ {
+  "id": "053",
+  "token": ",",
+  "context": "  have h₇ : 1 ≤ c := by sorry\n  have h₈ : c ≤ 4 / 3 := by sorry\n  exact ⟨h₃, h₄, h₅, h₆[[,]] h₇, h₈⟩"
+ },
+ {
+  "id": "054",
+  "token": "2",
+  "context": "  \n  rw [h₁]\n  have h₂ : 1[[2]] ∣ 4 * 4 ^ n + 20 := by"
+ },
+ {
+  "id": "055",
+  "token": "_re",
+  "context": "  <;> ring_nf\n  <;> norm_num\n  <;> simp_all [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.add[[_re]], Complex.add_im]"
+ },
+ {
+  "id": "056",
+  "token": " n",
+  "context": "    simpa [Nat.ModEq, Nat.mod_eq_of_lt] using h₁\n  have h₄ : n = 34 := by\n    -- We need to show that n = 34. We know that n < 101 and 123456 % 101 =[[ n]] % 101."
+ },
+ {
+  "id": "057",
+  "token": " %",
+  "context": "\n  have h₂ : n % 9 = 0 ∨ n[[ %]] 9 = 3 ∨ n % 9 = 6 := by"
+ },
+ {
+  "id": "058",
+  "token": "₀",
+  "context": "  simp [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,\n    Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ] at h₀ h₁\n  ring_nf at h[[₀]] h₁"
+ },
+ {
+  "id": "059",
+  "token": "6",
+  "context": "But Lean 4 evaluates `20!` to `2432902008176640000` and `gcd (2432902008176640000) 200000` is `40000`.\n\nIn Lean 4, `20!` is `243290200817[[6]]640000`, but `40000` is `40000`, and `gcd(2432902008176640000, 40000)` is trivially `40000` because `40000` divides `2432902008176640000`."
+ },
+ {
+  "id": "060",
+  "token": "),",
+  "context": "  -- Simplify the inequality using the properties of square roots and division.\n  nlinarith [sq_nonneg (x - 1), sq_nonneg (x - Real.sqrt 2), sq_nonneg (x * Real.sqrt 2 - 1),\n    sq_nonneg (x * Real.sqrt 2 - Real.sqrt 2[[),]] sq_nonneg (2 * x - Real.sqrt 2),"
+ },
+ {
+  "id": "061",
+  "token": " --",
+  "context": "      simp [h₁, h₂]\n      <;> norm_num\n    ·[[ --]] Prove A ∈ L₂"
+ },
+ {
+  "id": "062",
+  "token": "(x",
+  "context": "  have h₂ : 0 < 2 * x := by positivity\n  have h₃ : 0 < 2 * x + 1 := by positivity\n  -- Use the fact that the function f[[(x]]) = 2 - x - 1 / (2 * x) is maximized at x = √2"
+ },
+ {
+  "id": "063",
+  "token": " ≤",
+  "context": "\n  have h₁ : a * (2 - a)[[ ≤]] 1 := by sorry"
+ },
+ {
+  "id": "064",
+  "token": "1",
+  "context": "    simpa [Nat.ModEq, Nat.mod_eq_of_lt] using h₁\n  have h₄ : n = 34 := by\n    -- We need to show that n = 34. We know that n < 101 and 123456 % 101 = n % 10[[1]]."
+ },
+ {
+  "id": "065",
+  "token": " h",
+  "context": "    exact h₃\n  · -- Case: n ≡ 6 mod 9\n    have[[ h]]₃ : (n + 4 + (n + 6) + (n + 8)) % 9 = 0 := by"
+ },
+ {
+  "id": "066",
+  "token": " (",
+  "context": "  have h₇ := h₁ (5 / 2)\n  have h₈ := h₁ (-5 / 2)\n  have h₉ := h₁[[ (]]2 / 3)"
+ },
+ {
+  "id": "067",
+  "token": " +",
+  "context": "\n  have h₁ : 3 * (7 * j[[ +]] 3) % 7 = 2 := by"
+ },
+ {
+  "id": "068",
+  "token": " 1",
+  "context": "      rw [h₁]\n      rw [ih]\n      have h₃ : 2 ^ (n + 1 +[[ 1]]) - (n + 1 + 2) = 2 * (2 ^ (n + 1) - (n + 2)) + (n + 1) := by"
+ },
+ {
+  "id": "069",
+  "token": "  have",
+  "context": "\n[[  have]] h₁ : x = 6 / 7 ∨ x = 7 / 6 ∨ x = 5 / 3 ∨ x = 3 ∨ x = 7 / 2 := by sorry"
+ },
+ {
+  "id": "070",
+  "token": ".d",
+  "context": "\n  have h₁ : 2 ∣ 4 ^ n := by\n    apply Nat[[.d]]vd_of_mod_eq_zero"
+ },
+ {
+  "id": "071",
+  "token": "_eq",
+  "context": "      | succ n ih =>\n        -- Use the induction hypothesis to prove the next step.\n        simp [pow_add, pow_mul, Nat.mul_add, Nat.add_mul, Nat.pow_succ, Nat.dvd_iff_mod[[_eq]]_zero] at ih ⊢"
+ },
+ {
+  "id": "072",
+  "token": "cd",
+  "context": "      -- We will show that if t < 18, then the equation cannot hold\n      have h₆ : t ≤ 17 := by linarith\n      interval_cases t <;> norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.g[[cd]]_eq_left] at h₄ ⊢ <;>"
+ },
+ {
+  "id": "073",
+  "token": ",",
+  "context": "\n  norm_num [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ[[,]] Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ]"
+ },
+ {
+  "id": "074",
+  "token": " Nat",
+  "context": "\n  have h₁ : 2 ∣ 4 ^ n := by\n    apply[[ Nat]].dvd_of_mod_eq_zero"
+ },
+ {
+  "id": "075",
+  "token": " have",
+  "context": "    have h₃ : (2 * n + 1) % 7 = 0 := by\n      -- Use the fact that n ≡ 3 mod 7 to simplify the expression\n     [[ have]] h₄ : n % 7 = 3 := h₂"
+ },
+ {
+  "id": "076",
+  "token": "  lin",
+  "context": "  norm_num\n  <;>\n[[  lin]]arith"
+ },
+ {
+  "id": "077",
+  "token": " h",
+  "context": "  rw [div_le_div_iff] <;>\n    nlinarith [abs_add a b, abs_mul a b, abs_nonneg (a - b), abs_nonneg (a + b),\n      mul_nonneg h₁ h₂, mul_nonneg[[ h]]₃ h₁, mul_nonneg h₃ h₂, mul_nonneg (abs_nonneg (a - b)) h₁,"
+ },
+ {
+  "id": "078",
+  "token": " `",
+  "context": "But Lean 4 evaluates `20!` to `2432902008176640000` and `gcd (2432902008176640000) 200000` is `40000`.\n\nIn Lean 4,[[ `]]20!` is `2432902008176640000`, but `40000` is `40000`, and `gcd(2432902008176640000, 40000)` is trivially `40000` because `40000` divides `2432902008176640000`."
+ },
+ {
+  "id": "079",
+  "token": " simp",
+  "context": "    induction n with\n    | zero =>\n     [[ simp]] [h₀]"
+ },
+ {
+  "id": "080",
+  "token": ".mul",
+  "context": "          <;> omega\n        have h₆ : 9 % 7 = 2 := by norm_num\n        simp [h₅, h₆, Nat.add_mod, Nat[[.mul]]_mod, Nat.mod_mod, Nat.mod_eq_of_lt]"
+ },
+ {
+  "id": "081",
+  "token": "  <",
+  "context": "  linarith\n  <;> simp_all\n[[  <]];> linarith"
+ },
+ {
+  "id": "082",
+  "token": "9",
+  "context": "  have h₄ : f (-3) = 2 := h₂\n  have h₅ : a = 1 / 50 := by sorry\n  have h₆ : b = 1[[9]] / 5 := by sorry"
+ },
+ {
+  "id": "083",
+  "token": " (",
+  "context": "  have h₁ : 2 ∣ 4 ^ n := by\n    have h₂ : 2 ∣ 4 := by norm_num\n    exact dvd_pow h₂[[ (]]by"
+ },
+ {
+  "id": "084",
+  "token": " by",
+  "context": "        by_contra h₆₄\n        have h₆₅ : x * y = 0 := by linarith\n        have h₆₆ : x = 0 ∨ y = 0 :=[[ by]]"
+ },
+ {
+  "id": "085",
+  "token": " +",
+  "context": "      have h₅ : A ∈ { x | x 0 = 9 - 2 * (x 1) } := by\n        simpa using h₃\n      have h₆ : A ∈ { x | x 1 = 3 * (x 0)[[ +]] 1 } := by"
+ },
+ {
+  "id": "086",
+  "token": "lin",
+  "context": "  · -- Prove 0 ≤ a\n    have h₃ : a ≥ 0 := by\n      n[[lin]]arith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]"
+ },
+ {
+  "id": "087",
+  "token": " 1",
+  "context": "  have h₅ : A 0 + A 1 = 4 := by\n    have h₅₁ : A 0 = 3 * A 1 := h₃\n    have h₅₂ : 2 * A 0 + 5 * A[[ 1]] = 11 := h₄"
+ },
+ {
+  "id": "088",
+  "token": "1",
+  "context": "\n  have h₁ : ([[1]]9 ^ 19 + 99 ^ 99) % 10 = 8 := by sorry"
+ },
+ {
+  "id": "089",
+  "token": " rw",
+  "context": "      <;> nlinarith\n    have h₇ : m + n = 406 := by\n     [[ rw]] [h₅, h₆]"
+ },
+ {
+  "id": "090",
+  "token": " (",
+  "context": "    interval_cases x <;> norm_num at h₁ h₂ ⊢ <;>\n      (try omega) <;> (try nlinarith)\n    <;>[[ (]]try nlinarith)"
+ },
+ {
+  "id": "091",
+  "token": " 5",
+  "context": "    nlinarith\n  have h₅ : m = 5 ∨ m = 401 := by\n    -- We need to show that m is either[[ 5]] or 401"
+ },
+ {
+  "id": "092",
+  "token": "₁",
+  "context": "  norm_num at h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀\n  ring_nf at h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀\n  norm_num at h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h[[₁]]₀"
+ },
+ {
+  "id": "093",
+  "token": " *",
+  "context": "    have h₆₁ : x + y = 4 * (x * y) := h₂\n    have h₆₂ : (x + y) / (x * y) = 4 := by\n      have h₆₃ : x[[ *]] y ≠ 0 := by"
+ },
+ {
+  "id": "094",
+  "token": " have",
+  "context": "  have h₃ : x ≤ 26 := by\n    by_contra h\n   [[ have]] h₄ : x ≥ 27 := by"
+ },
+ {
+  "id": "095",
+  "token": "_num",
+  "context": "  <;> norm_num\n  <;> rfl\n  <;> norm[[_num]]"
+ },
+ {
+  "id": "096",
+  "token": " then",
+  "context": "  simp only [hL₁, hL₂, hI, Set.mem_inter_iff, Set.mem_setOf_eq]\n  constructor\n  · -- Prove the forward direction: if A ∈ I,[[ then]] A 0 = 1 and A 1 = 4"
+ },
+ {
+  "id": "097",
+  "token": "  <",
+  "context": "  <;> simp_all\n  <;> norm_num\n[[  <]];> decide"
+ },
+ {
+  "id": "098",
+  "token": " of",
+  "context": "      <;> linarith\n    have h₅₂ : m = 5 ∨ m = 401 := by\n      -- The divisors[[ of]] 2005 are 1, 5, 401, and 2005"
+ },
+ {
+  "id": "099",
+  "token": ",",
+  "context": "  <;> ring_nf\n  <;> norm_num\n  <;> simp_all [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.add_re[[,]] Complex.add_im]"
+ },
+ {
+  "id": "100",
+  "token": "₂",
+  "context": "          simp [h₃, pow_succ, Nat.mul_mod, Nat.add_mod]\n          <;> norm_num at * <;> omega\n      exact h[[₂]] n"
+ },
+ {
+  "id": "101",
+  "token": "_num",
+  "context": "    constructor\n    · -- Prove that 17 is in the set S\n      norm[[_num]] [Nat.dvd_iff_mod_eq_zero, Nat.factorial_succ, Nat.mul_assoc]"
+ },
+ {
+  "id": "102",
+  "token": ")\n",
+  "context": "      omega\n    interval_cases y <;> norm_num at h₁ h₂ ⊢ <;>\n      (try omega) <;> (try nlinarith[[)\n]]    <;> (try nlinarith)"
+ },
+ {
+  "id": "103",
+  "token": ":",
+  "context": "      exact h₅\n    exact ⟨h₃, h₄⟩\n  · -- Prove the reverse direction[[:]] if A 0 = 1 and A 1 = 4, then A ∈ I"
+ },
+ {
+  "id": "104",
+  "token": " by",
+  "context": "  have h3 : (daily_requirement : ℝ) = 2000 := by\n    have h4 : (calories_tin : ℝ) = (daily_requirement : ℝ) * (2 / 100 : ℝ) := by exact_mod_cast h2\n    have h5 : (calories_tin : ℝ) = 40 :=[[ by]]"
+ },
+ {
+  "id": "105",
+  "token": " x",
+  "context": "    have h₆₁ : x + y = 4 * (x * y) := h₂\n    have h₆₂ : (x + y) / (x * y) = 4 := by\n      have h₆₃ :[[ x]] * y ≠ 0 := by"
+ },
+ {
+  "id": "106",
+  "token": " <",
+  "context": "    rw [h₄]\n    field_simp [h₀, h₁]\n   [[ <]];> ring"
+ },
+ {
+  "id": "107",
+  "token": "ve",
+  "context": "      norm_num [Nat.dvd_iff_mod_eq_zero, Nat.factorial_succ, Nat.mul_assoc]\n      <;> decide\n    · -- Pro[[ve]] that 17 is the least element in the set S"
+ },
+ {
+  "id": "108",
+  "token": " h",
+  "context": "  have h₆ : s = 4 := by\n    rw [h₅]\n    have h₆₁ : x + y = 4 * (x * y) :=[[ h]]₂"
+ },
+ {
+  "id": "109",
+  "token": "Complex",
+  "context": "  have h₁ : (Complex.I / 2) ^ 2 = -1 / 4 := by\n    calc\n      ([[Complex]].I / 2) ^ 2 = (Complex.I / 2) * (Complex.I / 2) := by ring"
+ },
+ {
+  "id": "110",
+  "token": "lin",
+  "context": "  · -- Prove 1 ≤ c\n    have h₃ : c ≥ 1 := by\n      n[[lin]]arith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),"
+ },
+ {
+  "id": "111",
+  "token": " ∨",
+  "context": "\n  have h₂ : n % 9 = 0[[ ∨]] n % 9 = 3 ∨ n % 9 = 6 := by"
+ },
+ {
+  "id": "112",
+  "token": " 4",
+  "context": "        | succ k' =>\n          cases k' with\n          | zero => contradiction -- k cannot be one as hk :[[ 4]] ≤ k"
+ },
+ {
+  "id": "113",
+  "token": "6",
+  "context": "        by_contra h\n        -- If n < 17, then n ≤ 16\n        have h₂ : n ≤ 1[[6]] := by linarith"
+ },
+ {
+  "id": "114",
+  "token": " rc",
+  "context": "        rw [← Nat.mod_add_div n 6]\n        have h₆ : n % 6 = 0 ∨ n % 6 = 1 ∨ n % 6 = 2 ∨ n % 6 = 3 ∨ n % 6 = 4 ∨ n % 6 = 5 := by omega\n       [[ rc]]ases h₆ with (h₆ | h₆ | h₆ | h₆ | h₆ | h₆) <;>"
+ },
+ {
+  "id": "115",
+  "token": ",",
+  "context": "  -- Now we need to show that 18 is the least element in the set\n  have h₃ : 18 ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } := by\n    exact ⟨h₀[[,]] h₁⟩"
+ },
+ {
+  "id": "116",
+  "token": " can",
+  "context": "      exact h₅\n    exact h₄ n\n  -- Use the fact that 2^n mod 7[[ can]] only be 1, 2, or 4 to show a contradiction with 7 ∣ 2^n + 1."
+ },
+ {
+  "id": "117",
+  "token": "ime",
+  "context": "        have h₅ : (p : ℤ) ∣ n ^ 2 := h₃\n        have h₆ : (p : ℕ).Prime := h₀\n        exact (Int.pr[[ime]]_iff_natAbs_prime.mpr (by simpa using h₆)).dvd_of_dvd_pow h₅"
+ },
+ {
+  "id": "118",
+  "token": " :",
+  "context": "  have h₁ : n % 47 = 31 := by\n    -- We know that 2 * n ≡ 15 mod 47\n    have h₂[[ :]] (2 * n) % 47 = 15 % 47 := by"
+ },
+ {
+  "id": "119",
+  "token": " h",
+  "context": "    have h₃ : (n + 4 + (n + 6) + (n + 8)) % 9 = 0 := by\n      omega\n    exact[[ h]]₃"
+ },
+ {
+  "id": "120",
+  "token": " by",
+  "context": "  have h₁ : (Complex.I / 2) ^ 2 = -1 / 4 := by\n    calc\n      (Complex.I / 2) ^ 2 = (Complex.I / 2) * (Complex.I / 2) :=[[ by]] ring"
+ },
+ {
+  "id": "121",
+  "token": "6",
+  "context": "    <;> (try nlinarith)\n    <;> (try nlinarith)\n  have h₄ : y ≤ 2[[6]] := by"
+ },
+ {
+  "id": "122",
+  "token": " lin",
+  "context": "    <;>\n    linarith\n  have h₃ : x ^ 3 - (x ^ 2 - 1) * x = 5 := by[[ lin]]arith"
+ },
+ {
+  "id": "123",
+  "token": " omega",
+  "context": "    rw [Nat.ModEq]\n    <;> simp [h₁, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n    <;>[[ omega]]"
+ },
+ {
+  "id": "124",
+  "token": ".I",
+  "context": "\n  have h₀ : Complex[[.I]] ^ 2 = -1 := by"
+ },
+ {
+  "id": "125",
+  "token": "_pow",
+  "context": "      have h₂ : (p : ℤ) ∣ n := h\n      have h₃ : (p : ℤ) ∣ n ^ 2 := by\n        exact dvd[[_pow]] h₂ (by norm_num)"
+ },
+ {
+  "id": "126",
+  "token": " is",
+  "context": "      nlinarith\n    exact h₅\n  -- The result[[ is]] x = 6 / 7"
+ },
+ {
+  "id": "127",
+  "token": " at",
+  "context": "    <;> nlinarith\n  interval_cases x <;> norm_num at h₀ ⊢ <;>\n  (try omega) <;> (try nlinarith) <;> (try ring_nf at h₀ ⊢) <;> (try norm_num[[ at]] h₀ ⊢) <;> (try linarith)"
+ },
+ {
+  "id": "128",
+  "token": "₅",
+  "context": "        (try omega) <;> (try\n          {\n            have h[[₅]]₆ : n ≤ 2005 := h₄"
+ },
+ {
+  "id": "129",
+  "token": " =",
+  "context": "  have h₄ : x ^ 2 = 2 := by sorry\n  have h₅ : x = Real.sqrt 2 ∨ x = Real.sqrt 2 * 2 := by sorry\n  have h₆ : x ^ 3 = Real.sqrt 2 ∨ x ^ 3 = 2 ∨ x ^ 3 = 2 * Real.sqrt 2 ∨ x ^ 3 = 4 ∨ x ^ 3[[ =]] 8 := by sorry"
+ },
+ {
+  "id": "130",
+  "token": "arith",
+  "context": "    (try norm_num at h₁ ⊢) <;>\n    (try nlinarith) <;>\n    (try lin[[arith]])"
+ },
+ {
+  "id": "131",
+  "token": "₃",
+  "context": "  have h₉ := h₁ (2 / 3)\n  have h₁₀ := h₁ (-2 / 3)\n  norm_num at h₂ h[[₃]] h₄ h₅ h₆ h₇ h₈ h₉ h₁₀"
+ },
+ {
+  "id": "132",
+  "token": "₁",
+  "context": "\n  have h₁ : (p : ℤ) ∣ n ↔ n ^ 2 ≡ 0 [ZMOD p]\n  rw [h[[₁]]]"
+ },
+ {
+  "id": "133",
+  "token": ";",
+  "context": "  interval_cases x <;> interval_cases y <;> norm_num at h₁ h₂ ⊢ <;>\n    (try omega) <;> (try nlinarith)\n    <[[;]]> (try nlinarith)"
+ },
+ {
+  "id": "134",
+  "token": " =",
+  "context": "    have h₃ : A 0 = 1 := by\n      -- Solve the system of equations to find A 0 = 1\n      have h₄ : A 0[[ =]] 1 := by"
+ },
+ {
+  "id": "135",
+  "token": "lin",
+  "context": "      <;> ring_nf\n      <;> field_simp [h₆₃]\n      <;> n[[lin]]arith"
+ },
+ {
+  "id": "136",
+  "token": ")\n",
+  "context": "  have h₁₀ := h₁ (1 / 3)\n  have h₁₁ := h₁ (-1 / 2)\n  have h₁₂ := h₁ (1 / 4[[)\n]]  have h₁₃ := h₁ (-1 / 4)"
+ },
+ {
+  "id": "137",
+  "token": "_all",
+  "context": "\n  rfl\n  <;> simp[[_all]] [Finset.sum_range_succ, pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]"
+ },
+ {
+  "id": "138",
+  "token": "₁",
+  "context": "\n  have h[[₁]] : s 3 11 = 1 / 33 := by"
+ },
+ {
+  "id": "139",
+  "token": "]",
+  "context": "  have h₁ : A 0 = 3 * A 1 := by\n    have h₂ : A ∈ L₁ := by\n      rw [hI[[]]] at *"
+ },
+ {
+  "id": "140",
+  "token": " 0",
+  "context": "      have h₃ : (p : ℤ) ∣ n ^ 2 := by\n        exact dvd_pow h₂ (by norm_num)\n      -- Since p ∣ n², we have n² ≡[[ 0]] [ZMOD p]"
+ },
+ {
+  "id": "141",
+  "token": " h",
+  "context": "  · -- Prove the forward direction: if A ∈ I, then A 0 = 1 and A 1 = 4\n    intro h\n    have h₁ : A 0 = 9 - 2 * A 1 := by simpa using[[ h]].1"
+ },
+ {
+  "id": "142",
+  "token": " 1",
+  "context": "    simp [hI, Set.mem_inter_iff]\n  rw [h₁]\n  have h₂ : A ∈ L₁ ∧ A ∈ L₂ ↔ A 0 = 1 ∧ A[[ 1]] = 4 := by"
+ },
+ {
+  "id": "143",
+  "token": "n",
+  "context": "      rw [h₁]\n      rw [ih]\n      have h₃ : 2 ^ ([[n]] + 1 + 1) - (n + 1 + 2) = 2 * (2 ^ (n + 1) - (n + 2)) + (n + 1) := by"
+ },
+ {
+  "id": "144",
+  "token": "0",
+  "context": "    -- Multiply the first equation by 3\n    have h₃ : 6 * x + 8 * y - 24 * z = 30 := by\n      -- 3 * (3 * x + 4 * y - 12 * z) = 3[[0]]"
+ },
+ {
+  "id": "145",
+  "token": " *",
+  "context": "\n  have h3 : (daily_requirement : ℝ) = 2000 := by\n    have h4 : (calories_tin : ℝ) = (daily_requirement : ℝ)[[ *]] (2 / 100 : ℝ) := by exact_mod_cast h2"
+ },
+ {
+  "id": "146",
+  "token": " x",
+  "context": "      have h₈ : x ^ 3 - (x ^ 3 - x) = 5 := by linarith\n      have h₉ : x = 5 := by\n        -- Solve for[[ x]] using the simplified equation"
+ },
+ {
+  "id": "147",
+  "token": " ℝ",
+  "context": "\n  have h3 : (daily_requirement :[[ ℝ]]) = 2000 := by"
+ },
+ {
+  "id": "148",
+  "token": " n",
+  "context": "\n  have h₃ : m ≤ 2005 := by\n   [[ n]]linarith"
+ },
+ {
+  "id": "149",
+  "token": "  --",
+  "context": "      nlinarith\n    exact h₅\n[[  --]] The result is x = 6 / 7"
+ },
+ {
+  "id": "150",
+  "token": ",",
+  "context": "\n  norm_num [Nat.even_iff[[,]] Nat.pow_succ, Nat.mul_add, Nat.add_mul] at h₀ ⊢"
+ },
+ {
+  "id": "151",
+  "token": ">",
+  "context": "  <;> simp_all [Finset.sum_range_succ, pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n  <;> norm_num\n  <;[[>]] rfl"
+ },
+ {
+  "id": "152",
+  "token": " Ind",
+  "context": "        norm_num\n      | succ n ih' =>\n        --[[ Ind]]uctive step: use the induction hypothesis to simplify the expression"
+ },
+ {
+  "id": "153",
+  "token": ">\n",
+  "context": "        nlinarith\n      omega\n    interval_cases y <;> norm_num at h₁ h₂ ⊢ <;[[>\n]]      (try omega) <;> (try nlinarith)"
+ },
+ {
+  "id": "154",
+  "token": " x",
+  "context": "      linarith\n    -- Multiply the second equation by 2\n    have h₄ : -4 *[[ x]] - 6 * y + 18 * z = -8 := by"
+ },
+ {
+  "id": "155",
+  "token": " :",
+  "context": "    have h₆ : x ≤ 26 := by\n      by_contra h₆\n      have h₇[[ :]] x ≥ 27 := by"
+ },
+ {
+  "id": "156",
+  "token": " A",
+  "context": "    simp only [Set.mem_setOf_eq] at h₂\n    exact h₂\n  have h₅ : A 0 +[[ A]] 1 = 4 := by"
+ },
+ {
+  "id": "157",
+  "token": " x",
+  "context": "  intro x hx\n  have h₁ : 0 < x := hx\n  have h₂ : 0 < 2 *[[ x]] := by positivity"
+ },
+ {
+  "id": "158",
+  "token": "_non",
+  "context": "  have h₄ : x = 5 := by\n    ring_nf at h₃ ⊢\n    <;> nlinarith [sq[[_non]]neg (x - 1), sq_nonneg (x + 1), sq_nonneg (x - 2), sq_nonneg (x + 2),"
+ },
+ {
+  "id": "159",
+  "token": " hn",
+  "context": "    have h₂ : 4 ^ n % 2 = 0 := by\n      have h₃ : 4 ^ n % 2 = 0 := by\n        induction' h₀ with n[[ hn]]"
+ },
+ {
+  "id": "160",
+  "token": " (",
+  "context": "    <;> nlinarith [sq_pos_of_ne_zero h₀, sq_pos_of_ne_zero h₁, sq_nonneg (x - y)]\n  have h₇ : s = 4 := h₆\n  exact Or.inr[[ (]]Or.inr (Or.inr (Or.inr (by linarith))))"
+ },
+ {
+  "id": "161",
+  "token": "0",
+  "context": "    have h₂ : x ≥ 601 := by\n      omega\n    have h₃ : (x : ℝ) ≥ 6[[0]]1 := by"
+ },
+ {
+  "id": "162",
+  "token": "8",
+  "context": "\n  have h₀ : 0 < (1[[8]] : ℕ) := by decide"
+ },
+ {
+  "id": "163",
+  "token": ",",
+  "context": "      <;> rfl\n    have h₅ : (16 ^ 17 * 17 ^ 18 * 18 ^ 19) % 10 = 8 := by\n      norm_num [h₂, h₃[[,]] h₄, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod]"
+ },
+ {
+  "id": "164",
+  "token": " 1",
+  "context": "  -- Simplify the expression for s 3 11 using the given definition.\n  calc\n    s 3 11 = (1 / 11 - 1 / 3) / (3 -[[ 1]]1) := by"
+ },
+ {
+  "id": "165",
+  "token": "_all",
+  "context": "            | zero => contradiction\n            | succ k'''' =>\n              simp[[_all]] [Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc]"
+ },
+ {
+  "id": "166",
+  "token": " 9",
+  "context": "    have h₃ : 3 ∣ n := h₁\n    have h₄ : n % 3 = 0 := by omega\n    have h₅ : n %[[ 9]] = 0 ∨ n % 9 = 3 ∨ n % 9 = 6 := by"
+ },
+ {
+  "id": "167",
+  "token": " h",
+  "context": "    have h₆ : n = 401 := by\n      -- Since m * n = 2005, if m = 5, then n = 401\n      have[[ h]]₆₁ : m * n = 2005 := h₂"
+ },
+ {
+  "id": "168",
+  "token": "  have",
+  "context": "  \n  rw [h₁]\n[[  have]] h₂ : 12 ∣ 4 * 4 ^ n + 20 := by"
+ },
+ {
+  "id": "169",
+  "token": " <",
+  "context": "          | succ n =>\n            simp_all [Nat.pow_succ, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_add, Nat.add_mul]\n           [[ <]];> ring_nf at *"
+ },
+ {
+  "id": "170",
+  "token": "5",
+  "context": "  <;> decide\n\ntheorem leanp_workbook_45058 : (3 ^ 14 + 3 ^ 1[[5]] + 3 ^ 16 + 3 ^ 17 + 3 ^ 18 + 3 ^ 19 + 3 ^ 20 + 3 ^ 21 + 3 ^ 22 + 3 ^ 23 + 3 ^ 24 + 3 ^ 25 + 3 ^ 26 + 3 ^ 27) % 13 = 9 := by"
+ },
+ {
+  "id": "171",
+  "token": " sorry",
+  "context": "  have h₇ : x * y + x + y = 71 := by sorry\n  have h₈ : x ^ 2 * y + x * y ^ 2 = 880 := by sorry\n  have h₉ : x = 5 ∨ x = 16 ∨ x = 20 ∨ x = 45 := by[[ sorry]]"
+ },
+ {
+  "id": "172",
+  "token": " using",
+  "context": "\n  have h₂ : x = 14 := by\n    -- Solve the system of equations[[ using]] linear combinations"
+ },
+ {
+  "id": "173",
+  "token": " :",
+  "context": "  have h₀ : 18 ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } := by\n    sorry\n  have h₁ : ∀ (y[[ :]] ℕ), y ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } → 18 ≤ y := by"
+ },
+ {
+  "id": "174",
+  "token": "ly",
+  "context": "    exact dvd_pow h₂ (by\n      -- We need to show that 0 < n, which is given by h₀.\n      -- However, since n is a positive integer, this is trivial[[ly]] true."
+ },
+ {
+  "id": "175",
+  "token": "  rw",
+  "context": "\n  have h₂ : x = (13 - Real.sqrt 131) / 4 := h₀\n[[  rw]] [h₂] at h₁"
+ },
+ {
+  "id": "176",
+  "token": "7",
+  "context": "But Lean 4 evaluates `20!` to `2432902008176640000` and `gcd (2432902008176640000) 200000` is `40000`.\n\nIn Lean 4, `20!` is `2432902008176640000`, but `40000` is `40000`, and `gcd(2432902008176640000, 40000)` is trivially `40000` because `40000` divides `24329020081[[7]]6640000`."
+ },
+ {
+  "id": "177",
+  "token": " p",
+  "context": "        rw [Int.dvd_iff_emod_eq_zero]\n        exact h₂\n      -- Since[[ p]] ∣ n² and p is prime, we have p ∣ n"
+ },
+ {
+  "id": "178",
+  "token": " rfl",
+  "context": "    have h₅ : (16 ^ 17 * 17 ^ 18 * 18 ^ 19) % 10 = 8 := by\n      norm_num [h₂, h₃, h₄, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod]\n      <;>[[ rfl]]"
+ },
+ {
+  "id": "179",
+  "token": " y",
+  "context": "\n  have h₃ : x ≤ 71 := by sorry\n  have h₄ :[[ y]] ≤ 71 := by sorry"
+ },
+ {
+  "id": "180",
+  "token": "  sorry",
+  "context": "  have h₂ : n ≡ 34 [MOD 101] := by sorry\n  have h₃ : n = 34 := by sorry\n[[  sorry]]"
+ },
+ {
+  "id": "181",
+  "token": " 1",
+  "context": "\n  have h₁ : x ^ 3 - (x +[[ 1]]) * (x - 1) * x = 5 := h₀"
+ },
+ {
+  "id": "182",
+  "token": " -",
+  "context": "  -- Simplify the inequality using the properties of square roots and division.\n  nlinarith [sq_nonneg (x - 1), sq_nonneg (x - Real.sqrt 2), sq_nonneg (x * Real.sqrt 2 - 1),\n    sq_nonneg (x * Real.sqrt 2[[ -]] Real.sqrt 2), sq_nonneg (2 * x - Real.sqrt 2),"
+ },
+ {
+  "id": "183",
+  "token": ">",
+  "context": "  <;> ring_nf\n  <;> norm_num\n  <;[[>]] simp_all [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im]"
+ },
+ {
+  "id": "184",
+  "token": " [",
+  "context": "\ntheorem leanp_workbook_22486 : (2 ^ 500 + 2 ^ 501) % 3 = 0 := by\n  norm_num[[ []]pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]"
+ },
+ {
+  "id": "185",
+  "token": " by",
+  "context": "    simpa using h₂\n  have h₂ : 2 * A 0 + 5 * A 1 = 11 := by\n    have h₃ : A ∈ L₂ :=[[ by]]"
+ },
+ {
+  "id": "186",
+  "token": " have",
+  "context": "      have h₄ : (3 * (7 * j) + 3 * 3) % 7 = (0 + 9) % 7 := by\n        -- Simplify the terms modulo 7\n       [[ have]] h₅ : 3 * (7 * j) % 7 = 0 := by"
+ },
+ {
+  "id": "187",
+  "token": " h",
+  "context": "        <;> norm_num <;> omega\n      exact h₅\n    exact[[ h]]₄ n"
+ },
+ {
+  "id": "188",
+  "token": " ∧",
+  "context": "    simp [hI, Set.mem_inter_iff]\n  rw [h₁]\n  have h₂ : A ∈ L₁ ∧ A ∈ L₂ ↔ A 0 = 1[[ ∧]] A 1 = 4 := by"
+ },
+ {
+  "id": "189",
+  "token": "n",
+  "context": "  rcases h₂ with (h₂ | h₂ | h₂)\n  · -- Case: n ≡ 0 mod 9\n    have h₃ : (n + 4 + ([[n]] + 6) + (n + 8)) % 9 = 0 := by"
+ },
+ {
+  "id": "190",
+  "token": "_mod",
+  "context": "\ntheorem leanp_workbook_62171 : ((2 ^ 500 + 2 ^ 501) % 3) = 0 := by\n  norm_num [pow_add, pow_mul, Nat.mul_mod, Nat.pow[[_mod]], Nat.add_mod]"
+ },
+ {
+  "id": "191",
+  "token": ";",
+  "context": "      have h₆ : n % 9 = 0 ∨ n % 9 = 1 ∨ n % 9 = 2 ∨ n % 9 = 3 ∨ n % 9 = 4 ∨ n % 9 = 5 ∨ n % 9 = 6 ∨ n % 9 = 7 ∨ n % 9 = 8 := by\n        omega\n      rcases h₆ with (h₆ | h₆ | h₆ | h₆ | h₆ | h₆ | h₆ | h₆ | h₆) <[[;]]>"
+ },
+ {
+  "id": "192",
+  "token": " -",
+  "context": "  simp only [h₀] at h₁ ⊢\n  ring_nf at h₁ ⊢\n  nlinarith [sq_nonneg (a * 81 - b * 9), sq_nonneg (a * 9 - b * 3), sq_nonneg (a * 3 - b), sq_nonneg (a * 121[[ -]] b * 11), sq_nonneg (a * 11 - b * 1), sq_nonneg (a * 44 - b * 4)]"
+ },
+ {
+  "id": "193",
+  "token": " A",
+  "context": "      have h₄ : A 1 = 3 * (A 0) + 1 := by\n        linarith\n      have h₅ :[[ A]] ∈ { x | x 0 = 9 - 2 * (x 1) } := by"
+ },
+ {
+  "id": "194",
+  "token": " by",
+  "context": "    · intro h\n      -- Prove the forward direction: if A is in both L₁ and L₂, then A 0 = 1 and A 1 = 4\n      have h₃ : A 0 = 9 - 2 * (A 1) :=[[ by]] simpa using h.1"
+ },
+ {
+  "id": "195",
+  "token": " :",
+  "context": "    -- Prove that n ≤ 110.\n    by_contra h\n    have h₅[[ :]] n ≥ 111 := by omega"
+ },
+ {
+  "id": "196",
+  "token": "1",
+  "context": "    intro t ht\n    have h₃ : 0 < t := ht.1\n    have h₄ : Nat.lcm 12 t ^ 3 = ([[1]]2 * t) ^ 2 := ht.2"
+ },
+ {
+  "id": "197",
+  "token": "Nat",
+  "context": "        have h₅ : 3 * (7 * j) % 7 = 0 := by\n          -- 3 * (7 * j) is a multiple of 7, so it is 0 modulo 7\n          simp [[[Nat]].mul_mod, Nat.mod_mod, Nat.mod_eq_of_lt]"
+ },
+ {
+  "id": "198",
+  "token": "  ·",
+  "context": "        sq_nonneg (a + b + c)]\n    linarith\n[[  ·]] -- Prove c ≤ 4 / 3"
+ },
+ {
+  "id": "199",
+  "token": "₂",
+  "context": "  have h₃ : y = 1 := by\n    have h₃₁ : y ^ 3 = 1 := h₁\n    have h₃[[₂]] : y > 0 := h₀.2"
+ }
+]

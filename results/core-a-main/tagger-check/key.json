@@ -1,0 +1,1202 @@
+{
+ "000": {
+  "problem": "mathd_numbertheory_169",
+  "parent": "013",
+  "pos": 19,
+  "tagger": "lemma"
+ },
+ "001": {
+  "problem": "mathd_numbertheory_99",
+  "parent": "003",
+  "pos": 170,
+  "tagger": "format"
+ },
+ "002": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "015",
+  "pos": 14,
+  "tagger": "structure"
+ },
+ "003": {
+  "problem": "induction_divisibility_3div2tooddnp1",
+  "parent": "001",
+  "pos": 172,
+  "tagger": "structure"
+ },
+ "004": {
+  "problem": "amc12a_2009_p5",
+  "parent": "002",
+  "pos": 264,
+  "tagger": "structure"
+ },
+ "005": {
+  "problem": "mathd_numbertheory_81",
+  "parent": "011",
+  "pos": 23,
+  "tagger": "tactic"
+ },
+ "006": {
+  "problem": "induction_seq_mul2pnp1",
+  "parent": "014",
+  "pos": 298,
+  "tagger": "structure"
+ },
+ "007": {
+  "problem": "mathd_numbertheory_169",
+  "parent": "013",
+  "pos": 14,
+  "tagger": "lemma"
+ },
+ "008": {
+  "problem": "mathd_numbertheory_640",
+  "parent": "008",
+  "pos": 103,
+  "tagger": "term"
+ },
+ "009": {
+  "problem": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+  "parent": "014",
+  "pos": 351,
+  "tagger": "term"
+ },
+ "010": {
+  "problem": "mathd_numbertheory_457",
+  "parent": "011",
+  "pos": 82,
+  "tagger": "format"
+ },
+ "011": {
+  "problem": "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x",
+  "parent": "014",
+  "pos": 91,
+  "tagger": "naming"
+ },
+ "012": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "000",
+  "pos": 396,
+  "tagger": "tactic"
+ },
+ "013": {
+  "problem": "induction_11div10tonmn1ton",
+  "parent": "007",
+  "pos": 300,
+  "tagger": "tactic"
+ },
+ "014": {
+  "problem": "mathd_algebra_329",
+  "parent": "013",
+  "pos": 121,
+  "tagger": "lemma"
+ },
+ "015": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 301,
+  "tagger": "term"
+ },
+ "016": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 192,
+  "tagger": "naming"
+ },
+ "017": {
+  "problem": "mathd_algebra_24",
+  "parent": "013",
+  "pos": 181,
+  "tagger": "naming"
+ },
+ "018": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 234,
+  "tagger": "term"
+ },
+ "019": {
+  "problem": "mathd_algebra_246",
+  "parent": "003",
+  "pos": 145,
+  "tagger": "tactic"
+ },
+ "020": {
+  "problem": "induction_12dvd4expnp1p20",
+  "parent": "015",
+  "pos": 110,
+  "tagger": "structure"
+ },
+ "021": {
+  "problem": "mathd_algebra_246",
+  "parent": "009",
+  "pos": 61,
+  "tagger": "lemma"
+ },
+ "022": {
+  "problem": "mathd_numbertheory_99",
+  "parent": "003",
+  "pos": 154,
+  "tagger": "structure"
+ },
+ "023": {
+  "problem": "mathd_algebra_392",
+  "parent": "009",
+  "pos": 434,
+  "tagger": "structure"
+ },
+ "024": {
+  "problem": "induction_11div10tonmn1ton",
+  "parent": "007",
+  "pos": 50,
+  "tagger": "term"
+ },
+ "025": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 624,
+  "tagger": "structure"
+ },
+ "026": {
+  "problem": "mathd_numbertheory_169",
+  "parent": "013",
+  "pos": 225,
+  "tagger": "term"
+ },
+ "027": {
+  "problem": "amc12a_2009_p5",
+  "parent": "002",
+  "pos": 2,
+  "tagger": "structure"
+ },
+ "028": {
+  "problem": "mathd_algebra_433",
+  "parent": "013",
+  "pos": 113,
+  "tagger": "term"
+ },
+ "029": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "015",
+  "pos": 115,
+  "tagger": "structure"
+ },
+ "030": {
+  "problem": "mathd_numbertheory_458",
+  "parent": "011",
+  "pos": 25,
+  "tagger": "term"
+ },
+ "031": {
+  "problem": "induction_12dvd4expnp1p20",
+  "parent": "015",
+  "pos": 171,
+  "tagger": "naming"
+ },
+ "032": {
+  "problem": "mathd_algebra_22",
+  "parent": "007",
+  "pos": 19,
+  "tagger": "term"
+ },
+ "033": {
+  "problem": "amc12a_2017_p2",
+  "parent": "007",
+  "pos": 78,
+  "tagger": "tactic"
+ },
+ "034": {
+  "problem": "mathd_algebra_275",
+  "parent": "000",
+  "pos": 23,
+  "tagger": "naming"
+ },
+ "035": {
+  "problem": "mathd_algebra_329",
+  "parent": "006",
+  "pos": 281,
+  "tagger": "naming"
+ },
+ "036": {
+  "problem": "mathd_algebra_433",
+  "parent": "013",
+  "pos": 100,
+  "tagger": "tactic"
+ },
+ "037": {
+  "problem": "amc12a_2009_p5",
+  "parent": "002",
+  "pos": 281,
+  "tagger": "term"
+ },
+ "038": {
+  "problem": "mathd_algebra_275",
+  "parent": "014",
+  "pos": 183,
+  "tagger": "term"
+ },
+ "039": {
+  "problem": "imo_1964_p1_2",
+  "parent": "000",
+  "pos": 347,
+  "tagger": "structure"
+ },
+ "040": {
+  "problem": "amc12a_2008_p8",
+  "parent": "007",
+  "pos": 361,
+  "tagger": "lemma"
+ },
+ "041": {
+  "problem": "mathd_algebra_251",
+  "parent": "012",
+  "pos": 59,
+  "tagger": "naming"
+ },
+ "042": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "000",
+  "pos": 285,
+  "tagger": "structure"
+ },
+ "043": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "015",
+  "pos": 144,
+  "tagger": "naming"
+ },
+ "044": {
+  "problem": "amc12a_2017_p2",
+  "parent": "012",
+  "pos": 54,
+  "tagger": "structure"
+ },
+ "045": {
+  "problem": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+  "parent": "014",
+  "pos": 46,
+  "tagger": "naming"
+ },
+ "046": {
+  "problem": "mathd_numbertheory_301",
+  "parent": "007",
+  "pos": 191,
+  "tagger": "format"
+ },
+ "047": {
+  "problem": "mathd_algebra_263",
+  "parent": "003",
+  "pos": 178,
+  "tagger": "tactic"
+ },
+ "048": {
+  "problem": "mathd_algebra_148",
+  "parent": "014",
+  "pos": 111,
+  "tagger": "term"
+ },
+ "049": {
+  "problem": "induction_ineq_nsqlefactn",
+  "parent": "009",
+  "pos": 132,
+  "tagger": "lemma"
+ },
+ "050": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "004",
+  "pos": 2,
+  "tagger": "structure"
+ },
+ "051": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "000",
+  "pos": 192,
+  "tagger": "format"
+ },
+ "052": {
+  "problem": "imo_1964_p1_2",
+  "parent": "000",
+  "pos": 421,
+  "tagger": "term"
+ },
+ "053": {
+  "problem": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+  "parent": "001",
+  "pos": 112,
+  "tagger": "structure"
+ },
+ "054": {
+  "problem": "induction_12dvd4expnp1p20",
+  "parent": "013",
+  "pos": 73,
+  "tagger": "term"
+ },
+ "055": {
+  "problem": "mathd_algebra_182",
+  "parent": "010",
+  "pos": 105,
+  "tagger": "lemma"
+ },
+ "056": {
+  "problem": "mathd_numbertheory_320",
+  "parent": "002",
+  "pos": 112,
+  "tagger": "format"
+ },
+ "057": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 16,
+  "tagger": "term"
+ },
+ "058": {
+  "problem": "mathd_algebra_342",
+  "parent": "015",
+  "pos": 64,
+  "tagger": "naming"
+ },
+ "059": {
+  "problem": "mathd_numbertheory_169",
+  "parent": "013",
+  "pos": 150,
+  "tagger": "term"
+ },
+ "060": {
+  "problem": "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x",
+  "parent": "010",
+  "pos": 270,
+  "tagger": "term"
+ },
+ "061": {
+  "problem": "mathd_algebra_44",
+  "parent": "011",
+  "pos": 336,
+  "tagger": "format"
+ },
+ "062": {
+  "problem": "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x",
+  "parent": "014",
+  "pos": 63,
+  "tagger": "format"
+ },
+ "063": {
+  "problem": "algebra_sqineq_at2malt1",
+  "parent": "014",
+  "pos": 13,
+  "tagger": "term"
+ },
+ "064": {
+  "problem": "mathd_numbertheory_320",
+  "parent": "002",
+  "pos": 117,
+  "tagger": "format"
+ },
+ "065": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 476,
+  "tagger": "naming"
+ },
+ "066": {
+  "problem": "mathd_algebra_140",
+  "parent": "006",
+  "pos": 91,
+  "tagger": "term"
+ },
+ "067": {
+  "problem": "mathd_numbertheory_301",
+  "parent": "007",
+  "pos": 13,
+  "tagger": "term"
+ },
+ "068": {
+  "problem": "induction_seq_mul2pnp1",
+  "parent": "013",
+  "pos": 83,
+  "tagger": "term"
+ },
+ "069": {
+  "problem": "amc12a_2008_p2",
+  "parent": "005",
+  "pos": 2,
+  "tagger": "structure"
+ },
+ "070": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "015",
+  "pos": 20,
+  "tagger": "lemma"
+ },
+ "071": {
+  "problem": "induction_divisibility_3div2tooddnp1",
+  "parent": "001",
+  "pos": 143,
+  "tagger": "lemma"
+ },
+ "072": {
+  "problem": "mathd_numbertheory_629",
+  "parent": "004",
+  "pos": 258,
+  "tagger": "lemma"
+ },
+ "073": {
+  "problem": "mathd_numbertheory_237",
+  "parent": "014",
+  "pos": 22,
+  "tagger": "structure"
+ },
+ "074": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "015",
+  "pos": 19,
+  "tagger": "lemma"
+ },
+ "075": {
+  "problem": "mathd_numbertheory_370",
+  "parent": "005",
+  "pos": 82,
+  "tagger": "structure"
+ },
+ "076": {
+  "problem": "mathd_algebra_302",
+  "parent": "006",
+  "pos": 97,
+  "tagger": "tactic"
+ },
+ "077": {
+  "problem": "algebra_absapbon1pabsapbleqsumabsaon1pabsa",
+  "parent": "013",
+  "pos": 229,
+  "tagger": "naming"
+ },
+ "078": {
+  "problem": "mathd_numbertheory_169",
+  "parent": "013",
+  "pos": 131,
+  "tagger": "term"
+ },
+ "079": {
+  "problem": "induction_seq_mul2pnp1",
+  "parent": "013",
+  "pos": 45,
+  "tagger": "tactic"
+ },
+ "080": {
+  "problem": "mathd_numbertheory_301",
+  "parent": "007",
+  "pos": 266,
+  "tagger": "lemma"
+ },
+ "081": {
+  "problem": "mathd_algebra_342",
+  "parent": "015",
+  "pos": 89,
+  "tagger": "structure"
+ },
+ "082": {
+  "problem": "mathd_algebra_246",
+  "parent": "009",
+  "pos": 55,
+  "tagger": "term"
+ },
+ "083": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "004",
+  "pos": 39,
+  "tagger": "term"
+ },
+ "084": {
+  "problem": "amc12a_2017_p2",
+  "parent": "012",
+  "pos": 287,
+  "tagger": "structure"
+ },
+ "085": {
+  "problem": "mathd_algebra_44",
+  "parent": "000",
+  "pos": 406,
+  "tagger": "term"
+ },
+ "086": {
+  "problem": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+  "parent": "014",
+  "pos": 29,
+  "tagger": "tactic"
+ },
+ "087": {
+  "problem": "mathd_algebra_329",
+  "parent": "006",
+  "pos": 240,
+  "tagger": "term"
+ },
+ "088": {
+  "problem": "mathd_numbertheory_202",
+  "parent": "011",
+  "pos": 7,
+  "tagger": "term"
+ },
+ "089": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 490,
+  "tagger": "tactic"
+ },
+ "090": {
+  "problem": "aime_1991_p1",
+  "parent": "007",
+  "pos": 329,
+  "tagger": "term"
+ },
+ "091": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 75,
+  "tagger": "format"
+ },
+ "092": {
+  "problem": "mathd_algebra_140",
+  "parent": "006",
+  "pos": 201,
+  "tagger": "naming"
+ },
+ "093": {
+  "problem": "amc12a_2017_p2",
+  "parent": "012",
+  "pos": 231,
+  "tagger": "term"
+ },
+ "094": {
+  "problem": "aime_1991_p1",
+  "parent": "007",
+  "pos": 22,
+  "tagger": "structure"
+ },
+ "095": {
+  "problem": "mathd_numbertheory_66",
+  "parent": "007",
+  "pos": 35,
+  "tagger": "tactic"
+ },
+ "096": {
+  "problem": "mathd_algebra_44",
+  "parent": "011",
+  "pos": 55,
+  "tagger": "format"
+ },
+ "097": {
+  "problem": "mathd_numbertheory_640",
+  "parent": "008",
+  "pos": 32,
+  "tagger": "structure"
+ },
+ "098": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 159,
+  "tagger": "format"
+ },
+ "099": {
+  "problem": "mathd_algebra_182",
+  "parent": "010",
+  "pos": 106,
+  "tagger": "structure"
+ },
+ "100": {
+  "problem": "imo_1964_p1_2",
+  "parent": "003",
+  "pos": 297,
+  "tagger": "naming"
+ },
+ "101": {
+  "problem": "mathd_numbertheory_457",
+  "parent": "011",
+  "pos": 41,
+  "tagger": "tactic"
+ },
+ "102": {
+  "problem": "aime_1991_p1",
+  "parent": "007",
+  "pos": 152,
+  "tagger": "term"
+ },
+ "103": {
+  "problem": "mathd_algebra_44",
+  "parent": "011",
+  "pos": 266,
+  "tagger": "format"
+ },
+ "104": {
+  "problem": "mathd_algebra_24",
+  "parent": "013",
+  "pos": 80,
+  "tagger": "structure"
+ },
+ "105": {
+  "problem": "amc12a_2017_p2",
+  "parent": "012",
+  "pos": 230,
+  "tagger": "naming"
+ },
+ "106": {
+  "problem": "amc12a_2017_p2",
+  "parent": "007",
+  "pos": 67,
+  "tagger": "structure"
+ },
+ "107": {
+  "problem": "mathd_numbertheory_457",
+  "parent": "011",
+  "pos": 70,
+  "tagger": "format"
+ },
+ "108": {
+  "problem": "amc12a_2017_p2",
+  "parent": "012",
+  "pos": 195,
+  "tagger": "naming"
+ },
+ "109": {
+  "problem": "mathd_algebra_302",
+  "parent": "013",
+  "pos": 61,
+  "tagger": "lemma"
+ },
+ "110": {
+  "problem": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+  "parent": "014",
+  "pos": 314,
+  "tagger": "tactic"
+ },
+ "111": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 14,
+  "tagger": "term"
+ },
+ "112": {
+  "problem": "induction_ineq_nsqlefactn",
+  "parent": "011",
+  "pos": 144,
+  "tagger": "format"
+ },
+ "113": {
+  "problem": "mathd_numbertheory_457",
+  "parent": "011",
+  "pos": 140,
+  "tagger": "term"
+ },
+ "114": {
+  "problem": "imo_1964_p1_2",
+  "parent": "000",
+  "pos": 282,
+  "tagger": "tactic"
+ },
+ "115": {
+  "problem": "mathd_numbertheory_629",
+  "parent": "004",
+  "pos": 380,
+  "tagger": "structure"
+ },
+ "116": {
+  "problem": "imo_1964_p1_2",
+  "parent": "000",
+  "pos": 381,
+  "tagger": "format"
+ },
+ "117": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "000",
+  "pos": 386,
+  "tagger": "lemma"
+ },
+ "118": {
+  "problem": "mathd_numbertheory_99",
+  "parent": "003",
+  "pos": 41,
+  "tagger": "structure"
+ },
+ "119": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 513,
+  "tagger": "naming"
+ },
+ "120": {
+  "problem": "mathd_algebra_302",
+  "parent": "013",
+  "pos": 87,
+  "tagger": "structure"
+ },
+ "121": {
+  "problem": "aime_1991_p1",
+  "parent": "007",
+  "pos": 183,
+  "tagger": "term"
+ },
+ "122": {
+  "problem": "amc12a_2009_p5",
+  "parent": "002",
+  "pos": 125,
+  "tagger": "tactic"
+ },
+ "123": {
+  "problem": "mathd_numbertheory_99",
+  "parent": "003",
+  "pos": 269,
+  "tagger": "tactic"
+ },
+ "124": {
+  "problem": "mathd_algebra_302",
+  "parent": "013",
+  "pos": 7,
+  "tagger": "lemma"
+ },
+ "125": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "000",
+  "pos": 107,
+  "tagger": "lemma"
+ },
+ "126": {
+  "problem": "amc12a_2008_p2",
+  "parent": "015",
+  "pos": 187,
+  "tagger": "format"
+ },
+ "127": {
+  "problem": "mathd_algebra_137",
+  "parent": "013",
+  "pos": 188,
+  "tagger": "structure"
+ },
+ "128": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 294,
+  "tagger": "naming"
+ },
+ "129": {
+  "problem": "amc12a_2008_p8",
+  "parent": "000",
+  "pos": 112,
+  "tagger": "term"
+ },
+ "130": {
+  "problem": "mathd_algebra_275",
+  "parent": "014",
+  "pos": 216,
+  "tagger": "tactic"
+ },
+ "131": {
+  "problem": "mathd_algebra_140",
+  "parent": "006",
+  "pos": 119,
+  "tagger": "naming"
+ },
+ "132": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "003",
+  "pos": 33,
+  "tagger": "naming"
+ },
+ "133": {
+  "problem": "aime_1991_p1",
+  "parent": "007",
+  "pos": 386,
+  "tagger": "structure"
+ },
+ "134": {
+  "problem": "mathd_algebra_44",
+  "parent": "011",
+  "pos": 168,
+  "tagger": "term"
+ },
+ "135": {
+  "problem": "amc12a_2017_p2",
+  "parent": "012",
+  "pos": 424,
+  "tagger": "tactic"
+ },
+ "136": {
+  "problem": "mathd_algebra_140",
+  "parent": "014",
+  "pos": 132,
+  "tagger": "term"
+ },
+ "137": {
+  "problem": "mathd_numbertheory_127",
+  "parent": "006",
+  "pos": 9,
+  "tagger": "tactic"
+ },
+ "138": {
+  "problem": "mathd_algebra_139",
+  "parent": "003",
+  "pos": 4,
+  "tagger": "naming"
+ },
+ "139": {
+  "problem": "mathd_algebra_329",
+  "parent": "013",
+  "pos": 36,
+  "tagger": "structure"
+ },
+ "140": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "000",
+  "pos": 131,
+  "tagger": "format"
+ },
+ "141": {
+  "problem": "mathd_algebra_44",
+  "parent": "011",
+  "pos": 97,
+  "tagger": "lemma"
+ },
+ "142": {
+  "problem": "mathd_algebra_44",
+  "parent": "000",
+  "pos": 63,
+  "tagger": "term"
+ },
+ "143": {
+  "problem": "induction_seq_mul2pnp1",
+  "parent": "013",
+  "pos": 77,
+  "tagger": "naming"
+ },
+ "144": {
+  "problem": "mathd_algebra_388",
+  "parent": "010",
+  "pos": 87,
+  "tagger": "format"
+ },
+ "145": {
+  "problem": "mathd_algebra_24",
+  "parent": "013",
+  "pos": 43,
+  "tagger": "term"
+ },
+ "146": {
+  "problem": "amc12a_2009_p5",
+  "parent": "002",
+  "pos": 373,
+  "tagger": "format"
+ },
+ "147": {
+  "problem": "mathd_algebra_24",
+  "parent": "013",
+  "pos": 11,
+  "tagger": "term"
+ },
+ "148": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 18,
+  "tagger": "tactic"
+ },
+ "149": {
+  "problem": "amc12a_2008_p2",
+  "parent": "015",
+  "pos": 184,
+  "tagger": "format"
+ },
+ "150": {
+  "problem": "mathd_algebra_392",
+  "parent": "000",
+  "pos": 9,
+  "tagger": "structure"
+ },
+ "151": {
+  "problem": "mathd_numbertheory_127",
+  "parent": "006",
+  "pos": 45,
+  "tagger": "structure"
+ },
+ "152": {
+  "problem": "induction_seq_mul2pnp1",
+  "parent": "014",
+  "pos": 262,
+  "tagger": "format"
+ },
+ "153": {
+  "problem": "aime_1991_p1",
+  "parent": "007",
+  "pos": 138,
+  "tagger": "structure"
+ },
+ "154": {
+  "problem": "mathd_algebra_388",
+  "parent": "010",
+  "pos": 121,
+  "tagger": "naming"
+ },
+ "155": {
+  "problem": "aime_1991_p1",
+  "parent": "007",
+  "pos": 237,
+  "tagger": "structure"
+ },
+ "156": {
+  "problem": "mathd_algebra_329",
+  "parent": "006",
+  "pos": 190,
+  "tagger": "lemma"
+ },
+ "157": {
+  "problem": "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x",
+  "parent": "014",
+  "pos": 29,
+  "tagger": "naming"
+ },
+ "158": {
+  "problem": "amc12a_2009_p5",
+  "parent": "005",
+  "pos": 149,
+  "tagger": "lemma"
+ },
+ "159": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "015",
+  "pos": 71,
+  "tagger": "naming"
+ },
+ "160": {
+  "problem": "amc12a_2017_p2",
+  "parent": "007",
+  "pos": 230,
+  "tagger": "term"
+ },
+ "161": {
+  "problem": "mathd_algebra_137",
+  "parent": "013",
+  "pos": 66,
+  "tagger": "term"
+ },
+ "162": {
+  "problem": "mathd_numbertheory_629",
+  "parent": "004",
+  "pos": 11,
+  "tagger": "term"
+ },
+ "163": {
+  "problem": "mathd_numbertheory_212",
+  "parent": "005",
+  "pos": 223,
+  "tagger": "structure"
+ },
+ "164": {
+  "problem": "mathd_algebra_139",
+  "parent": "005",
+  "pos": 48,
+  "tagger": "term"
+ },
+ "165": {
+  "problem": "induction_ineq_nsqlefactn",
+  "parent": "009",
+  "pos": 120,
+  "tagger": "tactic"
+ },
+ "166": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 75,
+  "tagger": "term"
+ },
+ "167": {
+  "problem": "mathd_numbertheory_541",
+  "parent": "005",
+  "pos": 422,
+  "tagger": "naming"
+ },
+ "168": {
+  "problem": "induction_12dvd4expnp1p20",
+  "parent": "013",
+  "pos": 67,
+  "tagger": "structure"
+ },
+ "169": {
+  "problem": "induction_seq_mul2pnp1",
+  "parent": "013",
+  "pos": 193,
+  "tagger": "structure"
+ },
+ "170": {
+  "problem": "mathd_numbertheory_640",
+  "parent": "008",
+  "pos": 61,
+  "tagger": "term"
+ },
+ "171": {
+  "problem": "aime_1991_p1",
+  "parent": "001",
+  "pos": 146,
+  "tagger": "lemma"
+ },
+ "172": {
+  "problem": "mathd_algebra_388",
+  "parent": "010",
+  "pos": 21,
+  "tagger": "format"
+ },
+ "173": {
+  "problem": "mathd_numbertheory_629",
+  "parent": "009",
+  "pos": 55,
+  "tagger": "structure"
+ },
+ "174": {
+  "problem": "numbertheory_2dvd4expn",
+  "parent": "004",
+  "pos": 75,
+  "tagger": "format"
+ },
+ "175": {
+  "problem": "mathd_algebra_116",
+  "parent": "010",
+  "pos": 27,
+  "tagger": "tactic"
+ },
+ "176": {
+  "problem": "mathd_numbertheory_169",
+  "parent": "013",
+  "pos": 236,
+  "tagger": "term"
+ },
+ "177": {
+  "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+  "parent": "000",
+  "pos": 307,
+  "tagger": "format"
+ },
+ "178": {
+  "problem": "mathd_numbertheory_212",
+  "parent": "005",
+  "pos": 244,
+  "tagger": "tactic"
+ },
+ "179": {
+  "problem": "aime_1991_p1",
+  "parent": "001",
+  "pos": 22,
+  "tagger": "naming"
+ },
+ "180": {
+  "problem": "mathd_numbertheory_320",
+  "parent": "014",
+  "pos": 39,
+  "tagger": "lemma"
+ },
+ "181": {
+  "problem": "amc12a_2009_p5",
+  "parent": "002",
+  "pos": 15,
+  "tagger": "term"
+ },
+ "182": {
+  "problem": "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x",
+  "parent": "010",
+  "pos": 265,
+  "tagger": "term"
+ },
+ "183": {
+  "problem": "mathd_algebra_182",
+  "parent": "010",
+  "pos": 128,
+  "tagger": "structure"
+ },
+ "184": {
+  "problem": "mathd_numbertheory_640",
+  "parent": "008",
+  "pos": 245,
+  "tagger": "structure"
+ },
+ "185": {
+  "problem": "mathd_algebra_329",
+  "parent": "013",
+  "pos": 104,
+  "tagger": "structure"
+ },
+ "186": {
+  "problem": "mathd_numbertheory_301",
+  "parent": "007",
+  "pos": 160,
+  "tagger": "structure"
+ },
+ "187": {
+  "problem": "imo_1964_p1_2",
+  "parent": "000",
+  "pos": 364,
+  "tagger": "naming"
+ },
+ "188": {
+  "problem": "mathd_algebra_44",
+  "parent": "000",
+  "pos": 60,
+  "tagger": "term"
+ },
+ "189": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 373,
+  "tagger": "naming"
+ },
+ "190": {
+  "problem": "mathd_numbertheory_640",
+  "parent": "008",
+  "pos": 350,
+  "tagger": "lemma"
+ },
+ "191": {
+  "problem": "mathd_numbertheory_582",
+  "parent": "000",
+  "pos": 236,
+  "tagger": "structure"
+ },
+ "192": {
+  "problem": "mathd_algebra_246",
+  "parent": "003",
+  "pos": 86,
+  "tagger": "term"
+ },
+ "193": {
+  "problem": "mathd_algebra_44",
+  "parent": "000",
+  "pos": 351,
+  "tagger": "lemma"
+ },
+ "194": {
+  "problem": "mathd_algebra_44",
+  "parent": "000",
+  "pos": 145,
+  "tagger": "structure"
+ },
+ "195": {
+  "problem": "mathd_algebra_392",
+  "parent": "009",
+  "pos": 197,
+  "tagger": "structure"
+ },
+ "196": {
+  "problem": "mathd_numbertheory_629",
+  "parent": "004",
+  "pos": 168,
+  "tagger": "term"
+ },
+ "197": {
+  "problem": "mathd_numbertheory_301",
+  "parent": "007",
+  "pos": 211,
+  "tagger": "lemma"
+ },
+ "198": {
+  "problem": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+  "parent": "014",
+  "pos": 357,
+  "tagger": "structure"
+ },
+ "199": {
+  "problem": "amc12a_2008_p8",
+  "parent": "007",
+  "pos": 37,
+  "tagger": "naming"
+ }
+}
