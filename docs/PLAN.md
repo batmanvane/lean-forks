@@ -174,6 +174,17 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   the next in the seeded order (mathd_algebra_329). One finished parent (amc12a_2008_p8/004) drops out; its data stay
   on disk but are not analysed (the analysis reads `plan.json`; the old plan is `plan-before-D001.json`). Reported as
   a selection restriction: cliffs in long failed proofs are not covered.
+- **D-002 (2026-12-16, Robert) parents of the 32B replication.** The plan left open whose proofs the 32B
+  replication traces. Decision: the **same 8B parents** — the first 15 problems of the Core A main run (seeded order
+  after the 5 pilots, both parents each, 30 parents). Their next-token statistics (H, S, varentropy, margin, top-k)
+  are recomputed under Goedel-Prover-V2-32B (bf16, float32 head) by teacher forcing
+  (`scripts/rescore_parents.py`, run `Goedel-Prover-V2-32B-rescored-core-a`); continuations, bisection and branching
+  are then sampled from 32B with the main-run settings (`core_a.py --tag 32b --model … --scores-run …`). Reason: a
+  paired 8B/32B comparison on identical tokens, no 32B screening needed. The tokenizers are identical (sha256 of
+  tokenizer.json). Check: re-scoring with 8B itself reproduces the recordings (max |ΔH| 0.022 bit, P-001 tolerance
+  0.05). The parents are off-policy for 32B; stated as such. `--max-batch 24` instead of 40 for memory (65 GB of
+  weights); batching changes speed and bf16 noise only. Weights in `~/mlx-models/Goedel-Prover-V2-32B` (internal SSD;
+  `/Volumes/Models` had 61 GB free).
 
 ## Fixed choices
 

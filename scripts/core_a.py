@@ -3,6 +3,8 @@ and at H-stratified positions.
 
     uv run python scripts/core_a.py --tag pilot2 --problems 5 [--n 16] [--n-confirm 32] [--jump 0.25] [--j 16] [--skip 0]
     uv run python scripts/core_a.py --tag main --problems 60 --skip 5     (frozen plan v2, main run)
+    uv run python scripts/core_a.py --tag 32b --problems 15 --skip 5 --model ~/mlx-models/Goedel-Prover-V2-32B \
+        --scores-run Goedel-Prover-V2-32B-rescored-core-a          (D-002, 32B replication on the same parents)
 
 Problems: seeded draw from the T = 1 screening's problems at 15-85 % (``--pool a_only`` excludes the 15-30 % band
 shared with core B until the freeze assigns it). Parents per problem: one valid and one failed proof (failed = Lean
@@ -98,7 +100,7 @@ def open_positions(est: list[dict], end: int, lo: float = 0.1, hi: float = 0.9) 
 
 
 def run_parent(model, tok, eos, tt, stmt, problem, parent, outcome_ok, out: Path, a, commit) -> None:
-    ptok = pd.read_parquet(ROOT / RUN / problem / parent / "tokens.parquet")
+    ptok = pd.read_parquet(ROOT / (a.scores_run or RUN) / problem / parent / "tokens.parquet")
     texts = list(ptok["text"])
     fence = fence_pos(texts)
     ids = [int(t) for t in ptok["token_id"].iloc[:fence + 1]]
@@ -132,7 +134,8 @@ def run_parent(model, tok, eos, tt, stmt, problem, parent, outcome_ok, out: Path
         branches.append(b)
     out.mkdir(parents=True, exist_ok=True)
     meta = {"problem": problem, "parent": parent, "parent_ok": outcome_ok, "fence": fence, "boundaries": bounds,
-            "confirmed": confirmed, "open_positions": len(opened), "n_confirm": a.n_confirm, "n": a.n, "jump": a.jump, "j": a.j, "temperature": 1.0, "model": MODEL, "screening_run": RUN,
+            "confirmed": confirmed, "open_positions": len(opened), "n_confirm": a.n_confirm, "n": a.n, "jump": a.jump, "j": a.j, "temperature": 1.0, "model": a.model, "screening_run": RUN,
+            "scores_run": a.scores_run or RUN,
             "git_commit": commit, "seconds": time.monotonic() - t0, "rollouts": len(vt.rollouts),
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (out / "trace.json").write_text(json.dumps({"meta": meta, "estimates": est}, indent=1))
@@ -158,6 +161,10 @@ def main() -> None:
     ap.add_argument("--per-bin", type=int, default=1)
     ap.add_argument("--max-batch", type=int, default=40)
     ap.add_argument("--skip", type=int, default=0, help="skip the first eligible problems (main run: 5 = the pilots)")
+    ap.add_argument("--model", default=MODEL, help="model for continuations (D-002: 32B replication)")
+    ap.add_argument("--scores-run", default=None,
+                    help="read H/top-k of the parents from this run (D-002: parents re-scored by --model, "
+                         "scripts/rescore_parents.py); default: the screening recordings")
     a = ap.parse_args()
 
     stmts = {p["name"]: p["formal_statement"] for p in datasets.load("minif2f-v2c")}
@@ -174,7 +181,7 @@ def main() -> None:
     base.mkdir(parents=True, exist_ok=True)
     (base / "plan.json").write_text(json.dumps(chosen, indent=1))
     print(f"core A {a.tag}: {len(chosen)} problems", flush=True)
-    model, tok = load(MODEL)
+    model, tok = load(a.model)
     eos, tt = tokenizer_io(tok)
     for p, parents in chosen:
         for parent, ok in parents:
