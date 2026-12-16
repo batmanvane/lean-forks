@@ -111,7 +111,19 @@ def load_core_a(tag: str, scores_run: str | None, tok):
                     m["n"] += a["n"]
                 fv = forking_value(list(merged.values())) if merged else {"nu": math.nan, "C": math.nan,
                                                                            "kappa": math.nan}
-                sites.append({"problem": problem, "parent": parent, "parent_ok": ok, "pos": b["pos"],
+                # exploratory: the rest mass (1 - covered) as one more alternative with the mean tail rate
+                tails = [a for a in b["alts"] if a["kind"] == "tail"]
+                nu_tail = math.nan
+                if merged and tails:
+                    rest = max(1.0 - b["covered_mass"], 0.0)
+                    items = [dict(m) for m in merged.values()]
+                    scale = sum(m["p"] for m in items)
+                    for m in items:
+                        m["p"] = m["p"] / scale * (1.0 - rest)
+                    items.append({"kind": "head", "p": rest, "k": sum(a["k"] for a in tails),
+                                  "n": sum(a["n"] for a in tails)})
+                    nu_tail = forking_value(items)["nu"]
+                sites.append({"problem": problem, "nu_tail": nu_tail, "parent": parent, "parent_ok": ok, "pos": b["pos"],
                               "kind": b["kind"], "site": "bin" if b["kind"].startswith("H") else b["kind"],
                               "H": H[b["pos"]], "cls": b["cls"], "rel_pos": b["rel_pos"],
                               "covered_mass": b["covered_mass"], "n_heads": len(heads), "n_merged": len(merged),
@@ -179,29 +191,30 @@ def a2(sites: pd.DataFrame, open_H: np.ndarray) -> dict:
     thr = float(np.percentile(open_H, 80))
     d = sites[(sites["site"] == "bin") & sites["nu"].notna()].copy()
 
-    def share(x):
-        tot = (x["weight"] * x["nu"]).sum()
-        return float((x["weight"] * x["nu"])[x["H"] >= thr].sum() / tot) if tot > 0 else None
-
-    def ratio(col):
+    def share(col):
         def f(x):
-            y = x[x[col].notna()] if col == "kappa" else x
-            t, r = y[y["H"] >= thr], y[y["H"] < thr]
-            if t["weight"].sum() == 0 or r["weight"].sum() == 0:
-                return None
-            mt = np.average(t[col], weights=t["weight"])
-            mr = np.average(r[col], weights=r["weight"])
-            return float(mt / mr) if mr > 0 else None
+            x = x[x[col].notna()]
+            tot = (x["weight"] * x[col]).sum()
+            return float((x["weight"] * x[col])[x["H"] >= thr].sum() / tot) if tot > 0 else None
         return f
+
+    def wmean(x, col, top):
+        y = x[x[col].notna() & ((x["H"] >= thr) if top else (x["H"] < thr))]
+        return float(np.average(y[col], weights=y["weight"])) if y["weight"].sum() > 0 else None
 
     dk = d.copy()
     dk.loc[~(dk["C"] > 0), "kappa"] = np.nan
-    return {"H_top20_threshold": thr, "n_sites": int(len(d)), "share_nu_top20": share(d),
-            "share_nu_top20_ci95": cluster_boot(d, share),
-            "C_ratio_top_vs_rest": ratio("C")(d), "C_ratio_ci95": cluster_boot(d, ratio("C")),
-            "kappa_ratio_top_vs_rest": ratio("kappa")(dk), "kappa_ratio_ci95": cluster_boot(dk, ratio("kappa")),
-            "note": "share of the weighted sum of ν at H >= the 80th percentile of open-position H; C and κ: "
-                    "weighted mean top / rest (κ where C > 0)"}
+    return {"H_top20_threshold": thr, "n_sites": int(len(d)),
+            "n_sites_top": int((d["H"] >= thr).sum()), "n_sites_rest": int((d["H"] < thr).sum()),
+            "share_nu_top20": share("nu")(d), "share_nu_top20_ci95": cluster_boot(d, share("nu")),
+            "mean_C_top": wmean(d, "C", True), "mean_C_rest": wmean(d, "C", False),
+            "mean_kappa_top": wmean(dk, "kappa", True), "mean_kappa_rest": wmean(dk, "kappa", False),
+            "n_kappa_rest": int((dk["kappa"].notna() & (dk["H"] < thr)).sum()),
+            "exploratory_tail_nu": {"share_top20": share("nu_tail")(d),
+                                    "ci95": cluster_boot(d, share("nu_tail")),
+                                    "note": "rest mass as one alternative with the pooled tail rate"},
+            "note": "weighted (inverse inclusion probability) over H-bin sites; head alternatives cover 90 % of "
+                    "the mass, so where the top token alone has >= 0.9, C = ν = 0 by construction"}
 
 
 def a3(sites: pd.DataFrame) -> dict:
@@ -210,7 +223,7 @@ def a3(sites: pd.DataFrame) -> dict:
                                                                      "structure"))
     out = {"counts": d["grp"].value_counts().to_dict(),
            "mean_kappa_by_class": {k: [float(g["kappa"].mean()), int(len(g))] for k, g in d.groupby("cls")}}
-    out["primary"] = mixed("kappa ~ C(grp, Treatment('namefmt')) + H", d,
+    out["primary"] = mixed("kappa ~ C(grp, Treatment('namefmt')) + H", d.rename(columns={"C": "C_fork"}),
                            "C(grp, Treatment('namefmt'))[T.decision]", level=0.95)
     out["primary"]["p_one_sided"] = (out["primary"]["p_two_sided"] / 2 if out["primary"]["estimate"] > 0
                                      else 1 - out["primary"]["p_two_sided"] / 2)
@@ -309,25 +322,33 @@ def a5(parents: list[dict], errors: dict) -> dict:
                "error_offset": err.get("offset"), "cliff": None}
         if drops:
             c = max(drops)[1]
-            row.update(cliff=c, cliff_offset=p["char_offset"][c], cliff_text=p["texts"][c])
+            t = p["texts"][c]
+            start = p["char_offset"][c] + len(t) - len(t.lstrip())  # first visible character of the token
+            row.update(cliff=c, cliff_offset=start, cliff_text=t)
             if row["error_offset"] is not None:
                 eo = row["error_offset"]
                 full = "".join(p["texts"])
                 line_of = lambda o: full[:max(o, 0)].count("\n")  # noqa: E731
-                row["precedes"] = row["cliff_offset"] < eo
-                row["same_line"] = line_of(row["cliff_offset"]) == line_of(eo)
+                row["where"] = "before" if start < eo else "at" if start == eo else "after"
+                row["precedes"] = start < eo
+                row["same_line"] = line_of(start) == line_of(eo)
         rows.append(row)
     d = pd.DataFrame(rows)
     located = d[d["cliff"].notna() & d["error_offset"].notna()] if len(d) else d
     out = {"n_failed": int(len(d)), "n_with_cliff": int(d["cliff"].notna().sum()) if len(d) else 0,
            "n_evaluable": int(len(located)), "rows": rows}
-    if len(located):
-        k = int(located["precedes"].sum())
-        n = len(located)
-        from scipy.stats import beta
-        out.update(share_precedes=k / n, ci95=[float(beta.ppf(0.025, k, n - k + 1)) if k else 0.0,
-                                               float(beta.ppf(0.975, k + 1, n - k)) if k < n else 1.0],
-                   share_same_line=float(located["same_line"].mean()))
+    from scipy.stats import beta
+
+    def cp(k, n):
+        return [float(beta.ppf(0.025, k, n - k + 1)) if k else 0.0, float(beta.ppf(0.975, k + 1, n - k)) if k < n else 1.0]
+
+    for name, sub in (("all", located), ("lean_error", located[located["error_kind"] == "error"] if len(located) else located),
+                      ("sorry", located[located["error_kind"] == "sorry"] if len(located) else located)):
+        if len(sub):
+            k, n = int(sub["precedes"].sum()), len(sub)
+            out[name] = {"n": n, "share_precedes": k / n, "ci95": cp(k, n),
+                         "where": sub["where"].value_counts().to_dict(),
+                         "share_same_line": float(sub["same_line"].mean())}
     return out
 
 
