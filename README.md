@@ -22,19 +22,23 @@ marks where it matters only when a sharp checker exists.
 
 ## Status
 
-*As of 15 December 2026.*
+*As of 16 December 2026.*
 
 - **Plan v2 frozen** on 7 December 2026 before any main-run data (tag `plan-v2-frozen`,
-  [docs/PLAN.md](docs/PLAN.md)). Deviations after freezing are numbered in the plan (so far D-001: failed parent
-  proofs longer than 768 tokens or cut off at the length limit are excluded, to keep the run time in bounds).
-- **Done:** instruments (recorder at T = 1, tactic-boundary parser, token-class tagger, value estimation with
-  bisection, hint prompts, answer-leak check); screening of miniF2F-v2c at T = 1 with 16 samples per problem
-  (pass@1 0.258); two pilot rounds with 5 + 5 problems.
-- **Core A main run done** on 11 December 2026: 60 problems × 2 parent proofs (one valid, one failed each).
-- **Core B main run done** on 15 December 2026: 40 problems × 6 hint arms × 32 samples.
-- **Then:** 32B replication on a subset, contamination side check, hand check of the token tagger, analysis and
-  report.
-- **No results yet.** The pilot observations below are exploratory and only show what the instruments see.
+  [docs/PLAN.md](docs/PLAN.md)). Deviations after freezing are numbered in the plan: D-001 (long or cut-off failed
+  parents excluded, for run time), D-002 (the 32B replication traces the same 8B parents, re-scored by 32B).
+- **Done:** instruments; screening of miniF2F-v2c at T = 1 (pass@1 0.258); two pilot rounds; Core A main run
+  (60 problems × 2 parents, 11 December); Core B main run (40 problems × 6 arms × 32 samples, 15 December); hand
+  check of the token tagger (agreement 0.96); analysis of the 8B data.
+- **Running:** 32B replication of A1–A4 on 15 problems (D-002). **Then:** contamination side check.
+
+**First results (8B, [results/analysis/REPORT.md](results/analysis/REPORT.md)).** The consequence of a fork (κ) does
+not grow with entropy (A1 supported: slope −0.014 κ/bit, 90 % CI inside ±0.05); entropy marks where the model forks,
+not which forks matter (A2). Decision tokens weigh slightly more than naming/format tokens (A3, weak). Near-certain
+decisions did not show up among confirmed steps (A4 not supported), and failed proofs fall at the failing token,
+not earlier (A5 not supported). Handing over the deciding line as a hint helped in the predicted order
+(cause 17.4 % > entropy 15.0 % ≈ opening 14.8 % > random 13.4 % > placebo 12.3 %; no hint 13.5 %), but not
+significantly (B1 p = 0.12; B2 not significant after Holm).
 
 ## In one example
 

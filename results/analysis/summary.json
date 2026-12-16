@@ -1,0 +1,1222 @@
+{
+ "git_commit": "26b782518895cd4912d426a7866cfb35369aeb82",
+ "core_a": "core-a-main",
+ "scores_run": "Goedel-Prover-V2-8B-noncot-t1p0-minif2f-v2c",
+ "core_a_counts": {
+  "parents": 120,
+  "sites": 512,
+  "sites_with_kappa": 216,
+  "sites_by_kind": {
+   "bin": 442,
+   "cliff": 57,
+   "cause": 13
+  },
+  "parents_with_confirmed_step": 62,
+  "alternatives_merged": 24,
+  "sorry_alternatives_dropped": 66
+ },
+ "A1": {
+  "H_cut_99.75": 2.734260030388848,
+  "excluded_top": 8,
+  "primary": {
+   "estimate": -0.014167293953816535,
+   "se": 0.01423428220209509,
+   "ci90": [
+    -0.03758060466098343,
+    0.009246016753350359
+   ],
+   "p_two_sided": 0.3195933537151423,
+   "n_positions": 208,
+   "n_problems": 58,
+   "converged": true
+  },
+  "verdict": "supported",
+  "bins_only": {
+   "estimate": 0.014356895156758948,
+   "se": 0.0067336391140406125,
+   "ci90": [
+    0.0032810444374469505,
+    0.025432745876070945
+   ],
+   "p_two_sided": 0.03299736698626308,
+   "n_positions": 171,
+   "n_problems": 53,
+   "converged": true
+  },
+  "valid_parents": {
+   "estimate": 0.008021360561294731,
+   "se": 0.015308813359073994,
+   "ci90": [
+    -0.017159396616701274,
+    0.033202117739290736
+   ],
+   "p_two_sided": 0.6002993321094182,
+   "n_positions": 97,
+   "n_problems": 49,
+   "converged": false
+  },
+  "failed_parents": {
+   "estimate": -0.03147552249705481,
+   "se": 0.0241673511175885,
+   "ci90": [
+    -0.07122727763662998,
+    0.008276232642520344
+   ],
+   "p_two_sided": 0.19278018586973245,
+   "n_positions": 111,
+   "n_problems": 54,
+   "converged": true
+  },
+  "unmerged_kappa": {
+   "estimate": -0.06056452294655684,
+   "se": 0.019297730694527455,
+   "ci90": [
+    -0.09230646527138307,
+    -0.028822580621730612
+   ],
+   "p_two_sided": 0.0016985712123541855,
+   "n_positions": 278,
+   "n_problems": 60,
+   "converged": true
+  },
+  "mean_kappa_by_bin": {
+   "[0.1, 0.5)": [
+    0.0,
+    2
+   ],
+   "[0.5, 1.0)": [
+    0.055545486042101674,
+    81
+   ],
+   "[1.0, 2.0)": [
+    0.0482528743071518,
+    96
+   ],
+   "[2.0, 99.0)": [
+    0.021733726193200402,
+    29
+   ]
+  }
+ },
+ "A2": {
+  "H_top20_threshold": 0.23914457857608795,
+  "n_sites": 442,
+  "n_sites_top": 279,
+  "n_sites_rest": 163,
+  "share_nu_top20": 1.0,
+  "share_nu_top20_ci95": [
+   0.9999999999999998,
+   1.0000000000000002
+  ],
+  "mean_C_top": 0.2781296130237111,
+  "mean_C_rest": 0.0,
+  "mean_kappa_top": 0.011400056606553296,
+  "mean_kappa_rest": null,
+  "n_kappa_rest": 0,
+  "exploratory_tail_nu": {
+   "share_top20": 0.9535077465930198,
+   "ci95": [
+    0.8620336315038478,
+    0.9919262141217589
+   ],
+   "note": "rest mass as one alternative with the pooled tail rate"
+  },
+  "note": "weighted (inverse inclusion probability) over H-bin sites; head alternatives cover 90 % of the mass, so where the top token alone has >= 0.9, C = \u03bd = 0 by construction"
+ },
+ "A3": {
+  "counts": {
+   "decision": 98,
+   "namefmt": 68,
+   "structure": 50
+  },
+  "mean_kappa_by_class": {
+   "format": [
+    0.01865935703262049,
+    41
+   ],
+   "lemma": [
+    0.07915148965442322,
+    20
+   ],
+   "naming": [
+    0.036665394349329875,
+    27
+   ],
+   "structure": [
+    0.04983603127743528,
+    50
+   ],
+   "tactic": [
+    0.07312972821808005,
+    31
+   ],
+   "term": [
+    0.0425128343569109,
+    47
+   ]
+  },
+  "primary": {
+   "estimate": 0.036486001970207474,
+   "se": 0.018060106389051568,
+   "ci95": [
+    0.0010888438907046757,
+    0.07188316004971027
+   ],
+   "p_two_sided": 0.043357048760043176,
+   "n_positions": 216,
+   "n_problems": 58,
+   "converged": true,
+   "p_one_sided": 0.021678524380021588
+  }
+ },
+ "A4": {
+  "valid": {
+   "share_low_H": 0.27876764691920564,
+   "ci95": [
+    0.18910174572995117,
+    0.3702304217403072
+   ],
+   "n_steps": 68,
+   "n_positive": 53,
+   "n_parents": 29,
+   "substantial": true
+  },
+  "failed": {
+   "share_low_H": 0.11748070279615092,
+   "ci95": [
+    0.044946046708592466,
+    0.21253768336622259
+   ],
+   "n_steps": 117,
+   "n_positive": 80,
+   "n_parents": 53,
+   "substantial": false
+  }
+ },
+ "A4_confirmed_only": {
+  "valid": {
+   "share_low_H": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n_steps": 13,
+   "n_positive": 11,
+   "n_parents": 12,
+   "substantial": false
+  },
+  "failed": {
+   "share_low_H": 0.04985917980935185,
+   "ci95": [
+    0.0,
+    0.15072526598871883
+   ],
+   "n_steps": 57,
+   "n_positive": 53,
+   "n_parents": 50,
+   "substantial": false
+  }
+ },
+ "A5": {
+  "n_failed": 60,
+  "n_with_cliff": 50,
+  "n_evaluable": 50,
+  "rows": [
+   {
+    "problem": "mathd_algebra_22",
+    "parent": "008",
+    "error_kind": "sorry",
+    "error_offset": 61,
+    "cliff": 32,
+    "cliff_offset": 61,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_202",
+    "parent": "011",
+    "error_kind": "sorry",
+    "error_offset": 48,
+    "cliff": 31,
+    "cliff_offset": 48,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "amc12a_2008_p8",
+    "parent": "000",
+    "error_kind": "sorry",
+    "error_offset": 25,
+    "cliff": 13,
+    "cliff_offset": 25,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_127",
+    "parent": "011",
+    "error_kind": "sorry",
+    "error_offset": 59,
+    "cliff": 30,
+    "cliff_offset": 59,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_116",
+    "parent": "001",
+    "error_kind": "sorry",
+    "error_offset": 30,
+    "cliff": 16,
+    "cliff_offset": 30,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_541",
+    "parent": "015",
+    "error_kind": "sorry",
+    "error_offset": 27,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_457",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 26,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_461",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 25,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_algebra_392",
+    "parent": "000",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_320",
+    "parent": "014",
+    "error_kind": "sorry",
+    "error_offset": 36,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_algebra_275",
+    "parent": "000",
+    "error_kind": "sorry",
+    "error_offset": 125,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_232",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 26,
+    "cliff": 2,
+    "cliff_offset": 3,
+    "cliff_text": "  have",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_388",
+    "parent": "010",
+    "error_kind": "error",
+    "error_offset": 248,
+    "cliff": 42,
+    "cliff_offset": 143,
+    "cliff_text": " 6",
+    "where": "before",
+    "precedes": true,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_algebra_148",
+    "parent": "005",
+    "error_kind": "sorry",
+    "error_offset": 47,
+    "cliff": 28,
+    "cliff_offset": 47,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_251",
+    "parent": "015",
+    "error_kind": "sorry",
+    "error_offset": 25,
+    "cliff": 12,
+    "cliff_offset": 25,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "induction_ineq_nsqlefactn",
+    "parent": "009",
+    "error_kind": "error",
+    "error_offset": 98,
+    "cliff": 44,
+    "cliff_offset": 109,
+    "cliff_text": "\n",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_numbertheory_81",
+    "parent": "011",
+    "error_kind": "error",
+    "error_offset": 29,
+    "cliff": 15,
+    "cliff_offset": 28,
+    "cliff_text": " no",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_342",
+    "parent": "012",
+    "error_kind": "sorry",
+    "error_offset": 30,
+    "cliff": 16,
+    "cliff_offset": 30,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_24",
+    "parent": "002",
+    "error_kind": "error",
+    "error_offset": 41,
+    "cliff": 53,
+    "cliff_offset": 117,
+    "cliff_text": ">",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_numbertheory_229",
+    "parent": "005",
+    "error_kind": "sorry",
+    "error_offset": 44,
+    "cliff": 27,
+    "cliff_offset": 44,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_640",
+    "parent": "008",
+    "error_kind": "error",
+    "error_offset": 248,
+    "cliff": 37,
+    "cliff_offset": 79,
+    "cliff_text": "theorem",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_345",
+    "parent": "008",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": 0,
+    "cliff_offset": 0,
+    "cliff_text": "[",
+    "where": "after",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "induction_seq_mul2pnp1",
+    "parent": "014",
+    "error_kind": "error",
+    "error_offset": 619,
+    "cliff": 277,
+    "cliff_offset": 718,
+    "cliff_text": " [",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x",
+    "parent": "010",
+    "error_kind": "error",
+    "error_offset": 533,
+    "cliff": 193,
+    "cliff_offset": 533,
+    "cliff_text": "le",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_44",
+    "parent": "011",
+    "error_kind": "error",
+    "error_offset": 782,
+    "cliff": 315,
+    "cliff_offset": 783,
+    "cliff_text": "L",
+    "where": "after",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_137",
+    "parent": "012",
+    "error_kind": "error",
+    "error_offset": 127,
+    "cliff": 65,
+    "cliff_offset": 127,
+    "cliff_text": " linear",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "algebra_absapbon1pabsapbleqsumabsaon1pabsa",
+    "parent": "011",
+    "error_kind": "sorry",
+    "error_offset": 99,
+    "cliff": 46,
+    "cliff_offset": 99,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_301",
+    "parent": "011",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": 0,
+    "cliff_offset": 0,
+    "cliff_text": "-",
+    "where": "after",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "amc12a_2009_p5",
+    "parent": "002",
+    "error_kind": "error",
+    "error_offset": 1034,
+    "cliff": 500,
+    "cliff_offset": 1034,
+    "cliff_text": " omega",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "amc12a_2008_p2",
+    "parent": "005",
+    "error_kind": "sorry",
+    "error_offset": 73,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_algebra_140",
+    "parent": "014",
+    "error_kind": "error",
+    "error_offset": 404,
+    "cliff": 235,
+    "cliff_offset": 390,
+    "cliff_text": " =",
+    "where": "before",
+    "precedes": true,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_algebra_139",
+    "parent": "005",
+    "error_kind": "error",
+    "error_offset": 318,
+    "cliff": 149,
+    "cliff_offset": 307,
+    "cliff_text": " -",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "aime_1991_p1",
+    "parent": "001",
+    "error_kind": "sorry",
+    "error_offset": 26,
+    "cliff": null
+   },
+   {
+    "problem": "amc12a_2017_p2",
+    "parent": "007",
+    "error_kind": "error",
+    "error_offset": 513,
+    "cliff": 237,
+    "cliff_offset": 499,
+    "cliff_text": "r",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_246",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 75,
+    "cliff": 34,
+    "cliff_offset": 60,
+    "cliff_text": " =",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_102",
+    "parent": "013",
+    "error_kind": "error",
+    "error_offset": 3,
+    "cliff": 2,
+    "cliff_offset": 3,
+    "cliff_text": "  apply",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "numbertheory_2dvd4expn",
+    "parent": "004",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": 79,
+    "cliff_offset": 227,
+    "cliff_text": " <",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_numbertheory_99",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 31,
+    "cliff": 17,
+    "cliff_offset": 31,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_66",
+    "parent": "002",
+    "error_kind": "error",
+    "error_offset": 29,
+    "cliff": 15,
+    "cliff_offset": 28,
+    "cliff_text": " dec",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_169",
+    "parent": "013",
+    "error_kind": "error",
+    "error_offset": 147,
+    "cliff": 54,
+    "cliff_offset": 147,
+    "cliff_text": "But",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_370",
+    "parent": "015",
+    "error_kind": "sorry",
+    "error_offset": 67,
+    "cliff": 38,
+    "cliff_offset": 67,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_237",
+    "parent": "007",
+    "error_kind": "error",
+    "error_offset": 190,
+    "cliff": 66,
+    "cliff_offset": 190,
+    "cliff_text": "The",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_433",
+    "parent": "012",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": 67,
+    "cliff_offset": 129,
+    "cliff_text": " 5",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "induction_12dvd4expnp1p20",
+    "parent": "015",
+    "error_kind": "error",
+    "error_offset": 243,
+    "cliff": 118,
+    "cliff_offset": 311,
+    "cliff_text": "   ",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_algebra_182",
+    "parent": "010",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": 2,
+    "cliff_offset": 3,
+    "cliff_text": "  ...\n",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "imo_1964_p1_2",
+    "parent": "003",
+    "error_kind": "error",
+    "error_offset": 426,
+    "cliff": 105,
+    "cliff_offset": 183,
+    "cliff_text": " 5",
+    "where": "before",
+    "precedes": true,
+    "same_line": false
+   },
+   {
+    "problem": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+    "parent": "001",
+    "error_kind": "sorry",
+    "error_offset": 25,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_algebra_302",
+    "parent": "013",
+    "error_kind": "error",
+    "error_offset": 310,
+    "cliff": null
+   },
+   {
+    "problem": "induction_11div10tonmn1ton",
+    "parent": "005",
+    "error_kind": "sorry",
+    "error_offset": 49,
+    "cliff": 28,
+    "cliff_offset": 49,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_582",
+    "parent": "007",
+    "error_kind": "sorry",
+    "error_offset": 77,
+    "cliff": 48,
+    "cliff_offset": 77,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_458",
+    "parent": "011",
+    "error_kind": "sorry",
+    "error_offset": 57,
+    "cliff": 31,
+    "cliff_offset": 57,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "algebra_sqineq_at2malt1",
+    "parent": "014",
+    "error_kind": "sorry",
+    "error_offset": 35,
+    "cliff": 18,
+    "cliff_offset": 35,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_629",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 80,
+    "cliff": 45,
+    "cliff_offset": 80,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_212",
+    "parent": "005",
+    "error_kind": "error",
+    "error_offset": 196,
+    "cliff": 40,
+    "cliff_offset": 60,
+    "cliff_text": " have",
+    "where": "before",
+    "precedes": true,
+    "same_line": false
+   },
+   {
+    "problem": "induction_divisibility_3div2tooddnp1",
+    "parent": "009",
+    "error_kind": "error",
+    "error_offset": 408,
+    "cliff": 223,
+    "cliff_offset": 538,
+    "cliff_text": "_add",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_numbertheory_517",
+    "parent": "013",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": 20,
+    "cliff_offset": 93,
+    "cliff_text": "  <",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "numbertheory_prmdvsneqnsqmodpeq0",
+    "parent": "003",
+    "error_kind": "error",
+    "error_offset": 52,
+    "cliff": 28,
+    "cliff_offset": 44,
+    "cliff_text": "]\n",
+    "where": "before",
+    "precedes": true,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_algebra_263",
+    "parent": "010",
+    "error_kind": "sorry",
+    "error_offset": 34,
+    "cliff": 19,
+    "cliff_offset": 34,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_numbertheory_12",
+    "parent": "011",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": 2,
+    "cliff_offset": 3,
+    "cliff_text": "  <",
+    "where": "after",
+    "precedes": false,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_algebra_329",
+    "parent": "006",
+    "error_kind": "error",
+    "error_offset": 55,
+    "cliff": 27,
+    "cliff_offset": 55,
+    "cliff_text": " h",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   }
+  ],
+  "all": {
+   "n": 50,
+   "share_precedes": 0.24,
+   "ci95": [
+    0.13060991619745735,
+    0.3816907481040382
+   ],
+   "where": {
+    "at": 25,
+    "after": 13,
+    "before": 12
+   },
+   "share_same_line": 0.7
+  },
+  "lean_error": {
+   "n": 30,
+   "share_precedes": 0.3333333333333333,
+   "ci95": [
+    0.17287422152603918,
+    0.5281200447898806
+   ],
+   "where": {
+    "after": 13,
+    "before": 10,
+    "at": 7
+   },
+   "share_same_line": 0.5
+  },
+  "sorry": {
+   "n": 20,
+   "share_precedes": 0.1,
+   "ci95": [
+    0.012348527170294808,
+    0.31698271401908235
+   ],
+   "where": {
+    "at": 18,
+    "before": 2
+   },
+   "share_same_line": 1.0
+  }
+ },
+ "core_b_counts": {
+  "problems": 40,
+  "cause_found": 36,
+  "cause_confirmed": 14,
+  "cause_is_opening": 4,
+  "leaking_hints_by_arm": {
+   "cause": 8,
+   "entropy": 4,
+   "opening": 6,
+   "random": 8
+  }
+ },
+ "B_primary": {
+  "label": "all 40 problems, 4 hint arms",
+  "n_problems": 40,
+  "rates": {
+   "cause": 0.17421875,
+   "entropy": 0.15,
+   "opening": 0.14765625,
+   "random": 0.13359375
+  },
+  "B1_cause_vs_entropy": {
+   "log_odds": 0.19213663967271866,
+   "se": 0.16386608447318654,
+   "ci95": [
+    -0.12904088589472695,
+    0.5133141652401643
+   ],
+   "p_one_sided": 0.12049371044179474
+  },
+  "B2": {
+   "cause_vs_random": {
+    "log_odds": 0.336269211248734,
+    "se": 0.1783055763289106,
+    "ci95": [
+     -0.013209718355930766,
+     0.6857481408533987
+    ],
+    "p_one_sided": 0.029653185921771807,
+    "p_holm": 0.08895955776531542
+   },
+   "cause_vs_opening": {
+    "log_odds": 0.21195040135822235,
+    "se": 0.15042242828259808,
+    "ci95": [
+     -0.08287755807566988,
+     0.5067783607921146
+    ],
+    "p_one_sided": 0.07941247332127943,
+    "p_holm": 0.15882494664255886
+   },
+   "entropy_vs_random": {
+    "log_odds": 0.14413257157601533,
+    "se": 0.22147568307036317,
+    "ci95": [
+     -0.2899597672418965,
+     0.5782249103939272
+    ],
+    "p_one_sided": 0.2575933430273556,
+    "p_holm": 0.2575933430273556
+   }
+  }
+ },
+ "B_leak_effect": {
+  "label": "with leak as fixed effect",
+  "n_problems": 40,
+  "rates": {
+   "cause": 0.17421875,
+   "entropy": 0.15,
+   "opening": 0.14765625,
+   "random": 0.13359375
+  },
+  "B1_cause_vs_entropy": {
+   "log_odds": 0.17400912225588422,
+   "se": 0.16779161564556022,
+   "ci95": [
+    -0.15486244440941382,
+    0.5028806889211823
+   ],
+   "p_one_sided": 0.14985512900025288
+  },
+  "B2": {
+   "cause_vs_random": {
+    "log_odds": 0.3305695544489936,
+    "se": 0.17771675470029114,
+    "ci95": [
+     -0.017755284763577017,
+     0.6788943936615642
+    ],
+    "p_one_sided": 0.031436239197575516,
+    "p_holm": 0.09430871759272655
+   },
+   "cause_vs_opening": {
+    "log_odds": 0.203908597694154,
+    "se": 0.15365636872070892,
+    "ci95": [
+     -0.09725788499843549,
+     0.5050750803867435
+    ],
+    "p_one_sided": 0.09224724108734739,
+    "p_holm": 0.18449448217469477
+   },
+   "entropy_vs_random": {
+    "log_odds": 0.1565604321931094,
+    "se": 0.213199161599496,
+    "ci95": [
+     -0.26130992454190277,
+     0.5744307889281215
+    ],
+    "p_one_sided": 0.23137111561483403,
+    "p_holm": 0.23137111561483403
+   }
+  }
+ },
+ "B_non_leaking": {
+  "label": "non-leaking hints only",
+  "n_problems": 40,
+  "rates": {
+   "cause": 0.171875,
+   "entropy": 0.1328125,
+   "opening": 0.13878676470588236,
+   "random": 0.13671875
+  },
+  "B1_cause_vs_entropy": {
+   "log_odds": 0.2655865886447614,
+   "se": 0.1926091543513483,
+   "ci95": [
+    -0.1119273538838812,
+    0.643100531173404
+   ],
+   "p_one_sided": 0.08396453460804021
+  },
+  "B2": {
+   "cause_vs_random": {
+    "log_odds": 0.23413710438745022,
+    "se": 0.20578888555445418,
+    "ci95": [
+     -0.16920911129927996,
+     0.6374833200741804
+    ],
+    "p_one_sided": 0.12761163259288422,
+    "p_holm": 0.25522326518576843
+   },
+   "cause_vs_opening": {
+    "log_odds": 0.23415762798910106,
+    "se": 0.1649188649507572,
+    "ci95": [
+     -0.08908334731438305,
+     0.5573986032925852
+    ],
+    "p_one_sided": 0.07782781606841759,
+    "p_holm": 0.23348344820525274
+   },
+   "entropy_vs_random": {
+    "log_odds": -0.0314494842573112,
+    "se": 0.26016346814219754,
+    "ci95": [
+     -0.5413698818160184,
+     0.478470913301396
+    ],
+    "p_one_sided": 0.548108365080971,
+    "p_holm": 0.548108365080971
+   }
+  }
+ },
+ "B_cause_confirmed": {
+  "label": "problems with a confirmed cause",
+  "n_problems": 14,
+  "rates": {
+   "cause": 0.21875,
+   "entropy": 0.17857142857142858,
+   "opening": 0.18973214285714285,
+   "random": 0.14508928571428573
+  },
+  "B1_cause_vs_entropy": {
+   "log_odds": 0.26958966204154133,
+   "se": 0.28569649163300914,
+   "ci95": [
+    -0.2903754615591566,
+    0.8295547856422393
+   ],
+   "p_one_sided": 0.17268127331551658
+  },
+  "B2": {
+   "cause_vs_random": {
+    "log_odds": 0.5308655235712731,
+    "se": 0.23246444504497188,
+    "ci95": [
+     0.07523521128312827,
+     0.986495835859418
+    ],
+    "p_one_sided": 0.011196295551016897,
+    "p_holm": 0.033588886653050695
+   },
+   "cause_vs_opening": {
+    "log_odds": 0.19070938327218706,
+    "se": 0.26897757084643314,
+    "ci95": [
+     -0.33648665558682195,
+     0.717905422131196
+    ],
+    "p_one_sided": 0.23915729484114873,
+    "p_holm": 0.47831458968229745
+   },
+   "entropy_vs_random": {
+    "log_odds": 0.26127586152973176,
+    "se": 0.4471406444981415,
+    "ci95": [
+     -0.6151198016866255,
+     1.1376715247460891
+    ],
+    "p_one_sided": 0.27950053351957105,
+    "p_holm": 0.47831458968229745
+   }
+  }
+ },
+ "B_bayes_mixed": {
+  "Intercept": {
+   "mean": -1.8927763666010988,
+   "sd": 0.04005534969188125
+  },
+  "C(arm, Treatment('entropy'))[T.cause]": {
+   "mean": 0.18565299579142996,
+   "sd": 0.07587625422190555
+  },
+  "C(arm, Treatment('entropy'))[T.opening]": {
+   "mean": -0.02479805571074393,
+   "sd": 0.08078888446785841
+  },
+  "C(arm, Treatment('entropy'))[T.random]": {
+   "mean": -0.1483564993663875,
+   "sd": 0.08404062895290067
+  }
+ },
+ "B3": {
+  "cause": {
+   "bits_per_token": 0.023758398408275823,
+   "bits": 0.43167475470566463,
+   "ci95": [
+    -0.006752441798835579,
+    0.05313350171007182
+   ]
+  },
+  "entropy": {
+   "bits_per_token": 0.012178054951593336,
+   "bits": 0.18476889098522842,
+   "ci95": [
+    -0.01375432278372768,
+    0.0383965241554257
+   ]
+  },
+  "opening": {
+   "bits_per_token": -0.008469856666263108,
+   "bits": -0.046141160280685586,
+   "ci95": [
+    -0.0406026926527641,
+    0.023897751985107102
+   ]
+  },
+  "placebo": {
+   "bits_per_token": -0.02277077526822472,
+   "bits": -0.2737393505444437,
+   "ci95": [
+    -0.053880683367431674,
+    0.004195924203797884
+   ]
+  },
+  "random": {
+   "bits_per_token": -0.0152164537693515,
+   "bits": -0.1729623451714259,
+   "ci95": [
+    -0.055861529795011924,
+    0.024149231978234473
+   ]
+  }
+ },
+ "B_rates_all_arms": {
+  "cause": 0.17421875,
+  "entropy": 0.15,
+  "none": 0.13515625,
+  "opening": 0.14765625,
+  "placebo": 0.12265625,
+  "random": 0.13359375
+ }
+}

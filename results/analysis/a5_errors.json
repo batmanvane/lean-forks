@@ -1,0 +1,366 @@
+{
+ "mathd_algebra_22/008": {
+  "kind": "sorry",
+  "offset": 61,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_202/011": {
+  "kind": "sorry",
+  "offset": 48,
+  "reason": "forbidden tactic"
+ },
+ "amc12a_2008_p8/000": {
+  "kind": "sorry",
+  "offset": 25,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_127/011": {
+  "kind": "sorry",
+  "offset": 59,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_116/001": {
+  "kind": "sorry",
+  "offset": 30,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_541/015": {
+  "kind": "sorry",
+  "offset": 27,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_457/009": {
+  "kind": "sorry",
+  "offset": 26,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_461/009": {
+  "kind": "sorry",
+  "offset": 25,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_320/014": {
+  "kind": "sorry",
+  "offset": 36,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_275/000": {
+  "kind": "sorry",
+  "offset": 125,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_232/009": {
+  "kind": "sorry",
+  "offset": 26,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_148/005": {
+  "kind": "sorry",
+  "offset": 47,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_251/015": {
+  "kind": "sorry",
+  "offset": 25,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_342/012": {
+  "kind": "sorry",
+  "offset": 30,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_229/005": {
+  "kind": "sorry",
+  "offset": 44,
+  "reason": "forbidden tactic"
+ },
+ "algebra_absapbon1pabsapbleqsumabsaon1pabsa/011": {
+  "kind": "sorry",
+  "offset": 99,
+  "reason": "forbidden tactic"
+ },
+ "amc12a_2008_p2/005": {
+  "kind": "sorry",
+  "offset": 73,
+  "reason": "forbidden tactic"
+ },
+ "aime_1991_p1/001": {
+  "kind": "sorry",
+  "offset": 26,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_246/009": {
+  "kind": "sorry",
+  "offset": 75,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_99/009": {
+  "kind": "sorry",
+  "offset": 31,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_370/015": {
+  "kind": "sorry",
+  "offset": 67,
+  "reason": "forbidden tactic"
+ },
+ "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3/001": {
+  "kind": "sorry",
+  "offset": 25,
+  "reason": "forbidden tactic"
+ },
+ "induction_11div10tonmn1ton/005": {
+  "kind": "sorry",
+  "offset": 49,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_582/007": {
+  "kind": "sorry",
+  "offset": 77,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_458/011": {
+  "kind": "sorry",
+  "offset": 57,
+  "reason": "forbidden tactic"
+ },
+ "algebra_sqineq_at2malt1/014": {
+  "kind": "sorry",
+  "offset": 35,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_629/009": {
+  "kind": "sorry",
+  "offset": 80,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_263/010": {
+  "kind": "sorry",
+  "offset": 34,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_392/000": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\nn : ℕ\nh₀ : n % 2 = 0\nh₁ : 20 + n * 12 + n ^ 2 * 3 = 12296\n⊢ (n * 8 + n ^ 2 * 6 + n ^ 3) / 8 = 32736",
+  "line": 3,
+  "column": 48
+ },
+ "mathd_algebra_388/010": {
+  "kind": "error",
+  "offset": 248,
+  "message": "linarith failed to find a contradiction\ncase h1.h\nx y z : ℝ\nh₁ : -2 * x - 3 * y + 9 * z = -4\nh₀ : x * 3 + (y * 4 - z * 12) = 10\na✝ : x * 6 + (y * 8 - z * 24) < 30\n⊢ False\nfailed",
+  "line": 9,
+  "column": 6
+ },
+ "induction_ineq_nsqlefactn/009": {
+  "kind": "error",
+  "offset": 98,
+  "message": "unsolved goals\ncase refl\nn : ℕ\nh₀ : 4 ≤ n\nk : ℕ\n⊢ 16 ≤ 4!",
+  "line": 5,
+  "column": 4
+ },
+ "mathd_numbertheory_81/011": {
+  "kind": "error",
+  "offset": 29,
+  "message": "unknown tactic",
+  "line": 4,
+  "column": 7
+ },
+ "mathd_algebra_24/002": {
+  "kind": "error",
+  "offset": 41,
+  "message": "unsolved goals\ncalories_tin daily_requirement : ℕ\nh : calories_tin = 40\nh2 : 40 = ↑daily_requirement * (1 / 50)\n⊢ daily_requirement = 2000",
+  "line": 2,
+  "column": 40
+ },
+ "mathd_numbertheory_640/008": {
+  "kind": "error",
+  "offset": 248,
+  "message": "unsolved goals\n⊢ False",
+  "line": 9,
+  "column": 169
+ },
+ "mathd_numbertheory_345/008": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\n⊢ (2000 + 2001 + 2002 + 2003 + 2004 + 2005 + 2006) % 7 = 0",
+  "line": 1,
+  "column": 93
+ },
+ "induction_seq_mul2pnp1/014": {
+  "kind": "error",
+  "offset": 619,
+  "message": "unsolved goals\ncase succ.succ\nn✝ : ℕ\nu : ℕ → ℕ\nh₀ : u 0 = 0\nn : ℕ\nih : u (1 + n) = 2 ^ n * 4 - (3 + n)\nih' : u n = 2 ^ n * 2 - (2 + n) → 1 + n + (2 ^ n * 2 - (2 + n)) * 2 = 2 ^ n * 4 - (3 + n)\nh₁ : ∀ ",
+  "line": 17,
+  "column": 19
+ },
+ "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x/010": {
+  "kind": "error",
+  "offset": 533,
+  "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?m.15209 ≤ ?m.15210 / ?m.15211\nx : ℝ\nhx : x > 0\nh₁ : 0 < x\nh₂ : 0 < 2 * x\nh₃ : 0 < 2 * x * √2\nh₄ : 0 < 2 * x * ",
+  "line": 13,
+  "column": 6
+ },
+ "mathd_algebra_44/011": {
+  "kind": "error",
+  "offset": 782,
+  "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  L₁\ncase mpr.intro.left\nL₁ L₂ I : Set (EuclideanSpace ℝ (Fin 2))\nhL₁ : L₁ = {x | x 0 = 9 - 2 * x 1}\nhL₂ : L₂ = {",
+  "line": 30,
+  "column": 10
+ },
+ "mathd_algebra_137/012": {
+  "kind": "error",
+  "offset": 127,
+  "message": "ring failed, ring expressions not equal\nx : ℕ\nh₀ : ↑x + 4 / 100 * ↑x = 598\nh₁ : ↑x * (26 / 25) = 598\n⊢ 23 + ↑x * (-1 / 25) = 0",
+  "line": 5,
+  "column": 4
+ },
+ "mathd_numbertheory_301/011": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\nj : ℕ\nh₀ : 0 < j\n⊢ 3 * (7 * j + 3) % 7 = 2",
+  "line": 1,
+  "column": 81
+ },
+ "amc12a_2009_p5/002": {
+  "kind": "error",
+  "offset": 1034,
+  "message": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication,",
+  "line": 26,
+  "column": 6
+ },
+ "mathd_algebra_140/014": {
+  "kind": "error",
+  "offset": 404,
+  "message": "linarith failed to find a contradiction\ncase h1.h\na b c : ℝ\nh₀ : 0 < a ∧ 0 < b ∧ 0 < c\nh₁ : ∀ (x : ℝ), 24 * x ^ 2 - 19 * x - 35 = (a * x - 5) * (2 * (b * x) + c)\nh₂ : 35 = 5 * c\nh₃ : -30 = (a - 5) * (",
+  "line": 19,
+  "column": 4
+ },
+ "mathd_algebra_139/005": {
+  "kind": "error",
+  "offset": 318,
+  "message": "unsolved goals\ns : ℝ → ℝ → ℝ\nh₀ : ∀ (x y : ℝ), s x y = (1 / y - 1 / x) / (x - y)\n⊢ False",
+  "line": 13,
+  "column": 19
+ },
+ "amc12a_2017_p2/007": {
+  "kind": "error",
+  "offset": 513,
+  "message": "linarith failed to find a contradiction\ncase h1.h\nx y s : ℝ\nh₀ : x ≠ 0\nh₁ : y ≠ 0\nh₂ : x + y = 4 * (x * y)\nh₃ h₄ : s = 1 / x + 1 / y\nh₅ : s = (x + y) / (x * y)\nh₆ h₇ : s = 4\na✝ : s < 12\n⊢ False\nfailed",
+  "line": 24,
+  "column": 43
+ },
+ "mathd_numbertheory_102/013": {
+  "kind": "error",
+  "offset": 3,
+  "message": "tactic 'apply' failed, failed to unify\n  ?a % ?b = ?a\nwith\n  2 ^ 8 % 5 = 1\n⊢ 2 ^ 8 % 5 = 1",
+  "line": 2,
+  "column": 2
+ },
+ "numbertheory_2dvd4expn/004": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\nn : ℕ\nh₀ : 0 < n\nh₁ : 2 ∣ 4 ^ n\n⊢ 2 ∣ 4 ^ n",
+  "line": 1,
+  "column": 67
+ },
+ "mathd_numbertheory_66/002": {
+  "kind": "error",
+  "offset": 29,
+  "message": "unknown tactic",
+  "line": 4,
+  "column": 7
+ },
+ "mathd_numbertheory_169/013": {
+  "kind": "error",
+  "offset": 147,
+  "message": "unexpected identifier; expected command",
+  "line": 8,
+  "column": 0
+ },
+ "mathd_numbertheory_237/007": {
+  "kind": "error",
+  "offset": 190,
+  "message": "unexpected identifier; expected command",
+  "line": 8,
+  "column": 0
+ },
+ "mathd_algebra_433/012": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = 3 * √(2 * x - 7) - 8\nh₁ : f 8 = 3 * √(2 * 8 - 7) - 8\nh₂ : √(2 * 8 - 7) = 5\n⊢ False",
+  "line": 1,
+  "column": 99
+ },
+ "induction_12dvd4expnp1p20/015": {
+  "kind": "error",
+  "offset": 243,
+  "message": "unsolved goals\ncase succ\nn k : ℕ\nih : 4 ^ (k + 1) % 12 = 4\n⊢ 4 ^ k * 4 * 4 % 12 = 4",
+  "line": 8,
+  "column": 18
+ },
+ "mathd_algebra_182/010": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\ny : ℂ\n⊢ 7 * (3 * y + 2) = 21 * y + 14",
+  "line": 1,
+  "column": 69
+ },
+ "imo_1964_p1_2/003": {
+  "kind": "error",
+  "offset": 426,
+  "message": "unsolved goals\ncase succ.inr.inr.inr.inr.inr\nn✝¹ n✝ n : ℕ\nh₃ : 2 ^ n % 7 = 3\n⊢ False",
+  "line": 10,
+  "column": 20
+ },
+ "mathd_algebra_302/013": {
+  "kind": "error",
+  "offset": 310,
+  "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  Complex.I ^ 2\nh₀ : Complex.I ^ 2 = -1\n⊢ Complex.I * Complex.I / (2 * 2) = -1 / 4",
+  "line": 9,
+  "column": 12
+ },
+ "mathd_numbertheory_212/005": {
+  "kind": "error",
+  "offset": 196,
+  "message": "unsolved goals\nh₂ : 16 ^ 17 % 10 = 6\n⊢ False",
+  "line": 6,
+  "column": 34
+ },
+ "induction_divisibility_3div2tooddnp1/009": {
+  "kind": "error",
+  "offset": 408,
+  "message": "unsolved goals\ncase succ\nn✝ n : ℕ\nih : True\n⊢ 4 ^ n * 4 * 2 % 3 = 2",
+  "line": 11,
+  "column": 20
+ },
+ "mathd_numbertheory_517/013": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\n⊢ 121 * 122 * 123 % 4 = 2",
+  "line": 1,
+  "column": 60
+ },
+ "numbertheory_prmdvsneqnsqmodpeq0/003": {
+  "kind": "error",
+  "offset": 52,
+  "message": "unknown identifier 'h₁'",
+  "line": 4,
+  "column": 6
+ },
+ "mathd_numbertheory_12/011": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\n⊢ (filter (fun x => 20 ∣ x) (Icc 15 85)).card = 4",
+  "line": 2,
+  "column": 74
+ },
+ "mathd_algebra_329/006": {
+  "kind": "error",
+  "offset": 55,
+  "message": "type mismatch\n  hA\nhas type\n  A ∈ I : Prop\nbut is expected to have type\n  A ∈ L₁ ∩ L₂ : Prop",
+  "line": 10,
+  "column": 29
+ }
+}
