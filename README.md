@@ -30,7 +30,7 @@ marks where it matters only when a sharp checker exists.
 - **Done:** instruments; screening of miniF2F-v2c at T = 1 (pass@1 0.258); two pilot rounds; Core A main run
   (60 problems × 2 parents, 11 December); Core B main run (40 problems × 6 arms × 32 samples, 15 December); hand
   check of the token tagger (agreement 0.96); analysis of the 8B data.
-- **Done:** 32B replication of A1–A4 on 15 problems (D-002): consistent with 8B, no hypothesis decided on 15 problems (REPORT.md, section "32B replication"). **Next:** contamination side check.
+- **Done:** 32B replication of A1–A4 on 15 problems (D-002): consistent with 8B, no hypothesis decided on 15 problems (REPORT.md, section "32B replication"). Contamination side check (D-003): renaming hypotheses or the theorem leaves the solve rate within a few points, no problem lost — no sign of memorised statements (REPORT.md, section "Contamination side check"). All pre-registered parts are done.
 
 **First results (8B, [results/analysis/REPORT.md](results/analysis/REPORT.md)).** The consequence of a fork (κ) does
 not grow with entropy (A1 supported: slope −0.014 κ/bit, 90 % CI inside ±0.05); entropy marks where the model forks,

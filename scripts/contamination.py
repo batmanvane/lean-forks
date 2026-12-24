@@ -168,6 +168,19 @@ def summary(a) -> None:
             "problems_lost": int(((w["orig"] > 0) & (w[arm] == 0)).sum()),
             "problems_gained": int(((w["orig"] == 0) & (w[arm] > 0)).sum()),
             "problems_worse_by_4plus": int(((w["orig"] - w[arm]) >= 4).sum())}
+    # split: problems whose statement the renaming changed vs unchanged ones
+    # (for the latter, hyps is the same statement resampled: a noise control)
+    variants = json.loads((OUT / "variants.json").read_text())
+    changed = pd.Series({p: variants[p]["hyps"] != variants[p]["orig"] for p in w.index})
+    out["by_hypotheses"] = {}
+    for label, mask in (("with_hypotheses", changed), ("without_hypotheses", ~changed)):
+        sub = w[mask.loc[w.index].values]
+        out["by_hypotheses"][label] = {"n_problems": int(len(sub))}
+        for arm in ARMS[1:]:
+            dlt = (sub[arm] - sub["orig"]) / n
+            bs = [dlt.iloc[rng.integers(0, len(dlt), len(dlt))].mean() for _ in range(5000)]
+            out["by_hypotheses"][label][f"{arm}-orig"] = {
+                "diff": float(dlt.mean()), "ci95": [float(np.quantile(bs, .025)), float(np.quantile(bs, .975))]}
     res = REPO / "results" / "contamination"
     res.mkdir(parents=True, exist_ok=True)
     df.to_csv(res / "per_problem.csv", index=False)

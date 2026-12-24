@@ -149,6 +149,24 @@ Reading:
   (Spearman ρ of C = 0.95, of H = 0.92) but only weakly on *how much it matters* (ρ of ν = 0.40, of κ = 0.22, n = 17).
   Part of this is estimation noise (16 rollouts per alternative), which was not separated here.
 
+## Contamination side check (D-003)
+
+Question: does the 8B prover solve the 60 Core A problems because it memorised the miniF2F statements? If so, renaming should cost a lot. Arms (variants fixed before generation, `/Volumes/Data/lean-forks/contamination/variants.json`): **orig**; **hyps**: hypothesis binders renamed to `hyp0`, `hyp1`, … (changes 36 of 60 statements; the other 24 have no named hypotheses and are the same statement resampled, a noise control); **hyps_name**: additionally the theorem renamed to a neutral `problem_<hash>` (an addition to the plan, D-003). No statement has a docstring, so the planned docstring arm does not exist. 8B, non-CoT, T = 1, 16 samples per problem and arm. Descriptive read-out; 95 % intervals from a problem bootstrap (`scripts/contamination.py summary`, `results/contamination/`).
+
+| | rate | 95 % CI | problems solved |
+|---|---|---|---|
+| orig | 57.7 % | [52.6, 62.9] | 60/60 |
+| hyps | 54.6 % | [49.1, 59.9] | 60/60 |
+| hyps_name | 55.4 % | [51.0, 59.5] | 60/60 |
+| screening run (same statements, earlier) | 57.1 % | | |
+
+| paired difference to orig | all 60 | 36 with renamed hypotheses | 24 unchanged (noise control) |
+|---|---|---|---|
+| hyps | −3.1 pp [−7.4, +1.4] | −5.2 pp [−10.9, +0.3] | 0.0 pp [−6.8, +6.8] |
+| hyps_name | −2.3 pp [−7.1, +2.7] | +0.5 pp [−6.1, +7.3] | −6.5 pp [−12.8, 0.0] |
+
+Reading: no sign that success rests on memorised statements. No problem is lost in any arm (all 60 stay solved), every interval includes zero, and the pattern is not consistent: renaming the hypotheses costs up to ~5 pp, but renaming hypotheses *and* the theorem costs nothing on the same 36 problems, while the theorem name alone (24 problems) costs ~6 pp. A small sensitivity of a few points to surface form cannot be excluded; memorisation strong enough to explain the solve rates can. The check says nothing about contamination by proofs of related statements, and it was run for 8B only.
+
 ## Open
 
-- Contamination side check (renamed hypotheses, no docstring), after the 32B run (no two model runs at once).
+- Nothing from the pre-registered plan. Possible follow-ups: more problems for B (power), contamination check for 32B.
