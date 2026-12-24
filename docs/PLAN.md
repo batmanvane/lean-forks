@@ -185,6 +185,15 @@ RL contrast (DeepSeek-Prover-V1.5-SFT vs -RL, if both weights are public and run
   0.05). The parents are off-policy for 32B; stated as such. `--max-batch 24` instead of 40 for memory (65 GB of
   weights); batching changes speed and bf16 noise only. Weights in `~/mlx-models/Goedel-Prover-V2-32B` (internal SSD;
   `/Volumes/Models` had 61 GB free).
+- **D-003 (2026-12-24) arms of the contamination side check.** The plan names "renamed hypotheses and without
+  docstring vs original (16 samples each, Core A problems)". No miniF2F-v2c statement among the 60 Core A main
+  problems has a docstring, so that arm does not apply. Arms: `orig` (statement as is), `hyps` (hypothesis binder
+  names → hyp0, hyp1, …; 36 of 60 problems have hypotheses, the other 24 are identical to `orig`), and `hyps_name`
+  (as `hyps`, plus the theorem name → `problem_<sha256[:6]>`; added because the miniF2F theorem name is the
+  strongest memorisation cue). Goedel-Prover-V2-8B, non-CoT, T = 1, 16 samples per problem and arm in one batch
+  (seeded), same assembly and Lean check as the screening (`scripts/contamination.py`). All 120 renamed and original
+  statements were checked to elaborate (with `sorry`) before the run. Read-out (descriptive, not a hypothesis):
+  success rate per arm and the paired per-problem difference to `orig` with a problem bootstrap.
 
 ## Fixed choices
 
