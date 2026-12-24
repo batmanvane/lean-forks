@@ -1,0 +1,385 @@
+{
+ "git_commit": "573210eb15b86f4972a7ddd8e2c520087889f136",
+ "core_a": "core-a-32b",
+ "scores_run": "Goedel-Prover-V2-32B-rescored-core-a",
+ "core_a_counts": {
+  "parents": 30,
+  "sites": 134,
+  "sites_with_kappa": 48,
+  "sites_by_kind": {
+   "bin": 121,
+   "cliff": 7,
+   "cause": 6
+  },
+  "parents_with_confirmed_step": 11,
+  "alternatives_merged": 11,
+  "sorry_alternatives_dropped": 36
+ },
+ "A1": {
+  "H_cut_99.75": 2.5975079536437993,
+  "excluded_top": 4,
+  "primary": {
+   "estimate": -0.01946195082650418,
+   "se": 0.023717143533534674,
+   "ci90": [
+    -0.058473180388567345,
+    0.01954927873555898
+   ],
+   "p_two_sided": 0.41188224776486204,
+   "n_positions": 44,
+   "n_problems": 15,
+   "converged": true
+  },
+  "verdict": "inconclusive",
+  "bins_only": {
+   "estimate": -0.019362165515830525,
+   "se": 0.016287771258797476,
+   "ci90": [
+    -0.04615316514581949,
+    0.007428834114158445
+   ],
+   "p_two_sided": 0.23453618746332694,
+   "n_positions": 38,
+   "n_problems": 15,
+   "converged": true
+  },
+  "valid_parents": {
+   "estimate": -0.014449309152768033,
+   "se": 0.029138726518549617,
+   "ci90": [
+    -0.06237824915155141,
+    0.03347963084601534
+   ],
+   "p_two_sided": 0.6199791394517767,
+   "n_positions": 28,
+   "n_problems": 14,
+   "converged": true
+  },
+  "failed_parents": {
+   "estimate": 0.0037412013568499016,
+   "se": 0.0659001775764717,
+   "ci90": [
+    -0.10465494474655564,
+    0.11213734746025543
+   ],
+   "p_two_sided": 0.9547278283583543,
+   "n_positions": 16,
+   "n_problems": 11,
+   "converged": true
+  },
+  "unmerged_kappa": {
+   "estimate": 0.03616196740149722,
+   "se": 0.029136402249903062,
+   "ci90": [
+    -0.011763149515572863,
+    0.0840870843185673
+   ],
+   "p_two_sided": 0.21455893959561645,
+   "n_positions": 73,
+   "n_problems": 15,
+   "converged": true
+  },
+  "mean_kappa_by_bin": {
+   "[0.1, 0.5)": [
+    0.0,
+    1
+   ],
+   "[0.5, 1.0)": [
+    0.04578688642817319,
+    12
+   ],
+   "[1.0, 2.0)": [
+    0.06390644974569806,
+    26
+   ],
+   "[2.0, 99.0)": [
+    0.0,
+    5
+   ]
+  }
+ },
+ "A2": {
+  "H_top20_threshold": 0.28478196859359817,
+  "n_sites": 116,
+  "n_sites_top": 67,
+  "n_sites_rest": 49,
+  "share_nu_top20": 1.0,
+  "share_nu_top20_ci95": [
+   0.9999999999999998,
+   1.0000000000000002
+  ],
+  "mean_C_top": 0.2759968868585824,
+  "mean_C_rest": 0.0,
+  "mean_kappa_top": 0.023978903697446166,
+  "mean_kappa_rest": null,
+  "n_kappa_rest": 0,
+  "exploratory_tail_nu": {
+   "share_top20": 0.9990620147186314,
+   "ci95": [
+    0.9971499866543084,
+    0.9999999999999999
+   ],
+   "note": "rest mass as one alternative with the pooled tail rate"
+  },
+  "note": "weighted (inverse inclusion probability) over H-bin sites; head alternatives cover 90 % of the mass, so where the top token alone has >= 0.9, C = \u03bd = 0 by construction"
+ },
+ "A3": {
+  "counts": {
+   "namefmt": 20,
+   "decision": 18,
+   "structure": 10
+  },
+  "mean_kappa_by_class": {
+   "format": [
+    0.010305165850156848,
+    14
+   ],
+   "lemma": [
+    0.0,
+    2
+   ],
+   "naming": [
+    0.029166359924804985,
+    6
+   ],
+   "structure": [
+    0.1292421265664356,
+    10
+   ],
+   "tactic": [
+    0.035463160744451716,
+    10
+   ],
+   "term": [
+    0.06423714882006745,
+    6
+   ]
+  },
+  "primary": {
+   "estimate": 0.01195180746353866,
+   "se": 0.025602126706932935,
+   "ci95": [
+    -0.03822743880968095,
+    0.06213105373675827
+   ],
+   "p_two_sided": 0.6406224423001604,
+   "n_positions": 48,
+   "n_problems": 15,
+   "converged": true,
+   "p_one_sided": 0.3203112211500802
+  }
+ },
+ "A4": {
+  "valid": {
+   "share_low_H": 0.1886162771830277,
+   "ci95": [
+    0.01427196105226778,
+    0.4076372037156547
+   ],
+   "n_steps": 21,
+   "n_positive": 17,
+   "n_parents": 11,
+   "substantial": false
+  },
+  "failed": {
+   "share_low_H": 0.072769947573738,
+   "ci95": [
+    0.005686096849201068,
+    0.3439712967151751
+   ],
+   "n_steps": 19,
+   "n_positive": 10,
+   "n_parents": 7,
+   "substantial": false
+  }
+ },
+ "A4_confirmed_only": {
+  "valid": {
+   "share_low_H": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n_steps": 6,
+   "n_positive": 6,
+   "n_parents": 6,
+   "substantial": false
+  },
+  "failed": {
+   "share_low_H": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n_steps": 7,
+   "n_positive": 4,
+   "n_parents": 5,
+   "substantial": false
+  }
+ },
+ "A5": {
+  "n_failed": 15,
+  "n_with_cliff": 3,
+  "n_evaluable": 3,
+  "rows": [
+   {
+    "problem": "mathd_algebra_22",
+    "parent": "008",
+    "error_kind": "sorry",
+    "error_offset": 61,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_202",
+    "parent": "011",
+    "error_kind": "sorry",
+    "error_offset": 48,
+    "cliff": null
+   },
+   {
+    "problem": "amc12a_2008_p8",
+    "parent": "000",
+    "error_kind": "sorry",
+    "error_offset": 25,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_127",
+    "parent": "011",
+    "error_kind": "sorry",
+    "error_offset": 59,
+    "cliff": 2,
+    "cliff_offset": 3,
+    "cliff_text": "  have",
+    "where": "before",
+    "precedes": true,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_116",
+    "parent": "001",
+    "error_kind": "sorry",
+    "error_offset": 30,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_541",
+    "parent": "015",
+    "error_kind": "sorry",
+    "error_offset": 27,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_457",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 26,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_461",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 25,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_algebra_392",
+    "parent": "000",
+    "error_kind": "error",
+    "error_offset": -2,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_320",
+    "parent": "014",
+    "error_kind": "sorry",
+    "error_offset": 36,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_algebra_275",
+    "parent": "000",
+    "error_kind": "sorry",
+    "error_offset": 125,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_numbertheory_232",
+    "parent": "009",
+    "error_kind": "sorry",
+    "error_offset": 26,
+    "cliff": null
+   },
+   {
+    "problem": "mathd_algebra_388",
+    "parent": "010",
+    "error_kind": "error",
+    "error_offset": 248,
+    "cliff": 42,
+    "cliff_offset": 143,
+    "cliff_text": " 6",
+    "where": "before",
+    "precedes": true,
+    "same_line": false
+   },
+   {
+    "problem": "mathd_algebra_148",
+    "parent": "005",
+    "error_kind": "sorry",
+    "error_offset": 47,
+    "cliff": 28,
+    "cliff_offset": 47,
+    "cliff_text": " sorry",
+    "where": "at",
+    "precedes": false,
+    "same_line": true
+   },
+   {
+    "problem": "mathd_algebra_251",
+    "parent": "015",
+    "error_kind": "sorry",
+    "error_offset": 25,
+    "cliff": null
+   }
+  ],
+  "all": {
+   "n": 3,
+   "share_precedes": 0.6666666666666666,
+   "ci95": [
+    0.09429932405024609,
+    0.9915962413403874
+   ],
+   "where": {
+    "before": 2,
+    "at": 1
+   },
+   "share_same_line": 0.6666666666666666
+  },
+  "lean_error": {
+   "n": 1,
+   "share_precedes": 1.0,
+   "ci95": [
+    0.025,
+    1.0
+   ],
+   "where": {
+    "before": 1
+   },
+   "share_same_line": 0.0
+  },
+  "sorry": {
+   "n": 2,
+   "share_precedes": 0.5,
+   "ci95": [
+    0.01257911709342505,
+    0.9874208829065749
+   ],
+   "where": {
+    "before": 1,
+    "at": 1
+   },
+   "share_same_line": 1.0
+  }
+ }
+}

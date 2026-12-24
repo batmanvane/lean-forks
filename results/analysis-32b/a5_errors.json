@@ -1,0 +1,81 @@
+{
+ "mathd_algebra_22/008": {
+  "kind": "sorry",
+  "offset": 61,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_202/011": {
+  "kind": "sorry",
+  "offset": 48,
+  "reason": "forbidden tactic"
+ },
+ "amc12a_2008_p8/000": {
+  "kind": "sorry",
+  "offset": 25,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_127/011": {
+  "kind": "sorry",
+  "offset": 59,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_116/001": {
+  "kind": "sorry",
+  "offset": 30,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_541/015": {
+  "kind": "sorry",
+  "offset": 27,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_457/009": {
+  "kind": "sorry",
+  "offset": 26,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_461/009": {
+  "kind": "sorry",
+  "offset": 25,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_320/014": {
+  "kind": "sorry",
+  "offset": 36,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_275/000": {
+  "kind": "sorry",
+  "offset": 125,
+  "reason": "forbidden tactic"
+ },
+ "mathd_numbertheory_232/009": {
+  "kind": "sorry",
+  "offset": 26,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_148/005": {
+  "kind": "sorry",
+  "offset": 47,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_251/015": {
+  "kind": "sorry",
+  "offset": 25,
+  "reason": "forbidden tactic"
+ },
+ "mathd_algebra_392/000": {
+  "kind": "error",
+  "offset": -2,
+  "message": "unsolved goals\nn : ℕ\nh₀ : n % 2 = 0\nh₁ : 20 + n * 12 + n ^ 2 * 3 = 12296\n⊢ (n * 8 + n ^ 2 * 6 + n ^ 3) / 8 = 32736",
+  "line": 3,
+  "column": 48
+ },
+ "mathd_algebra_388/010": {
+  "kind": "error",
+  "offset": 248,
+  "message": "linarith failed to find a contradiction\ncase h1.h\nx y z : ℝ\nh₁ : -2 * x - 3 * y + 9 * z = -4\nh₀ : x * 3 + (y * 4 - z * 12) = 10\na✝ : x * 6 + (y * 8 - z * 24) < 30\n⊢ False\nfailed",
+  "line": 9,
+  "column": 6
+ }
+}

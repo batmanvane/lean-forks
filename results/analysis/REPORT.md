@@ -115,7 +115,40 @@ is 2.4 points; the experiment is not able to separate effects of that size.
   placebo), but with 40 problems and 32 samples per arm the differences are not significant after correction. Taste,
   as measured here, is hard to hand over as a short hint.
 
+## 32B replication (D-002)
+
+Goedel-Prover-V2-32B (bf16) traced the same 30 parents as the 8B run on the first 15 Core A main problems, after
+re-scoring the 8B parents with the 32B model (validation: 8B self-rescore max |ΔH| 0.022 bit). The parents are
+off-policy for 32B. Run 16–24 December; three interruptions (macOS update, a session end, a kernel panic from parallel
+benchmarks) cost about 40 h but no data: each restart skipped finished parents and re-ran the interrupted one from its
+seed. Results in `results/analysis-32b/`.
+
+Because 15 problems give a quarter of the main run's positions, the 8B numbers are shown both for the full main run
+and for the same 15 problems (`results/analysis-8b-matched15/`, exploratory, same analysis code, 8B data restricted via
+`/Volumes/Data/lean-forks/core-a-main-matched15`).
+
+| | 8B, 60 problems | 8B, same 15 | 32B, same 15 |
+|---|---|---|---|
+| sites / with κ / parents with confirmed step | 512 / 216 / 62 | 135 / 57 / 13 | 134 / 48 / 11 |
+| A1 slope of κ on H (90 % CI) | −0.014 [−0.038, 0.009] supported | +0.026 [−0.007, 0.060] inconclusive | −0.019 [−0.058, 0.020] inconclusive |
+| A2 tail-based ν share in top-20 % H | 0.95 [0.86, 0.99] | 0.98 [0.89, 1.00] | 1.00 [1.00, 1.00] |
+| A3 decision − rest κ (95 % CI), one-sided p | +0.036 [0.001, 0.072], 0.022 | +0.022 [−0.022, 0.066], 0.16 | +0.012 [−0.038, 0.062], 0.32 |
+| A4 low-H share, valid / failed (confirmed only) | 28 % / 12 % (0 / 5 %) | 39 % / 25 % (0 / 0 %) | 19 % / 7 % (0 / 0 %) |
+| A5 cliffs evaluable, share before the error | 50, 24 % | 9, 22 % | 3, 2 of 3 |
+
+Reading:
+
+- No result changes direction in a way the data can distinguish. With 15 problems no hypothesis reaches its
+  criterion in either model, including 8B, so the replication is a consistency check, not an independent test.
+- The A1 slope stays near zero for 32B; its 90 % interval (±0.04) is just wider than the ±0.05 band allows.
+- A4 stays unsupported: the 32B low-entropy shares are lower than 8B's, and no confirmed step lies at H < 0.1.
+- A5 almost disappears for 32B: only 3 of 15 failed parents have a confirmed cliff (8B on the same parents: 9). The
+  32B continuations from the failed 8B prefixes mostly fail before the `sorry` line already, so there is no single
+  step where the value falls.
+- At the 38 positions selected in both runs (exploratory), the two models agree closely on *how open* a fork is
+  (Spearman ρ of C = 0.95, of H = 0.92) but only weakly on *how much it matters* (ρ of ν = 0.40, of κ = 0.22, n = 17).
+  Part of this is estimation noise (16 rollouts per alternative), which was not separated here.
+
 ## Open
 
-- 32B replication of A1–A4 on the same parents (D-002), running since 16 December.
 - Contamination side check (renamed hypotheses, no docstring), after the 32B run (no two model runs at once).
