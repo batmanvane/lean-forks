@@ -18,27 +18,62 @@ marks where it matters only when a sharp checker exists.
 | output | a single-file HTML app | a Lean 4 proof of a miniF2F problem |
 | judge | screenshot distance, rating agents | the Lean kernel: valid or not ([how Lean works](docs/HOW_LEAN_WORKS.md)) |
 | question at a fork | does another token lead to a *different* app? | does another token change the *chance of a valid proof*? |
-| result | high-entropy forks did not matter more than noise | main run in progress (see [Status](#status)) |
+| result | high-entropy forks did not matter more than noise | the same: how much a fork matters does not grow with entropy; the deciding line helps as a hint, but not significantly (see [Results](#results)) |
 
-## Status
+## Results
 
-*As of 16 December 2026.*
+*As of 26 December 2026. All parts of the frozen plan are run and analysed. Full report with every number, the
+sensitivity checks and the limits: [results/analysis/REPORT.md](results/analysis/REPORT.md).*
 
-- **Plan v2 frozen** on 7 December 2026 before any main-run data (tag `plan-v2-frozen`,
-  [docs/PLAN.md](docs/PLAN.md)). Deviations after freezing are numbered in the plan: D-001 (long or cut-off failed
-  parents excluded, for run time), D-002 (the 32B replication traces the same 8B parents, re-scored by 32B).
-- **Done:** instruments; screening of miniF2F-v2c at T = 1 (pass@1 0.258); two pilot rounds; Core A main run
-  (60 problems × 2 parents, 11 December); Core B main run (40 problems × 6 arms × 32 samples, 15 December); hand
-  check of the token tagger (agreement 0.96); analysis of the 8B data.
-- **Done:** 32B replication of A1–A4 on 15 problems (D-002): consistent with 8B, no hypothesis decided on 15 problems (REPORT.md, section "32B replication"). Contamination side check (D-003): renaming hypotheses or the theorem leaves the solve rate within a few points, no problem lost — no sign of memorised statements (REPORT.md, section "Contamination side check"). All pre-registered parts are done.
+**Core A, where does the decision sit?** Goedel-Prover-V2-8B, 60 problems, 120 proofs, 512 positions.
 
-**First results (8B, [results/analysis/REPORT.md](results/analysis/REPORT.md)).** The consequence of a fork (κ) does
-not grow with entropy (A1 supported: slope −0.014 κ/bit, 90 % CI inside ±0.05); entropy marks where the model forks,
-not which forks matter (A2). Decision tokens weigh slightly more than naming/format tokens (A3, weak). Near-certain
-decisions did not show up among confirmed steps (A4 not supported), and failed proofs fall at the failing token,
-not earlier (A5 not supported). Handing over the deciding line as a hint helped in the predicted order
-(cause 17.4 % > entropy 15.0 % ≈ opening 14.8 % > random 13.4 % > placebo 12.3 %; no hint 13.5 %), but not
-significantly (B1 p = 0.12; B2 not significant after Holm).
+| | Hypothesis | Result | Verdict |
+|---|---|---|---|
+| A1 | how much a fork matters (κ) does not grow with entropy | slope −0.014 κ per bit, 90 % CI [−0.038, 0.009], inside ±0.05 | supported (for entropy above about 0.5 bit) |
+| A2 | forking value sits at high entropy because forks happen there, not because they matter more | 95 % [86, 99] of the forking value above the 80th entropy percentile; κ flat | supported, partly by construction |
+| A3 | tactic and lemma tokens matter more than naming and format | +0.036 κ, 95 % CI [0.001, 0.072], p = 0.022 | supported, weak |
+| A4 | more than 20 % of the decision sits at near-zero entropy | 28 % (valid proofs) on all located steps, the planned measure, but 0 % and 5 % (valid, failed) on confirmed steps | not supported on confirmed steps |
+| A5 | in failed proofs the value falls before the first Lean error | 24 % of 50 cliffs before, 50 % at, 26 % after the error | not supported |
+
+**Core B, can the decision be handed over?** 40 harder problems, 6 hint arms, 32 samples each.
+
+| hint | none | placebo | random line | first line | highest-entropy line | cause line |
+|---|---|---|---|---|---|---|
+| proofs that check | 13.5 % | 12.3 % | 13.4 % | 14.8 % | 15.0 % | 17.4 % |
+
+The order is the predicted one, but cause against entropy (B1) is not significant (log-odds +0.19, 95 % CI
+[−0.13, 0.51], one-sided p = 0.12), and cause against random or first line (B2) is not significant after Holm
+correction. The experiment was planned for a difference of 7 points; the observed one is 2.4.
+
+**In one sentence:** entropy shows where the model forks, not which forks matter, and the deciding line is hard to
+hand over as a short hint.
+
+**Replication with the 32B model (D-002).** Goedel-Prover-V2-32B on the same 30 proofs of 15 problems: the A1 slope
+stays near zero (−0.019, 90 % CI [−0.058, 0.020]), A4 stays unsupported. With 15 problems no hypothesis reaches its
+criterion in either model, so this is a consistency check, not an independent test.
+
+**Contamination side check (D-003).** Renaming the hypotheses, or the hypotheses and the theorem, leaves the 8B
+solve rate within a few points (57.7 % original, 54.6 % and 55.4 % renamed; every interval of the difference
+includes zero) and no problem is lost: no sign that the model solves these problems from memorised statements.
+
+**Limits.** Forks are measured among the alternatives that cover 90 % of the probability, so A1 to A3 describe
+positions above about 0.5 bit. Two analysis choices were changed after the first run and are marked in the report
+(A2 reports weighted means; A5 compares the first visible character of the token). The comparison of 8B on the same
+15 problems is exploratory.
+
+**Where things are.**
+
+| | |
+|---|---|
+| [results/analysis/](results/analysis/) | report, `summary.json` and tables for the 8B main runs (Core A and B) |
+| [results/analysis-32b/](results/analysis-32b/), [results/analysis-8b-matched15/](results/analysis-8b-matched15/) | 32B replication and 8B on the same 15 problems |
+| [results/contamination/](results/contamination/) | contamination side check, per problem and summary |
+| [results/core-a-main/tagger-check/](results/core-a-main/tagger-check/) | hand check of the token tagger (agreement 0.96) |
+| [results/pilot-8b/](results/pilot-8b/), `results/Goedel-Prover-V2-8B-*` | pilot and screening of miniF2F-v2c |
+| [docs/PLAN.md](docs/PLAN.md) | plan v2, frozen on 7 December 2026 before any main-run data (tag `plan-v2-frozen`), with the numbered deviations D-001 to D-003 |
+
+All tables are reproduced from the raw data by `scripts/analyze.py` and `scripts/contamination.py summary`
+(re-run on 26 December 2026: identical).
 
 ## In one example
 
@@ -96,10 +131,10 @@ always succeeds. Such a step is a *cause* of the success (in a failed proof the 
 model considered (`rw`, `simp`, `have`, `norm_num`) leads to a valid proof; the value drops only when the model
 gives up with `sorry`. So this fork decides *whether the model tries*, not *which idea it uses*. That is why the plan
 leaves `sorry` alternatives out when it measures how much a choice matters (κ below), and why one example says
-little: the main run measures this at about 600 positions in 120 proofs. In the pilot, at 43 positions drawn at
+little: the main run measures this at 512 positions in 120 proofs. In the pilot, at 43 positions drawn at
 random among the open ones (all entropy levels, including high), the alternatives almost never changed the value
-(41 of 43), which looks like Entropy Trail. Whether the few positions that do decide sit at high entropy is what
-the main run tests.
+(41 of 43), which looks like Entropy Trail. The main run confirms this: how much a fork matters does not grow with
+entropy ([Results](#results), A1).
 
 **Step 4: handing the decision over (Core B).** For hard problems (success 1/16 to 30 %) we take a valid proof,
 locate its cause in the same way, and give that line to the model as a comment `-- Hint: …` at the start of the

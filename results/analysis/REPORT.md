@@ -1,9 +1,13 @@
-# Lean Forks — analysis of the 8B main runs (plan v2, frozen)
+# Lean Forks — analysis (plan v2, frozen)
 
 *16 December 2026. Goedel-Prover-V2-8B, T = 1, miniF2F-v2c. Core A: 60 problems × 2 parents (120 parents,
 512 branch sites). Core B: 40 problems × 6 arms × 32 samples. Produced by `scripts/analyze.py` (commit in
-`summary.json`); tables `core_a_sites.csv`, `core_b_arms.csv`, `a5_errors.json`. The 32B replication (D-002) and the
-contamination side check are still running or pending; this report covers the 8B data only.*
+`summary.json`); tables `core_a_sites.csv`, `core_b_arms.csv`, `a5_errors.json`.*
+
+*Added 24 December: 32B replication (D-002). Added 25 December: contamination side check (D-003). With these the
+frozen plan is complete. 26 December: `scripts/analyze.py` (all three data sets) and `scripts/contamination.py summary`
+re-run from the raw data; all tables are identical, the summaries differ only in the recorded commit and, for the
+variational Bayes check, in the seventh digit.*
 
 Before the analysis: the token tagger was checked by hand on 200 seeded main-run positions (blind labels; agreement
 0.96, Cohen's κ 0.95; `results/core-a-main/tagger-check/`). Analysis choices the plan left open are listed in the
@@ -28,6 +32,10 @@ every `sorry` cliff "before" its own `sorry`; 68 % → 24 %).
 In one sentence: **where a proof is decided is not where the model is unsure** — the consequence of a fork (κ) is
 flat in entropy and entropy only marks how often a fork happens (C); but handing the decisive line over as a hint
 helped only slightly more than handing over the most uncertain line, and the difference is within noise.
+
+Replication and side check (sections below): the 32B model on 15 of the problems is consistent with this and decides
+no hypothesis (A1 slope −0.019, 90 % CI [−0.058, 0.020]); renaming hypotheses and theorem names leaves the 8B solve
+rate within a few points and loses no problem, so the solve rates do not rest on memorised statements.
 
 ## Core A — where does taste sit?
 
