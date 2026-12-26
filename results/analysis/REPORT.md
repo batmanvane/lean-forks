@@ -123,6 +123,12 @@ is 2.4 points; the experiment is not able to separate effects of that size.
   placebo), but with 40 problems and 32 samples per arm the differences are not significant after correction. Taste,
   as measured here, is hard to hand over as a short hint.
 
+Related work with sources, and which of these results replicate, differ from or add to it:
+[docs/RELATED_WORK.md](../../docs/RELATED_WORK.md) (search of 26 December 2026). Two points from it: A5 differs from
+Li et al. (EMNLP 2026), where LLM annotators place 77.3 % of root causes before the Lean error position, with the
+caveat that only single-token drops above 0.25 are located here; and in the Cliff Tokens paper the near-zero-entropy
+class holds 69–74 % of all tokens, so it is under-represented among its cliffs, which fits A4 on confirmed steps.
+
 ## 32B replication (D-002)
 
 Goedel-Prover-V2-32B (bf16) traced the same 30 parents as the 8B run on the first 15 Core A main problems, after

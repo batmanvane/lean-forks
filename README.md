@@ -56,6 +56,16 @@ criterion in either model, so this is a consistency check, not an independent te
 solve rate within a few points (57.7 % original, 54.6 % and 55.4 % renamed; every interval of the difference
 includes zero) and no problem is lost: no sign that the model solves these problems from memorised statements.
 
+**How this fits the literature** ([docs/RELATED_WORK.md](docs/RELATED_WORK.md), search of 26 December 2026). A1 and
+A2 replicate CreditFilter ([arXiv 2611.27227](https://arxiv.org/abs/2611.27227)), whose quantities and instrument this
+study uses, in a new domain and for the first time with an exact verifier. That entropy is a poor marker of the
+positions that matter is therefore not a new finding. As far as the search shows, new are the measurement under the
+Lean kernel at token resolution, the breakdown by Lean token class (A3), the comparison of the cliff with the first
+Lean error (A5), the hint comparison with matched controls (Core B) and the pure renaming test. A5 differs from
+Li et al. ([EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1932/)), where LLM annotators place 77.3 % of root
+causes before the Lean error; A4 differs from the usual reading of Cliff Tokens
+([arXiv 2606.25524](https://arxiv.org/abs/2606.25524)).
+
 **Limits.** Forks are measured among the alternatives that cover 90 % of the probability, so A1 to A3 describe
 positions above about 0.5 bit. Two analysis choices were changed after the first run and are marked in the report
 (A2 reports weighted means; A5 compares the first visible character of the token). The comparison of 8B on the same
@@ -70,6 +80,7 @@ positions above about 0.5 bit. Two analysis choices were changed after the first
 | [results/contamination/](results/contamination/) | contamination side check, per problem and summary |
 | [results/core-a-main/tagger-check/](results/core-a-main/tagger-check/) | hand check of the token tagger (agreement 0.96) |
 | [results/pilot-8b/](results/pilot-8b/), `results/Goedel-Prover-V2-8B-*` | pilot and screening of miniF2F-v2c |
+| [docs/RELATED_WORK.md](docs/RELATED_WORK.md) | related work with sources, and which results replicate, differ or are new |
 | [docs/PLAN.md](docs/PLAN.md) | plan v2, frozen on 7 December 2026 before any main-run data (tag `plan-v2-frozen`), with the numbered deviations D-001 to D-003 |
 
 All tables are reproduced from the raw data by `scripts/analyze.py` and `scripts/contamination.py summary`
